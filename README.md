@@ -21,3 +21,25 @@ Guía interactiva para usar el Monk y crear un hábito nuevo. Es una sola págin
 - **Propiedades comunes de cada evento:** `paso`, `apartado`, `indice_paso`, `email_dejado`, `horas_movil`, `edad`, `perfil_ejemplo`, `sesion`, `version_guia` y los `utm_*` de la URL.
 
 Plan de eventos completo: [TRACKING_PLAN.md](TRACKING_PLAN.md).
+
+## Wrapped 2026 (`/wrapped/`)
+
+Resumen del año para quienes están en **Enfoque manual**, a un paso de Autoenfoque. Tres pantallas en un solo archivo, `wrapped/index.html`:
+
+1. **Portada** (`/wrapped/`): pide el email con el que creó su cuenta de Monk y manda a Klaviyo el evento `Wrapped · solicitado`. Siempre responde lo mismo, para no revelar quién tiene wrapped.
+2. **Su wrapped** (`/wrapped/?id=<id>#k=<clave>`): el enlace le llega por email. Descifra `wrapped/data/<id>.json` con la clave del enlace y enseña 12 historias. Al final, «Compartir por WhatsApp» genera la imagen de su resumen y abre el menú de compartir del móvil (en ordenador: descargar imagen + WhatsApp Web con el texto).
+3. **Amigo** (`/wrapped/?a=<código>&n=<nombre>&h=<horas>`): lo que ve quien recibe el enlace: la tarjeta y un botón al producto con el 10 % de su código de Regala.
+
+### Privacidad
+
+- El repo es público, así que los datos de cada persona van **cifrados** (AES-256-GCM) con una clave propia. La clave solo está en Klaviyo y en el enlace del email, en el `#fragmento`, que no se envía a ningún servidor. La página lo borra de la barra antes de cargar Mixpanel.
+- Nunca subas `fuera/` (está en `.gitignore`): ahí quedan las claves.
+
+### Cómo se cargan los clientes
+
+1. Exporta de Supabase un CSV con una fila por persona de Enfoque manual y las columnas que lista `tools/wrapped_build.py`.
+2. `pip install cryptography && python3 tools/wrapped_build.py clientes.csv`
+3. Sube `wrapped/data/` al repo e importa `fuera/klaviyo_wrapped.csv` en Klaviyo (añade a cada perfil `wrapped_id`, `wrapped_key`, `wrapped_url` y `wrapped_arquetipo`).
+4. Flow de Klaviyo: disparador `Wrapped · solicitado`, filtro «`wrapped_id` existe», email con el botón a `{{ person.wrapped_url }}`.
+
+Demo con datos inventados: `/wrapped/?id=demo2026#k=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8`

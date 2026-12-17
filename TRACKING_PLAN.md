@@ -51,3 +51,39 @@ Todos los eventos se envían como `guia_<nombre>` y llevan las propiedades comun
 | `guia_cuenta_error` / `guia_email_error` | `motivo` |
 
 > `guia_campo_rellenado` envía el texto libre de "sitio", "preparación" e "identidad" (no el nombre ni el email). Revísalo si no quieres texto libre en Mixpanel.
+
+# Plan de eventos · Wrapped 2026 (`/wrapped/`)
+
+Mismo proyecto de Mixpanel y mismo aviso de cookies que la guía. Todos los eventos se envían como `wrapped_<nombre>` y llevan `modo` (`portada`, `wrapped` o `amigo`), `sesion`, `version_wrapped` y los `utm_*`. En el wrapped también llevan `wrapped_id` y `arquetipo`, y el usuario se identifica como `wrapped:<wrapped_id>` (nunca con el email).
+
+## Embudo
+
+| Orden | Evento | Se dispara cuando | Propiedades propias |
+|---|---|---|---|
+| 1 | `wrapped_portada_vista` | Abre la página para pedir su wrapped | `referrer` |
+| 2 | `wrapped_email_enviado` | Pide su wrapped (Klaviyo recibe `Wrapped · solicitado`) | |
+| 3 | `wrapped_abierto` | Abre su wrapped desde el enlace del email | `n_pantallas` |
+| 4 | `wrapped_pantalla_vista` | Llega a cada pantalla | `indice`, `pantalla`, `primera_vez`, `segundos_anterior` |
+| 5 | `wrapped_completado` | Llega a la última pantalla | `pantallas_vistas` |
+| 6 | `wrapped_compartir_pulsado` | Pulsa «Compartir por WhatsApp» | |
+| 7 | `wrapped_compartido` | El menú del móvil confirma el envío, o abre WhatsApp Web | `metodo` (`menu_del_movil`, `whatsapp_web`) |
+| 8 | `wrapped_amigo_vista` | Un amigo abre el enlace compartido | `codigo`, `tiene_codigo` |
+| 9 | `wrapped_amigo_comprar_pulsado` | El amigo pulsa el botón al producto | `codigo`, `tiene_codigo` |
+
+La compra del amigo se mide en Shopify/Klaviyo con su código de Regala (`Regala · amigo ha comprado`).
+
+## Resto
+
+| Evento | Se dispara cuando | Propiedades propias |
+|---|---|---|
+| `wrapped_email_empezado` | Toca el campo del email | |
+| `wrapped_email_error` | Email mal escrito o fallo de red | `motivo` |
+| `wrapped_compartir_cancelado` | Cierra el menú de compartir sin enviar | `metodo`, `motivo` |
+| `wrapped_compartir_alternativa_vista` | Sin menú de compartir (ordenador): ve descargar imagen + WhatsApp Web | |
+| `wrapped_imagen_descargada` | Descarga su imagen | |
+| `wrapped_guia_abierta` | Abre su plan en la guía | |
+| `wrapped_cerrado` | Pulsa la × | `indice` |
+| `wrapped_error` | Enlace sin clave, wrapped no encontrado o no se puede descifrar | `motivo` |
+| `wrapped_cookies_aceptadas` | Acepta el aviso de cookies | |
+
+> Pantallas (`pantalla`): portada, horas, recuperado, equivalencias, semana, se_escapa, racha, arquetipo, te_falta, plan, mapa, compartir.
