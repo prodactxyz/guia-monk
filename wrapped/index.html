@@ -122,7 +122,7 @@ const CK='monk_guia_cookies';
 const own=()=>{try{return localStorage.getItem(CK)||''}catch(e){return ''}};
 const ok=()=>own()==='si',pending=()=>!own();
 let ready=false,loading=false;const Q=[];
-const load=()=>{if(loading||!ok())return;loading=true;const s=document.createElement('script');s.async=true;s.src='https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js';s.onload=()=>{try{mixpanel.init(CFG.mpToken,{api_host:CFG.mpHost,persistence:'localStorage',track_pageview:false,ip:false,debug:CFG.debug});ready=true;Q.splice(0).forEach(f=>f())}catch(e){}};document.head.appendChild(s)};
+const load=()=>{if(loading||!ok())return;loading=true;const m=window.mixpanel=window.mixpanel||[];if(!m.__SV){m._i=[];m.__SV=1.2;m.init=(t,c,n)=>{m._i.push([t,c,n||'mixpanel'])}}m.init(CFG.mpToken,{api_host:CFG.mpHost,persistence:'localStorage',track_pageview:false,ip:false,debug:CFG.debug});const s=document.createElement('script');s.async=true;s.src='https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js';s.onload=()=>{try{if(window.mixpanel&&window.mixpanel.track){ready=true;Q.splice(0).forEach(f=>{try{f()}catch(e){}})}}catch(e){}};document.head.appendChild(s)};
 const mp=f=>{if(ok()){load();ready?f():(Q.length<300&&Q.push(f))}else if(pending()&&Q.length<300)Q.push(f)};
 const set=v=>{try{localStorage.setItem(CK,v)}catch(e){}document.querySelectorAll('aside#ck').forEach(a=>a.hidden=true);if(v==='si'){load();WA.track('cookies_aceptadas')}else Q.length=0};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(b)set(b.dataset.ck)});
