@@ -114,7 +114,7 @@ const CFG={
   version:'w26-1',
   shop:'https://monktag.com',
   product:'/products/the-monk-tag',
-  guide:'../',
+  guide:'',
   debug:/[?&]debug_wrapped=1/.test(location.search)
 };
 {
@@ -289,7 +289,7 @@ function build(d){
     {id:'racha',bg:'#16233a',sc:()=>S.stars(3,Math.max(2,d.racha_semanas)),b:`<div class="k">Tu racha más larga</div><div class="n">${d.racha_semanas}</div><div class="u">semanas seguidas</div><div class="x">Con 3 días o más de Monk cada semana. Tu récord del año.</div>`},
     {id:'arquetipo',bg:'#D9648B',h:`<div class="tx" style="padding-top:58px"><div class="k">Tu arquetipo es</div><div class="h" style="font-size:30px">Enfoque manual</div></div><div class="arq">${ARQ.map(([n,a,b])=>`<div class="${n=='4'?'me':+n<4?'lo':''}"><b>${n}</b><span><strong>${a}${n=='4'?' · tú':''}</strong><em>${b}</em></span><i>${n=='5'?'siguiente':''}</i></div>`).join('')}</div><div class="tx" style="padding-top:12px"><div class="x">Estás por encima del 62 % de quienes usan Monk. Solo te queda una etapa: Monk poniéndose solo.</div></div>`},
     {id:'te_falta',bg:'#2f5d4a',h:`<div class="tx" style="padding-top:62px"><div class="k">Para llegar a Autoenfoque te falta</div><div class="h" style="font-size:30px">muy poco.</div></div><div class="req">${REQ.map(([a,b,v,okk])=>`<div><p><span>${okk?'✓ ':''}${a}</span><em>${b}</em></p><i><b style="width:${Math.min(100,v)}%"></b></i></div>`).join('')}</div><div class="tx" style="padding-top:12px"><div class="x">${faltan?`No te faltan ganas: te faltan ${faltan} días al mes${weak.length?`, y casi todos son ${weakTxt}`:''}.`:'Ya usas Monk casi a diario: ahora deja que lo ponga el horario.'}</div></div>`},
-    {id:'plan',bg:'#2f5d4a',h:`<div class="tx" style="padding-top:62px"><div class="k">Tu plan para enero</div><div class="h" style="font-size:30px">Que Monk decida por ti${weak.length?' también esos días':''}.</div></div><div class="plan">${PLAN.map(([a,b,c],i)=>`<div><b>${i+1}</b><span><strong>${esc(a)}</strong><br>${esc(b)}<br><em>Guía: ${c}</em></span></div>`).join('')}</div><div class="tx act" style="padding-top:12px"><a class="btn" id="guia" href="${CFG.guide}?utm_source=wrapped&utm_medium=web&utm_campaign=wrapped26">Abrir mi plan en la guía</a></div>`},
+    {id:'plan',bg:'#2f5d4a',h:`<div class="tx" style="padding-top:62px"><div class="k">Tu plan para enero</div><div class="h" style="font-size:30px">Que Monk decida por ti${weak.length?' también esos días':''}.</div></div><div class="plan">${PLAN.map(([a,b,c],i)=>`<div><b>${i+1}</b><span><strong>${esc(a)}</strong><br>${esc(b)}<br>${CFG.guide?`<em>Guía: ${c}</em>`:''}</span></div>`).join('')}</div>${CFG.guide?`<div class="tx act" style="padding-top:12px"><a class="btn" id="guia" href="${CFG.guide}?utm_source=wrapped&utm_medium=web&utm_campaign=wrapped26">Abrir mi plan en la guía</a></div>`:''}`},
     {id:'mapa',bg:'#D9648B',sc:()=>S.map(5,5).replace('xMidYMid slice','xMidYMid meet'),b:`<div class="k">Así va tu camino</div><div class="h" style="font-size:30px">Autoenfoque está a 4 semanas.</div><div class="x">Cuatro semanas con el horario puesto los siete días y llegarás a la cima en enero. Ahí está el 14&nbsp;% de quienes usan Monk, y el 95&nbsp;% ya no lo deja.</div>`},
     {id:'compartir',bg:'#D9648B',card,b:`<div class="h" style="font-size:27px">Enséñaselo a tus amigos</div><div class="x">${code?'Les llega tu resumen y, si quieren, su Monk con un 10 % de descuento.':'Les llega tu resumen y un enlace para conocer Monk.'}</div><div class="fb act"><button class="btn wa" id="sh" type="button">Compartir por WhatsApp</button><div id="fbk" class="fb" hidden></div></div>`}
   ];
@@ -316,7 +316,7 @@ function story(d,id){
   sEl.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(at+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(at-1)}});
   sEl.focus({preventScroll:true});
   $('#x').onclick=()=>{WA.track('cerrado',{indice:at});go(0)};
-  $('#guia').onclick=()=>WA.track('guia_abierta');
+  $('#guia')?.addEventListener('click',()=>WA.track('guia_abierta'));
   $('#sh').onclick=async()=>{
     WA.track('compartir_pulsado');
     let file=null;try{const b=await cardPng(d);file=new File([b],'mi-2026-con-monk.png',{type:'image/png'})}catch(e){}
