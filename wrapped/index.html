@@ -94,7 +94,7 @@ input[type=email]:focus{border-color:var(--rose);outline:none}
 .friend .card{margin:0;min-height:430px;transform:rotate(-1.5deg)}
 .friend h1{margin:0;font:italic 400 34px/1.05 var(--serif)}
 .friend p{margin:0;font-size:16px}
-#ck{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:520px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:18px;background:#fff;color:#1b2533;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);font:14px/1.4 var(--sans)}#ck p{margin:0;flex:1 1 240px}#ck div{display:flex;gap:8px}#ck button{min-height:40px;border-radius:99px;border:0;padding:0 16px;font-weight:700;cursor:pointer}#ck .cy{background:#1b2533;color:#fff}#ck .cn2{background:#e9eff4;color:#1b2533}
+#ck{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:520px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:18px;background:#fff;color:#1b2533;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);font:14px/1.4 var(--sans)}#ck[hidden]{display:none!important}#ck p{margin:0;flex:1 1 240px}#ck div{display:flex;gap:8px}#ck button{min-height:40px;border-radius:99px;border:0;padding:0 16px;font-weight:700;cursor:pointer}#ck .cy{background:#1b2533;color:#fff}#ck .cn2{background:#e9eff4;color:#1b2533}
 body.st #ck{bottom:calc(16px + env(safe-area-inset-bottom,0px))}body.st.away #ck{display:none}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
@@ -124,9 +124,9 @@ const ok=()=>own()==='si',pending=()=>!own();
 let ready=false,loading=false;const Q=[];
 const load=()=>{if(loading||!ok())return;loading=true;const s=document.createElement('script');s.async=true;s.src='https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js';s.onload=()=>{try{mixpanel.init(CFG.mpToken,{api_host:CFG.mpHost,persistence:'localStorage',track_pageview:false,ip:false,debug:CFG.debug});ready=true;Q.splice(0).forEach(f=>f())}catch(e){}};document.head.appendChild(s)};
 const mp=f=>{if(ok()){load();ready?f():(Q.length<300&&Q.push(f))}else if(pending()&&Q.length<300)Q.push(f)};
-const set=v=>{try{localStorage.setItem(CK,v)}catch(e){}document.getElementById('ck').hidden=true;if(v==='si'){load();WA.track('cookies_aceptadas')}else Q.length=0};
+const set=v=>{try{localStorage.setItem(CK,v)}catch(e){}document.querySelectorAll('aside#ck').forEach(a=>a.hidden=true);if(v==='si'){load();WA.track('cookies_aceptadas')}else Q.length=0};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(b)set(b.dataset.ck)});
-if(pending())document.getElementById('ck').hidden=false;
+if(pending())document.querySelector('aside#ck').hidden=false;
 load();
 let sid;try{sid=sessionStorage.getItem('monk_wr_sid');if(!sid){sid=Math.random().toString(36).slice(2,10)+Date.now().toString(36);sessionStorage.setItem('monk_wr_sid',sid)}}catch(e){sid='x'}
 const utm=Object.fromEntries([...new URLSearchParams(location.search)].filter(([k])=>k.startsWith('utm_')));
@@ -186,7 +186,7 @@ const ic=[
 
 const W=(v,bg,body)=>`<svg ${V}><rect width="300" height="250" fill="${bg}"/>${body}</svg>`;
 const S2={
- clock:(H=22,M=47)=>{const hr=(H%12+M/60)*30,mn=M*6;return `<svg ${V}><defs><linearGradient id="ck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121c30"/><stop offset="1" stop-color="#2d4466"/></linearGradient></defs><rect width="300" height="250" fill="url(#ck)"/>${stars(24,41)}
+ clock:(H=22,M=47)=>{const hr=(H%12+M/60)*30,mn=M*6;return `<svg ${V}><defs><linearGradient id="clkg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121c30"/><stop offset="1" stop-color="#2d4466"/></linearGradient></defs><rect width="300" height="250" fill="url(#clkg)"/>${stars(24,41)}
  <circle cx="150" cy="122" r="84" fill="#f4ead9"/><circle cx="150" cy="122" r="84" fill="none" stroke="#3b5a82" stroke-width="6"/>
  ${Array.from({length:12},(_,i)=>{const a=i*30*Math.PI/180;return `<line x1="${150+70*Math.sin(a)}" y1="${122-70*Math.cos(a)}" x2="${150+(i%3?76:64)*Math.sin(a)}" y2="${122-(i%3?76:64)*Math.cos(a)}" stroke="#1d2b44" stroke-width="${i%3?2:4}" stroke-linecap="round"/>`}).join('')}
  <line x1="150" y1="122" x2="${150+42*Math.sin(hr*Math.PI/180)}" y2="${122-42*Math.cos(hr*Math.PI/180)}" stroke="#1d2b44" stroke-width="7" stroke-linecap="round"/>
@@ -313,7 +313,7 @@ function story(d,id){
   const go=i=>{i=Math.max(0,Math.min(N-1,i));sEl.scrollTo({left:i*sEl.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});land(i)};
   let tm;sEl.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>land(Math.round(sEl.scrollLeft/sEl.clientWidth)),120)});
   sEl.addEventListener('click',e=>{if(e.target.closest('.act'))return;const r=sEl.getBoundingClientRect();go(e.clientX-r.left<r.width/3?at-1:at+1)});
-  sEl.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(at+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(at-1)}});
+  document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(at+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(at-1)}});$('.story').addEventListener('click',e=>{if(e.target.closest('.ph,#ck'))return;go(e.clientX<innerWidth/2?at-1:at+1)});
   sEl.focus({preventScroll:true});
   $('#x').onclick=()=>{WA.track('cerrado',{indice:at});go(0)};
   $('#guia')?.addEventListener('click',()=>WA.track('guia_abierta'));
