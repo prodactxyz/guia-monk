@@ -43,6 +43,7 @@ def record(row):
     d = {k: num(k) for k in INT}
     if not d['horas_recuperadas']:
         d['horas_recuperadas'] = d['dias_uso_ano']
+    d['email'] = (row['email'] or '').strip().lower()
     d['nombre'] = (row['nombre'] or '').strip().split(' ')[0].capitalize()
     d['fecha_alta'] = row['fecha_alta'].strip()[:10]
     d['semana'] = {k: num('semana_' + k) for k in DAYS}

@@ -240,7 +240,7 @@ function landing(){
       if(!r.ok&&r.status!==202)throw new Error(r.status);
       f.hidden=true;const o=$('#ok');o.hidden=false;
       o.innerHTML=`<b>Hecho.</b> Si <b>${esc(v)}</b> es el email de tu cuenta de Monk, en unos minutos te llega tu wrapped. Si no lo ves, mira en promociones o en spam.`;
-      WA.track('email_enviado');
+      WA.identify(v.trim().toLowerCase(),{$email:v.trim().toLowerCase()});WA.track('email_enviado');
     }catch(err){$('#go').disabled=false;er.textContent='No hemos podido enviarlo. Prueba otra vez en un momento.';er.hidden=false;WA.track('email_error',{motivo:'red'})}
   });
 }
@@ -302,13 +302,13 @@ function story(d,id){
   const body=s=>s.h?`<div style="flex:1"></div>${s.h}<div style="flex:1.3"></div>`:s.card?`${s.card}<div class="tx" style="padding-top:18px">${s.b}</div>`:`${s.sc()}<div class="tx">${s.b}</div>`;
   app.innerHTML=`<section class="story"><div class="ph"><div class="dots" id="d">${SL.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div><button class="close" id="x" type="button" aria-label="Cerrar">×</button><div class="scr" id="s" tabindex="0" aria-label="Tu 2026 con Monk. Toca a la derecha para avanzar.">${SL.map(s=>`<div class="sl" style="background:${s.bg}" role="group" aria-roledescription="historia">${body(s)}</div>`).join('')}</div></div></section>`;
   document.body.classList.add('st');
-  const sEl=$('#s'),dEl=$('#d');let at=0,t0=Date.now(),seen=new Set([0]),done=false;
+  const pev=i=>'pantalla_'+String(i+1).padStart(2,'0')+'_'+SL[i].id;const sEl=$('#s'),dEl=$('#d');let at=0,t0=Date.now(),seen=new Set([0]),done=false;
   WA.ctx({modo:'wrapped',wrapped_id:id,arquetipo:'Enfoque manual'});
-  WA.identify('wrapped:'+id,{wrapped_id:id,arquetipo_2026:'Enfoque manual'});
-  WA.track('abierto',{n_pantallas:N});WA.track('pantalla_vista',{indice:0,pantalla:SL[0].id,primera_vez:true,segundos_anterior:0});
+  const em=(d.email||'').trim().toLowerCase();WA.identify(em||'wrapped:'+id,{...(em?{$email:em}:{}),$name:d.nombre||'',wrapped_id:id,arquetipo_2026:'Enfoque manual'});
+  WA.track('abierto',{n_pantallas:N});WA.track(pev(0),{indice:0,pantalla:SL[0].id,primera_vez:true,segundos_anterior:0});
   const paint=()=>[...dEl.children].forEach((e,j)=>e.className=j<=at?'on':'');
   const land=i=>{if(i===at)return;const s=Math.round((Date.now()-t0)/1000);t0=Date.now();at=i;paint();document.body.classList.toggle('away',i>0);
-    WA.track('pantalla_vista',{indice:i,pantalla:SL[i].id,primera_vez:!seen.has(i),segundos_anterior:s});seen.add(i);
+    WA.track(pev(i),{indice:i,pantalla:SL[i].id,primera_vez:!seen.has(i),segundos_anterior:s});seen.add(i);
     if(i===N-1&&!done){done=true;WA.track('completado',{pantallas_vistas:seen.size})}};
   const go=i=>{i=Math.max(0,Math.min(N-1,i));sEl.scrollTo({left:i*sEl.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});land(i)};
   let tm;sEl.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>land(Math.round(sEl.scrollLeft/sEl.clientWidth)),120)});
