@@ -54,7 +54,7 @@ Todos los eventos se envían como `guia_<nombre>` y llevan las propiedades comun
 
 # Plan de eventos · Wrapped 2026 (`/wrapped/`)
 
-Mismo proyecto de Mixpanel y mismo aviso de cookies que la guía. Todos los eventos se envían como `wrapped_<nombre>` y llevan `modo` (`portada`, `wrapped` o `amigo`), `sesion`, `version_wrapped` y los `utm_*`. En el wrapped también llevan `wrapped_id` y `arquetipo`, y el usuario se identifica como `wrapped:<wrapped_id>` (nunca con el email).
+Mismo proyecto de Mixpanel y mismo aviso de cookies que la guía. Todos los eventos se envían como `wrapped_<nombre>` y llevan `modo` (`portada`, `wrapped` o `amigo`), `sesion`, `version_wrapped` y los `utm_*`. En el wrapped también llevan `wrapped_id` y `arquetipo`, y el distinct ID del usuario es su email (va cifrado dentro de su wrapped; si falta, `wrapped:<wrapped_id>`). En la portada, al pedir el wrapped, también se identifica con el email que escribe.
 
 ## Embudo
 
@@ -63,7 +63,7 @@ Mismo proyecto de Mixpanel y mismo aviso de cookies que la guía. Todos los even
 | 1 | `wrapped_portada_vista` | Abre la página para pedir su wrapped | `referrer` |
 | 2 | `wrapped_email_enviado` | Pide su wrapped (Klaviyo recibe `Wrapped · solicitado`) | |
 | 3 | `wrapped_abierto` | Abre su wrapped desde el enlace del email | `n_pantallas` |
-| 4 | `wrapped_pantalla_vista` | Llega a cada pantalla | `indice`, `pantalla`, `primera_vez`, `segundos_anterior` |
+| 4 | `wrapped_pantalla_NN_<id>` | Un evento distinto por pantalla: `wrapped_pantalla_01_portada`, `_02_horas`, `_03_recuperado`, `_04_equivalencias`, `_05_semana`, `_06_se_escapa`, `_07_racha`, `_08_arquetipo`, `_09_te_falta`, `_10_plan`, `_11_mapa`, `_12_compartir` | `indice`, `pantalla`, `primera_vez`, `segundos_anterior` |
 | 5 | `wrapped_completado` | Llega a la última pantalla | `pantallas_vistas` |
 | 6 | `wrapped_compartir_pulsado` | Pulsa «Compartir por WhatsApp» | |
 | 7 | `wrapped_compartido` | El menú del móvil confirma el envío, o abre WhatsApp Web | `metodo` (`menu_del_movil`, `whatsapp_web`) |
