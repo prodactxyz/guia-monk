@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <title>Tu camino con Monk · Encuesta</title>
-<meta name="description" content="17 preguntas sobre tu experiencia con Monk. Al terminar te enviamos tu Wrapped.">
+<meta name="description" content="Unas preguntas sobre tu experiencia con Monk. Al terminar te enviamos tu Wrapped.">
 <link rel="preload" href="fonts/creato-display-regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/creato-display-bold.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:"Creato Display";src:url(fonts/creato-display-regular.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Creato Display";src:url(fonts/creato-display-medium.woff2) format("woff2");font-weight:500;font-display:swap}@font-face{font-family:"Creato Display";src:url(fonts/creato-display-bold.woff2) format("woff2");font-weight:700;font-display:swap}html,body{margin:0;height:100%;background:#DDE6EE}</style>
 </head>
@@ -24,7 +24,7 @@
       <h1 class="enc__h1">Cuéntanos tu camino con Monk</h1>
       <div class="enc__lead"><p>Soy Xavier, me encargo de las nuevas funciones de Monk. Queremos entender tu camino: desde que nos descubriste hasta hoy. Responde con tus palabras: no hay respuestas buenas ni malas.</p><p>Al terminar te enviamos tu Wrapped: tu año con Monk en números.</p></div>
       <button type="button" class="enc__go" data-act="start">Empezar <span aria-hidden="true">→</span></button>
-      <p class="enc__hint">17 preguntas · unos 5 minutos</p>
+      <p class="enc__hint">Unos 5 minutos</p>
     </section>
 
     <div class="enc__form"></div>
@@ -236,9 +236,9 @@ window.EA={
     { p: 'monk_enc_falta', t: 'many', n: 15, q: '¿Qué le falta a Monk para ser un 10?', s: 'Puedes marcar varias.', x: ['Nada'],
       o: ['Monk para el ordenador', 'Usar más de un Monk con mi móvil', 'Ver mis datos y mi progreso', 'Cuenta para toda la familia', 'Nada', 'Otro'] },
     { p: 'monk_enc_comentarios', t: 'long', q: '¿Algo más que quieras contarnos?', s: 'Opcional' },
-    { p: 'monk_enc_suscripcion_ia', t: 'one', n: 16, q: '¿Quieres ser de los primeros en probar nuestra suscripción?',
-      s: 'Estamos creando una suscripción mensual: nuestra IA sigue cómo usas Monk y te ayuda a mejorar mes a mes. Buscamos a los primeros en probarla.',
-      o: ['Sí, apúntame a la lista', 'Quizá, cuéntame más', 'No me interesa'] },
+    { p: 'monk_enc_suscripcion_ia', t: 'one', n: 16, q: '¿Quieres ser de los primeros en probar nuestras nuevas funcionalidades?',
+      s: 'Estamos preparando cosas nuevas, como un seguimiento con nuestra IA que te ayuda a mejorar mes a mes. Nos encantaría que las probaras antes que nadie y nos dijeras qué te parecen.',
+      o: ['Sí, cuenta conmigo', 'Quizá, cuéntame más', 'No, gracias'] },
     { p: 'monk_enc_contacto', t: 'one', n: 17, q: '¿Podemos volver a escribirte?', o: ['Sí, por email', 'Sí, por WhatsApp', 'Sí, y quiero probar novedades antes que nadie', 'No'], last: true }
   ];
   var TOTAL = 17;
@@ -267,7 +267,7 @@ window.EA={
   // Construye una pantalla por pregunta.
   Q.forEach(function (q, i) {
     var id = 'encq' + i;
-    var head = (q.n ? '<span class="enc__num">' + q.n + ' <span aria-hidden="true">→</span></span>' : '') +
+    var head = 
       '<h2 class="enc__q" id="' + id + 'l">' + esc(q.q) + '</h2>' + (q.s ? '<p class="enc__sub">' + esc(q.s) + '</p>' : '');
     var body = '';
     if (q.t === 'one' || q.t === 'scale' || q.t === 'many') {
@@ -328,7 +328,7 @@ window.EA={
     var pct = i < 0 ? 0 : Math.round((n / TOTAL) * 100);
     fill.style.width = pct + '%';
     bar.setAttribute('aria-valuenow', pct);
-    count.textContent = n > 0 ? n + ' / ' + TOTAL : '';
+    count.textContent = '';
   }
 
   function show(next, dir) {
