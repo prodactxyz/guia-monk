@@ -35,3 +35,5 @@ Encuesta de 16 preguntas, una por pantalla, para la campaña «Entrevista a refe
 - Al enviarla guarda las respuestas en el perfil de Klaviyo (propiedades `monk_enc_*`) y añade a la persona a la lista «Encuesta clientes dic 2026 (respuestas)». Entrar en esa lista dispara el email con su Wrapped.
 - Usa la API pública de Klaviyo (`a.klaviyo.com/client/…` con el ID público de la cuenta): no lleva claves privadas.
 - Las respuestas a medias se guardan solo en el navegador de la persona (`localStorage`) y se borran al enviar.
+- Opciones cerradas (las de la semana del 14 dic). Las de varias respuestas se guardan juntas separadas por `; `. La 14 es de 0 a 10 y se guarda en `monk_enc_satisfaccion`.
+- Si el enlace trae `#w=<enlace del Wrapped>` (el email 1 lo añade con `{{ person.wrapped_url }}`), la pantalla final muestra «Ver mi Wrapped ahora». Va en el fragmento para que no llegue a ningún servidor; solo se acepta un enlace de `/guia-monk/wrapped/` con su clave.
