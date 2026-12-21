@@ -72,6 +72,19 @@ input[type=email]:focus{border-color:var(--rose);outline:none}
 .eq div{display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;gap:10px;background:rgba(255,255,255,.16);border-radius:16px;padding:9px 12px}
 .eq b{font:400 30px/1 Anton,var(--sans)}.eq span{font-size:14px;line-height:1.25}.eq svg{width:56px;height:44px}
 .wk{display:grid;gap:7px;padding:4px 22px}.wk div{display:grid;grid-template-columns:22px minmax(0,1fr) 92px;align-items:center;gap:10px;font-weight:700}.wk i{height:16px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.wk b{display:block;height:100%;background:#A9C4D5;border-radius:9px}.wk em{font-style:normal;font-size:13px;font-weight:600;text-align:right;white-space:nowrap;opacity:.85}.wk .hi b{background:var(--rose)}.wk .hi span,.wk .hi em{color:var(--rose)}
+.road{position:relative;margin:0 26px;padding:6px 0 6px 4px}
+.road:before{content:'';position:absolute;left:21px;top:30px;bottom:30px;width:4px;border-radius:4px;background:linear-gradient(to top,#fff 0,#fff var(--done),transparent var(--done)),repeating-linear-gradient(to top,rgba(255,255,255,.55) 0 6px,transparent 6px 13px)}
+.road .st{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;gap:14px;min-height:74px}
+.road .st i{justify-self:center;width:18px;height:18px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 5px #D9648B}
+.road .st i svg{width:11px;height:11px}
+.road .st span b{display:block;font-size:17px;font-weight:800;line-height:1.15}
+.road .st span em{display:block;font-style:normal;font-size:13px;opacity:.85;margin-top:3px}
+.road .st.done span{opacity:.72}.road .st.done span b{font-weight:700;font-size:15px}
+.road .st.me i{width:30px;height:30px;box-shadow:0 0 0 5px #D9648B,0 0 0 11px rgba(255,255,255,.28)}
+.road .st.me span{background:#fff;color:#8f3e62;border-radius:14px;padding:10px 14px;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.road .st.goal i{width:34px;height:34px;background:#2f5d4a;border:3px dashed #fff;box-shadow:0 0 0 5px #D9648B}
+.road .st.goal span b{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:27px}
+.road .st.goal span em{display:inline-block;margin-top:6px;background:#2f5d4a;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;opacity:1}
 .arq{display:grid;gap:5px;padding:4px 22px}.arq div{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:10px;padding:7px 12px;border-radius:12px;background:rgba(255,255,255,.12);font-size:14px}.arq b{font-family:Anton,sans-serif;font-weight:400;opacity:.7}.arq span em{display:block;font-style:normal;font-size:11.5px;opacity:.8}.arq div i{font-style:normal;font-size:12px;opacity:.85}.arq div.me{background:#fff;color:#8f3e62;transform:scale(1.04);box-shadow:0 6px 18px rgba(0,0,0,.18)}.arq div.me b{opacity:1}.arq div.lo{opacity:.75}
 .req{display:grid;gap:12px;padding:6px 22px}.req p{display:flex;justify-content:space-between;gap:8px;margin:0 0 5px;font-size:14px}.req p span{font-weight:700}.req em{font-style:normal;white-space:nowrap;opacity:.85}.req i{display:block;height:10px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}.req b{display:block;height:100%;background:#fff;border-radius:9px}
 .plan{display:grid;gap:8px;padding:4px 18px}.plan div{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;background:rgba(255,255,255,.14);border-radius:16px;padding:10px 12px;font-size:13.5px;line-height:1.35}.plan b{font:italic 400 28px/1 var(--serif)}.plan em{font-style:normal;color:#bfeee5;font-size:12.5px}
@@ -292,7 +305,7 @@ function build(d){
     {id:'arquetipo',bg:'#D9648B',h:`<div class="tx" style="padding-top:58px"><div class="k">Tu forma de usar Monk</div><div class="h" style="font-size:30px">Enfoque manual</div></div><div class="arq">${ARQ.map(([n,a,b])=>`<div class="${n=='4'?'me':+n<4?'lo':''}"><b>${n}</b><span><strong>${a}${n=='4'?' · tú':''}</strong><em>${b}</em></span><i>${n=='5'?'siguiente':''}</i></div>`).join('')}</div><div class="tx" style="padding-top:12px"><div class="x">Vas por delante de 6 de cada 10 personas con Monk. Solo te queda un paso: que Monk se ponga solo.</div></div>`},
     {id:'te_falta',bg:'#2f5d4a',h:`<div class="tx" style="padding-top:62px"><div class="k">Para que Monk se ponga solo te falta</div><div class="h" style="font-size:30px">muy poco.</div></div><div class="req">${REQ.map(([a,b,v,okk])=>`<div><p><span>${okk?'✓ ':''}${a}</span><em>${b}</em></p><i><b style="width:${Math.min(100,v)}%"></b></i></div>`).join('')}</div><div class="tx" style="padding-top:12px"><div class="x">${faltan?`No te faltan ganas: te faltan ${faltan} días al mes${weak.length?`, y casi todos son ${weakTxt}`:''}.`:'Ya usas Monk casi a diario: ahora deja que lo ponga el horario.'}</div></div>`},
     {id:'plan',bg:'#2f5d4a',h:`<div class="tx" style="padding-top:62px"><div class="k">Tu plan para enero</div><div class="h" style="font-size:30px">Que Monk decida por ti${weak.length?' también esos días':''}.</div></div><div class="plan">${PLAN.map(([a,b,c],i)=>`<div><b>${i+1}</b><span><strong>${esc(a)}</strong><br>${esc(b)}<br>${CFG.guide?`<em>Guía: ${c}</em>`:''}</span></div>`).join('')}</div>${CFG.guide?`<div class="tx act" style="padding-top:12px"><a class="btn" id="guia" href="${CFG.guide}?utm_source=wrapped&utm_medium=web&utm_campaign=wrapped26">Abrir mi plan en la guía</a></div>`:''}`},
-    {id:'mapa',bg:'#D9648B',sc:()=>S.map(5,5).replace('xMidYMid slice','xMidYMid meet'),b:`<div class="k">Así va tu camino</div><div class="h" style="font-size:30px">Autoenfoque está a 4 semanas.</div><div class="x">Cuatro semanas con el horario puesto los siete días y llegarás a la cima en enero. Ahí llega 1 de cada 7 personas con Monk, y casi nadie lo deja después.</div>`},
+    {id:'mapa',bg:'#D9648B',h:`<div class="tx" style="padding-top:58px"><div class="k">Así va tu camino</div><div class="h" style="font-size:30px">Te queda un paso.</div></div><div class="road" style="--done:58%">${[['goal','Autoenfoque','Tu meta para enero'],['me','Enfoque manual','Estás aquí'],['done','Enfocando','Hecho'],['done','Foco a ratos','Hecho']].map(([c,a,b])=>`<div class="st ${c}"><i>${c==='done'?'<svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="#D9648B" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>':c==='goal'?'<svg viewBox="0 0 12 12"><path d="M3.5 10.5V2l6 2.6-6 2.6" stroke="#fff" stroke-width="1.6" fill="#fff" stroke-linejoin="round"/></svg>':''}</i><span><b>${a}</b><em>${b}</em></span></div>`).join('')}</div><div class="tx" style="padding-top:14px"><div class="x">Cuatro semanas con el horario puesto los siete días y llegas en enero. Allí llega 1 de cada 7 personas con Monk, y casi nadie lo deja después.</div></div>`},
     {id:'compartir',bg:'#D9648B',card,b:`<div class="h" style="font-size:27px">Enséñaselo a tus amigos</div><div class="x">${code?'Les llega tu resumen y, si quieren, su Monk con un 10 % de descuento.':'Les llega tu resumen y un enlace para conocer Monk.'}</div><div class="fb act"><button class="btn wa" id="sh" type="button">Compartir por WhatsApp</button><div id="fbk" class="fb" hidden></div></div>`}
   ];
 }
@@ -300,7 +313,7 @@ function build(d){
 function story(d,id){
   const SL=build(d);const N=SL.length;
   const code=d.codigo||'',share=shareUrl(code,d.nombre,d.horas_recuperadas);
-  const text=`Este año he recuperado ${d.horas_recuperadas} horas sin pantalla con Monk.${code?' Con mi enlace tienes un 10 % de descuento en el tuyo:':' Míralo aquí:'} ${share}`;
+  const msg=`Este año he recuperado ${d.horas_recuperadas} horas sin pantalla con Monk.${code?' Con mi enlace tienes un 10 % de descuento en el tuyo:':' Míralo aquí:'}`,text=`${msg} ${share}`;
   const body=s=>s.h?`<div style="flex:1"></div>${s.h}<div style="flex:1.3"></div>`:s.card?`${s.card}<div class="tx" style="padding-top:18px">${s.b}</div>`:`${s.sc()}<div class="tx">${s.b}</div>`;
   app.innerHTML=`<section class="story"><div class="ph"><div class="dots" id="d">${SL.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div><button class="close" id="x" type="button" aria-label="Cerrar">×</button><div class="scr" id="s" tabindex="0" aria-label="Tu 2026 con Monk. Toca a la derecha para avanzar.">${SL.map(s=>`<div class="sl" style="background:${s.bg}" role="group" aria-roledescription="historia">${body(s)}</div>`).join('')}</div></div></section>`;
   document.body.classList.add('st');
@@ -323,17 +336,19 @@ function story(d,id){
   $('#guia')?.addEventListener('click',()=>WA.track('guia_abierta'));
   $('#sh').onclick=async()=>{
     WA.track('compartir_pulsado');
-    const file=fileV||await prep();
-    if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+    /* Se comparte texto + enlace (sin imagen): WhatsApp descarta el texto cuando va con una imagen, y el enlace es lo que importa */
+    const sd={title:'Mi 2026 con Monk',text:msg,url:share};
+    if(navigator.share&&(!navigator.canShare||navigator.canShare(sd))){
       /* Si salta a WhatsApp la página se congela: lo apuntamos al salir, con sendBeacon para que no se pierda */
       let open=true;const away=()=>{if(open&&document.visibilityState==='hidden')WA.track('compartir_salio_a_app',{metodo:'menu_del_movil'},{transport:'sendBeacon'})};
       document.addEventListener('visibilitychange',away);
-      WA.track('compartir_menu_abierto',{metodo:'menu_del_movil',imagen_lista:!!fileV});
-      try{await navigator.share({files:[file],text});WA.track('compartido',{metodo:'menu_del_movil'},{transport:'sendBeacon'})}
+      WA.track('compartir_menu_abierto',{metodo:'menu_del_movil',con_codigo:!!code});
+      try{await navigator.share(sd);WA.track('compartido',{metodo:'menu_del_movil'},{transport:'sendBeacon'})}
       catch(e){WA.track('compartir_cancelado',{metodo:'menu_del_movil',motivo:e&&e.name||''},{transport:'sendBeacon'})}
       finally{open=false;document.removeEventListener('visibilitychange',away)}
       return}
     /* Sin menú de compartir (ordenador): descarga la imagen y abre WhatsApp con el texto y el enlace */
+    const file=fileV||await prep();
     const fb=$('#fbk');fb.hidden=false;
     const img=file?URL.createObjectURL(file):'';
     fb.innerHTML=`${img?`<a class="btn ghost" id="dl" href="${img}" download="mi-2026-con-monk.png">1 · Descargar mi imagen</a>`:''}<a class="btn ghost" id="wa" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">${img?'2 · ':''}Abrir WhatsApp con mi enlace</a>`;
