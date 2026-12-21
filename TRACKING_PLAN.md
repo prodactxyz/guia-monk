@@ -78,7 +78,9 @@ La compra del amigo se mide en Shopify/Klaviyo con su código de Regala (`Regala
 |---|---|---|
 | `wrapped_email_empezado` | Toca el campo del email | |
 | `wrapped_email_error` | Email mal escrito o fallo de red | `motivo` |
+| `wrapped_compartir_menu_abierto` | Se abre el menú de compartir del móvil (desde `w26-2`; la imagen se prepara antes del toque) | `metodo`, `imagen_lista` |
 | `wrapped_compartir_cancelado` | Cierra el menú de compartir sin enviar | `metodo`, `motivo` |
+| `wrapped_compartir_salio_a_app` | La página pasa a segundo plano con el menú abierto: normalmente se ha ido a WhatsApp. Va con `sendBeacon` | `metodo` |
 | `wrapped_compartir_alternativa_vista` | Sin menú de compartir (ordenador): ve descargar imagen + WhatsApp Web | |
 | `wrapped_imagen_descargada` | Descarga su imagen | |
 | `wrapped_guia_abierta` | Abre su plan en la guía | |
@@ -87,3 +89,26 @@ La compra del amigo se mide en Shopify/Klaviyo con su código de Regala (`Regala
 | `wrapped_cookies_aceptadas` | Acepta el aviso de cookies | |
 
 > Pantallas (`pantalla`): portada, horas, recuperado, equivalencias, semana, se_escapa, racha, arquetipo, te_falta, plan, mapa, compartir.
+
+## Encuesta diciembre 2026 (`/encuesta-diciembre/`)
+
+Mismo proyecto de Mixpanel y mismo aviso de cookies (`monk_guia_cookies`) que la guía y el Wrapped: quien ya aceptó en uno no lo vuelve a ver. Eventos `encuesta_<nombre>` con `sesion`, `version_encuesta` y los `utm_*`. Al pasar la pantalla del email se identifica con el email, igual que el Wrapped, así que el recorrido encuesta → Wrapped se sigue por persona. Las respuestas no van a Mixpanel: se guardan en Klaviyo.
+
+Mixpanel se envía sin lotes (`batch_requests:false`), y los eventos que salen al cerrar la página van con `sendBeacon`.
+
+| # | Evento | Cuándo | Propiedades |
+|---|---|---|---|
+| 1 | `encuesta_vista` | Abre la página | `email_en_enlace`, `retomada`, `referrer` |
+| 2 | `encuesta_empezada` | Pulsa «Empezar» | `email_en_enlace` |
+| 3 | `encuesta_pregunta_NN_<pregunta>` | Un evento distinto por pantalla: `_01_email`, `_02_origen`, `_03_origen_detalle` … `_23_contacto` | `indice`, `pregunta`, `numero`, `obligatoria`, `primera_vez`, `segundos_anterior` |
+| 4 | `encuesta_enviada` | Klaviyo confirma el envío (entra en la lista de respuestas y salta el email del Wrapped) | `respondidas`, `satisfaccion`, `recomendado`, `contacto` |
+
+Otros:
+
+| Evento | Cuándo | Propiedades |
+|---|---|---|
+| `encuesta_email_confirmado` | Pasa la pantalla del email (aquí se identifica) | `cambiado` (escribió otro email distinto al del enlace) |
+| `encuesta_pregunta_saltada` | Sigue sin contestar una pregunta opcional | `pregunta`, `indice` |
+| `encuesta_abandonada` | Cierra o sale de la pestaña sin enviar | `indice`, `pregunta`, `respondidas` |
+| `encuesta_error` | Falta un dato obligatorio o falla el envío | `motivo` (`validacion`, `envio`), `pregunta`, `detalle` |
+| `encuesta_cookies_aceptadas` | Acepta el aviso de cookies | |

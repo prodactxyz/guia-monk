@@ -37,6 +37,8 @@
     </section>
   </main>
 
+  <aside id="ck" hidden role="region" aria-label="Cookies"><p>Usamos cookies de analítica (Mixpanel) para saber qué preguntas cuestan y dónde se deja la encuesta. Nada de publicidad.</p><div><button type="button" class="cy" data-ck="si">Aceptar</button><button type="button" class="cn2" data-ck="no">Rechazar</button></div></aside>
+
   <footer class="enc__nav">
     <button type="button" class="enc__back" data-act="back" aria-label="Pregunta anterior"><span aria-hidden="true">←</span> Atrás</button>
     <span class="enc__keys" aria-hidden="true">Pulsa <kbd>Enter ↵</kbd> para seguir</span>
@@ -110,6 +112,14 @@
   .is-on .enc__check circle{animation:encDraw .6s ease forwards}
   .is-on .enc__check path{animation:encDraw .4s ease .45s forwards}
   @keyframes encDraw{to{stroke-dashoffset:0}}
+  #ck{position:fixed;z-index:20;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:520px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;
+    padding:14px 16px;border-radius:14px;background:var(--enc-ink);color:#fff;font-size:14px;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+  #ck[hidden]{display:none}
+  #ck p{margin:0;flex:1 1 240px}
+  #ck div{display:flex;gap:8px}
+  #ck button{border:0;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+  #ck .cy{background:var(--enc-accent);color:#fff}
+  #ck .cn2{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
   @media (max-width:640px){
     .enc__opts--scale{grid-template-columns:repeat(5,minmax(0,1fr))}
     .enc__keys{display:none}
@@ -121,6 +131,39 @@
   }
 </style>
 
+<script>
+/* =====================================================================
+   ANALÍTICA · mismo proyecto de Mixpanel (UE) y mismo aviso de cookies que el Wrapped.
+   Eventos: encuesta_<nombre>. Plan completo en TRACKING_PLAN.md.
+   ===================================================================== */
+const CFG={
+  mpToken:'922c7dd762b5a9303ad6b2ff960e2067',
+  mpHost:'https://api-eu.mixpanel.com',
+  version:'e26-1',
+  debug:/[?&]debug_encuesta=1/.test(location.search)
+};
+{
+const CK='monk_guia_cookies';
+const own=()=>{try{return localStorage.getItem(CK)||''}catch(e){return ''}};
+const ok=()=>own()==='si',pending=()=>!own();
+let ready=false,loading=false;const Q=[];
+const load=()=>{if(loading||!ok())return;loading=true;const m=window.mixpanel=window.mixpanel||[];if(!m.__SV){m._i=[];m.__SV=1.2;m.init=(t,c,n)=>{m._i.push([t,c,n||'mixpanel'])}}m.init(CFG.mpToken,{api_host:CFG.mpHost,persistence:'localStorage',track_pageview:false,ip:false,batch_requests:false,debug:CFG.debug});const s=document.createElement('script');s.async=true;s.src='https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js';s.onload=()=>{try{if(window.mixpanel&&window.mixpanel.track){ready=true;Q.splice(0).forEach(f=>{try{f()}catch(e){}})}}catch(e){}};document.head.appendChild(s)};
+const mp=f=>{if(ok()){load();ready?f():(Q.length<300&&Q.push(f))}else if(pending()&&Q.length<300)Q.push(f)};
+const set=v=>{try{localStorage.setItem(CK,v)}catch(e){}document.querySelectorAll('aside#ck').forEach(a=>a.hidden=true);if(v==='si'){load();EA.track('cookies_aceptadas')}else Q.length=0};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(b)set(b.dataset.ck)});
+if(pending())document.querySelector('aside#ck').hidden=false;
+load();
+let sid;try{sid=sessionStorage.getItem('monk_enc_sid');if(!sid){sid=Math.random().toString(36).slice(2,10)+Date.now().toString(36);sessionStorage.setItem('monk_enc_sid',sid)}}catch(e){sid='x'}
+const utm=Object.fromEntries([...new URLSearchParams(location.search)].filter(([k])=>k.startsWith('utm_')));
+window.EA={
+  track(ev,props={},opts){const name='encuesta_'+ev,p={...props,sesion:sid,version_encuesta:CFG.version,...utm},ts=Date.now()/1000;
+    if(CFG.debug)console.log('[encuesta]',name,p);
+    if(!ok()&&!pending())return;
+    mp(()=>opts?mixpanel.track(name,{...p,time:ts},opts):mixpanel.track(name,{...p,time:ts}))},
+  identify(id,props){mp(()=>{mixpanel.identify(id);mixpanel.people.set(props||{})})}
+};
+}
+</script>
 <script>
 (function () {
   var root = document.getElementById('enc');
@@ -208,6 +251,11 @@
 
   var screens = form.querySelectorAll('.enc__qs');
   var cur = -1;
+  // Un evento por pantalla, como en el Wrapped: encuesta_pregunta_01_email, _02_origen…
+  function slug(i) { return Q[i].p === '$email' ? 'email' : Q[i].p.replace('monk_enc_', ''); }
+  function pev(i) { return 'pregunta_' + String(i + 1).padStart(2, '0') + '_' + slug(i); }
+  var seenQ = {}, tq = Date.now(), sent = false, who = '';
+  function answered() { var n = 0; Q.forEach(function (q, i) { if (q.p !== '$email' && visible(i) && (A[q.p] || '').trim()) n++; }); return n; }
 
   function visible(i) { var q = Q[i]; return !q.when || q.when(A); }
   function field(i) { return screens[i].querySelector('.enc__in'); }
@@ -244,6 +292,11 @@
     to.classList.remove('is-up');
     if (next !== 'done') { fillScreen(next); }
     to.classList.add('is-on');
+    if (next !== 'done') {
+      var secs = Math.round((Date.now() - tq) / 1000); tq = Date.now();
+      EA.track(pev(next), { indice: next, pregunta: slug(next), numero: Q[next].n || null, obligatoria: !!Q[next].req, primera_vez: !seenQ[next], segundos_anterior: secs });
+      seenQ[next] = true;
+    }
     cur = next === 'done' ? cur : next;
     root.classList.toggle('is-q', next !== 'done');
     progress(next === 'done' ? Q.length : next);
@@ -265,8 +318,10 @@
   }
 
   function next() {
-    if (cur < 0) { show(0, 1); return; }
-    if (!valid(cur)) return;
+    if (cur < 0) { EA.track('empezada', { email_en_enlace: !!pe }); show(0, 1); return; }
+    if (!valid(cur)) { EA.track('error', { motivo: 'validacion', pregunta: slug(cur) }); return; }
+    if (Q[cur].p === '$email') { var em = A['$email'].trim().toLowerCase(); if (em !== who) { who = em; EA.identify(em, { $email: em }); } EA.track('email_confirmado', { cambiado: !!pe && em !== pe.toLowerCase() }); }
+    else if (!(A[Q[cur].p] || '').trim() && !Q[cur].last) EA.track('pregunta_saltada', { pregunta: slug(cur), indice: cur });
     if (Q[cur].last) { submit(); return; }
     var n = cur + 1;
     while (n < Q.length && !visible(n)) n++;
@@ -293,8 +348,9 @@
       .then(function (r) { if (!r.ok) throw new Error('perfil ' + r.status); return fetch(base + 'subscriptions/?company_id=' + COMPANY, { method: 'POST', headers: H, body: JSON.stringify(
         { data: { type: 'subscription', attributes: { profile: { data: { type: 'profile', attributes: { email: email, properties: props } } } },
           relationships: { list: { data: { type: 'list', id: LIST } } } } }) }); })
-      .then(function (r) { if (!r.ok) throw new Error('lista ' + r.status); try { localStorage.removeItem(STORE); } catch (e) {} show('done', 1); })
-      .catch(function () { go.disabled = false; go.firstChild.nodeValue = 'Enviar respuestas '; err(cur, 'No se han podido enviar. Revisa tu conexión y vuelve a intentarlo.'); });
+      .then(function (r) { if (!r.ok) throw new Error('lista ' + r.status); try { localStorage.removeItem(STORE); } catch (e) {} sent = true;
+        EA.track('enviada', { respondidas: answered(), satisfaccion: Number(A.monk_enc_satisfaccion) || null, recomendado: A.monk_enc_recomendado || '', contacto: A.monk_enc_contacto || '' }, { transport: 'sendBeacon' }); show('done', 1); })
+      .catch(function (x) { EA.track('error', { motivo: 'envio', detalle: String(x && x.message || 'red') }); go.disabled = false; go.firstChild.nodeValue = 'Enviar respuestas '; err(cur, 'No se han podido enviar. Revisa tu conexión y vuelve a intentarlo.'); });
   }
 
   function pick(i, b) {
@@ -346,6 +402,9 @@
       }
     }
   });
+  // Dónde se deja la encuesta: al cerrar o salir de la pestaña sin enviar
+  window.addEventListener('pagehide', function () { if (!sent) EA.track('abandonada', { indice: cur, pregunta: cur >= 0 ? slug(cur) : 'inicio', respondidas: answered() }, { transport: 'sendBeacon' }); });
+  EA.track('vista', { email_en_enlace: !!pe, retomada: Object.keys(A).length > (pe ? 1 : 0), referrer: document.referrer || '' });
   progress(-1);
 })();
 </script>
