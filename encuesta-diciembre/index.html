@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Tu camino con Monk · Encuesta</title>
+<meta name="description" content="16 preguntas sobre tu experiencia con Monk. Al terminar te enviamos tu Wrapped.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>html,body{margin:0;height:100%;background:#F5F3EE}</style>
+</head>
+<body>
+<div class="enc" id="enc" data-list="Tj9kER" data-company="WTZech" style="--enc-accent: #D9648B; --enc-bg: #F5F3EE; --enc-ink: #263245;">
+  <header class="enc__top">
+    <span class="enc__brand">Monk</span>
+    <div class="enc__bar" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="enc__fill"></span></div>
+    <span class="enc__count" aria-live="polite"></span>
+  </header>
+
+  <main class="enc__stage">
+    <section class="enc__screen enc__screen--intro is-on" data-screen="intro">
+      <p class="enc__kicker">Tu año con Monk</p>
+      <h1 class="enc__h1">Cuéntanos tu camino con Monk</h1>
+      <div class="enc__lead"><p>Soy Xavier, me encargo de las nuevas funciones de Monk. Queremos entender tu camino: desde que nos descubriste hasta hoy. Responde con tus palabras: no hay respuestas buenas ni malas.</p><p>Al terminar te enviamos tu Wrapped: tu año con Monk en números.</p></div>
+      <button type="button" class="enc__go" data-act="start">Empezar <span aria-hidden="true">→</span></button>
+      <p class="enc__hint">16 preguntas · unos 8 minutos</p>
+    </section>
+
+    <div class="enc__form"></div>
+
+    <section class="enc__screen enc__screen--done" data-screen="done" tabindex="-1">
+      <div class="enc__check" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
+      <h2 class="enc__h1">¡Gracias! Tu Wrapped va de camino</h2>
+      <div class="enc__lead"><p>En unos minutos te llega un email con tu 2026 con Monk. Si no lo ves, mira en Promociones o en spam.</p></div>
+    </section>
+  </main>
+
+  <footer class="enc__nav">
+    <button type="button" class="enc__back" data-act="back" aria-label="Pregunta anterior"><span aria-hidden="true">←</span> Atrás</button>
+    <span class="enc__keys" aria-hidden="true">Pulsa <kbd>Enter ↵</kbd> para seguir</span>
+  </footer>
+</div>
+
+<style>
+  .enc{--enc-soft:color-mix(in srgb,var(--enc-ink) 8%,transparent);--enc-mid:color-mix(in srgb,var(--enc-ink) 55%,transparent);
+    position:fixed;inset:0;display:flex;flex-direction:column;background:var(--enc-bg);color:var(--enc-ink);
+    font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;z-index:10}
+  .enc *{box-sizing:border-box}
+  .enc__top{display:flex;align-items:center;gap:16px;padding:18px clamp(20px,4vw,40px)}
+  .enc__brand{font-weight:700;letter-spacing:.02em;font-size:15px}
+  .enc__bar{flex:1;height:4px;border-radius:4px;background:var(--enc-soft);overflow:hidden;max-width:520px;margin:0 auto}
+  .enc__fill{display:block;height:100%;width:0;background:var(--enc-accent);border-radius:4px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+  .enc__count{font-size:13px;color:var(--enc-mid);min-width:48px;text-align:right;font-variant-numeric:tabular-nums}
+  .enc__stage{flex:1;position:relative;overflow:hidden}
+  .enc__form{display:contents}
+  .enc__screen{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+    padding:24px clamp(20px,8vw,120px) 40px;max-width:820px;margin:0 auto;overflow-y:auto;
+    opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
+  .enc__screen.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease .05s,transform .45s cubic-bezier(.2,.8,.2,1) .05s,visibility 0s}
+  .enc__screen.is-up{transform:translateY(-24px)}
+  .enc__kicker{margin:0 0 14px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--enc-accent);font-weight:700}
+  .enc__h1{margin:0 0 18px;font-family:inherit;font-size:clamp(30px,5vw,48px);line-height:1.08;font-weight:700;letter-spacing:-.02em}
+  .enc__lead{font-size:clamp(17px,2vw,20px);line-height:1.5;color:color-mix(in srgb,var(--enc-ink) 80%,transparent);max-width:60ch}
+  .enc__lead p{margin:0 0 10px}
+  .enc__hint{margin:14px 0 0;font-size:14px;color:var(--enc-mid)}
+  .enc__num{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--enc-accent);margin-bottom:12px}
+  .enc__q{margin:0 0 8px;font-size:clamp(23px,3.4vw,32px);line-height:1.2;font-weight:700;letter-spacing:-.01em}
+  .enc__sub{margin:0 0 22px;font-size:16px;color:var(--enc-mid)}
+  .enc__in{width:100%;border:0;border-bottom:2px solid color-mix(in srgb,var(--enc-ink) 25%,transparent);background:transparent;
+    color:inherit;font:inherit;font-size:clamp(20px,2.6vw,26px);padding:10px 0;outline:none;border-radius:0;transition:border-color .2s}
+  .enc__in:focus{border-bottom-color:var(--enc-accent)}
+  textarea.enc__in{resize:none;min-height:52px;line-height:1.4;overflow:hidden}
+  .enc__in::placeholder{color:color-mix(in srgb,var(--enc-ink) 30%,transparent)}
+  .enc__opts{display:grid;gap:10px;max-width:520px}
+  .enc__opts--scale{grid-template-columns:repeat(10,minmax(0,1fr));max-width:640px;gap:6px}
+  .enc__opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 16px;border-radius:12px;cursor:pointer;
+    border:1.5px solid color-mix(in srgb,var(--enc-ink) 18%,transparent);background:color-mix(in srgb,#fff 55%,transparent);
+    color:inherit;font:inherit;font-size:17px;transition:border-color .15s,background .15s,transform .1s}
+  .enc__opt:hover{border-color:var(--enc-accent)}
+  .enc__opt:active{transform:scale(.99)}
+  .enc__opt:focus-visible{outline:3px solid color-mix(in srgb,var(--enc-accent) 45%,transparent);outline-offset:2px}
+  .enc__opt[aria-checked="true"]{border-color:var(--enc-accent);background:color-mix(in srgb,var(--enc-accent) 12%,#fff)}
+  .enc__key{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;font-size:12px;font-weight:700;
+    border:1.5px solid color-mix(in srgb,var(--enc-ink) 22%,transparent);color:var(--enc-mid)}
+  .enc__opt[aria-checked="true"] .enc__key{background:var(--enc-accent);border-color:var(--enc-accent);color:#fff}
+  .enc__opts--scale .enc__opt{justify-content:center;padding:14px 0;font-weight:700;font-variant-numeric:tabular-nums}
+  .enc__scale-l{display:flex;justify-content:space-between;max-width:640px;margin-top:8px;font-size:13px;color:var(--enc-mid)}
+  .enc__row{display:flex;align-items:center;gap:14px;margin-top:26px;flex-wrap:wrap}
+  .enc__go{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;border:0;border-radius:999px;cursor:pointer;
+    background:var(--enc-accent);color:#fff;font:inherit;font-size:17px;font-weight:700;padding:14px 26px;transition:transform .1s,filter .15s}
+  .enc__go:hover{filter:brightness(1.06)}
+  .enc__go:active{transform:scale(.98)}
+  .enc__go:focus-visible{outline:3px solid color-mix(in srgb,var(--enc-accent) 45%,transparent);outline-offset:3px}
+  .enc__go[disabled]{opacity:.6;cursor:progress}
+  .enc__go--ghost{background:transparent;color:var(--enc-ink);border:1.5px solid color-mix(in srgb,var(--enc-ink) 20%,transparent)}
+  .enc__err{min-height:22px;margin-top:10px;font-size:14px;color:#B3261E}
+  .enc__nav{display:flex;align-items:center;justify-content:space-between;padding:14px clamp(20px,4vw,40px) 20px}
+  .enc__back{border:0;background:none;color:var(--enc-mid);font:inherit;font-size:15px;cursor:pointer;padding:8px 4px;visibility:hidden}
+  .enc__back:hover{color:var(--enc-ink)}
+  .enc.is-q .enc__back{visibility:visible}
+  .enc__keys{font-size:13px;color:var(--enc-mid);visibility:hidden}
+  .enc.is-q .enc__keys{visibility:visible}
+  .enc kbd{font:inherit;font-weight:700;padding:2px 6px;border-radius:5px;background:var(--enc-soft)}
+  .enc__screen--done:focus{outline:none}
+  .enc__check svg{width:64px;height:64px;margin-bottom:18px;fill:none;stroke:var(--enc-accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .enc__check circle{stroke-dasharray:151;stroke-dashoffset:151}
+  .enc__check path{stroke-dasharray:40;stroke-dashoffset:40}
+  .is-on .enc__check circle{animation:encDraw .6s ease forwards}
+  .is-on .enc__check path{animation:encDraw .4s ease .45s forwards}
+  @keyframes encDraw{to{stroke-dashoffset:0}}
+  @media (max-width:640px){
+    .enc__opts--scale{grid-template-columns:repeat(5,minmax(0,1fr))}
+    .enc__keys{display:none}
+    .enc__screen{justify-content:flex-start;padding-top:8vh}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .enc__screen,.enc__screen.is-on,.enc__fill{transition:none;transform:none}
+    .is-on .enc__check circle,.is-on .enc__check path{animation:none;stroke-dashoffset:0}
+  }
+</style>
+
+<script>
+(function () {
+  var root = document.getElementById('enc');
+  if (!root) return;
+  var LIST = root.dataset.list, COMPANY = root.dataset.company;
+  var STORE = 'monk_enc_dic26';
+  var SOURCE = 'Página encuesta-diciembre (web)';
+
+  // Cada pregunta guarda su respuesta en el perfil de Klaviyo con la propiedad indicada en "p".
+  var Q = [
+    { p: '$email', t: 'email', n: 0, q: '¿Cuál es tu email?', s: 'El de tu compra o el de la app: así unimos tus respuestas a tu cuenta y te enviamos tu Wrapped.', req: true, ph: 'tu@email.com' },
+    { p: 'monk_enc_origen', t: 'one', n: 1, q: '¿Dónde escuchaste hablar de Monk por primera vez?', req: true,
+      o: ['Anuncio en Instagram o Facebook', 'TikTok', 'Me lo recomendó alguien', 'Prensa, radio o TV', 'Un regalo', 'Otro'] },
+    { p: 'monk_enc_origen_detalle', t: 'long', q: '¿Recuerdas qué decía o quién te lo contó?', s: 'Opcional' },
+    { p: 'monk_enc_primera_impresion', t: 'long', n: 2, q: '¿Qué pensaste al conocer Monk?' },
+    { p: 'monk_enc_decision', t: 'long', n: 3, q: '¿Cómo fue el proceso hasta decidirte?', s: 'La web, reseñas, comparar con otras opciones…' },
+    { p: 'monk_enc_patron', t: 'long', n: 4, q: '¿En qué momento te diste cuenta de que querías cambiar algo de tu uso del móvil?' },
+    { p: 'monk_enc_antes', t: 'one', n: 5, q: '¿Habías usado antes algo parecido?', o: ['Sí', 'No'] },
+    { p: 'monk_enc_antes_cual', t: 'long', q: '¿Qué usaste y qué tal te fue?', when: function (a) { return a.monk_enc_antes === 'Sí'; } },
+    { p: 'monk_enc_llegada', t: 'long', n: 6, q: '¿Qué hiciste cuando llegó tu Monk?', s: '¿Lo usaste solo/a o con tu familia?' },
+    { p: 'monk_enc_familia', t: 'one', q: '¿Lo usáis varias personas en casa?', o: ['Sí', 'No'] },
+    { p: 'monk_enc_hijos_movil', t: 'one', q: '¿Cuántos hijos o hijas con móvil hay en casa?', o: ['0', '1', '2', '3 o más'] },
+    { p: 'monk_enc_objetivo', t: 'short', n: 7, q: '¿Qué objetivo de tiempo de pantalla te pusiste?', ph: 'Ej.: menos de 1 hora al día' },
+    { p: 'monk_enc_momento_aha', t: 'long', n: 8, q: '¿Cuándo sentiste por primera vez que Monk te servía?', s: 'Cuéntanos ese momento.' },
+    { p: 'monk_enc_emergencia', t: 'one', n: 9, q: '¿Has usado algún desbloqueo de emergencia?', o: ['Sí', 'No'] },
+    { p: 'monk_enc_emergencia_detalle', t: 'long', q: '¿Qué pasó?', when: function (a) { return a.monk_enc_emergencia === 'Sí'; } },
+    { p: 'monk_enc_modo', t: 'one', n: 10, q: '¿Cómo sueles monkear?', o: ['Con horarios', 'A mano, tocando el Monk', 'Las dos cosas'] },
+    { p: 'monk_enc_ultimo_monkeo', t: 'short', q: '¿Cuándo fue tu último monkeo?', ph: 'Ej.: anoche, al cenar' },
+    { p: 'monk_enc_tiempo_recuperado', t: 'long', n: 11, q: '¿Qué haces con el tiempo que recuperas?', s: '¿A qué le robaba tiempo el móvil?' },
+    { p: 'monk_enc_recomendado', t: 'one', n: 12, q: '¿Le has hablado de Monk a alguien?', o: ['Sí', 'No'] },
+    { p: 'monk_enc_como_explicas', t: 'long', n: 13, q: '¿Cómo explicas Monk a otra persona?' },
+    { p: 'monk_enc_satisfaccion', t: 'scale', n: 14, q: 'Del 1 al 10, ¿qué satisfacción tienes con Monk?', req: true },
+    { p: 'monk_enc_comentarios', t: 'long', n: 15, q: '¿Tienes alguna pregunta o algo más que quieras contarnos?', s: 'Opcional' },
+    { p: 'monk_enc_contacto', t: 'one', n: 16, q: '¿Podemos volver a escribirte para enseñarte novedades y pedirte opinión?', o: ['Sí', 'No'], last: true }
+  ];
+  var TOTAL = 16;
+  var KEYS = 'ABCDEFGHIJ';
+
+  var form = root.querySelector('.enc__form');
+  var fill = root.querySelector('.enc__fill');
+  var bar = root.querySelector('.enc__bar');
+  var count = root.querySelector('.enc__count');
+  var intro = root.querySelector('[data-screen="intro"]');
+  var done = root.querySelector('[data-screen="done"]');
+
+  var A = {};
+  try { A = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch (e) { A = {}; }
+  var params = new URLSearchParams(location.search);
+  var pe = (params.get('email') || '').trim().replace(/ /g, '+');
+  if (pe && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(pe)) A['$email'] = pe;
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(A)); } catch (e) {} }
+
+  // Construye una pantalla por pregunta.
+  Q.forEach(function (q, i) {
+    var id = 'encq' + i;
+    var head = (q.n ? '<span class="enc__num">' + q.n + ' <span aria-hidden="true">→</span></span>' : '') +
+      '<h2 class="enc__q" id="' + id + 'l">' + esc(q.q) + '</h2>' + (q.s ? '<p class="enc__sub">' + esc(q.s) + '</p>' : '');
+    var body = '';
+    if (q.t === 'one' || q.t === 'scale') {
+      var opts = q.t === 'scale' ? ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'] : q.o;
+      body = '<div class="enc__opts' + (q.t === 'scale' ? ' enc__opts--scale' : '') + '" role="radiogroup" aria-labelledby="' + id + 'l">' +
+        opts.map(function (o, k) {
+          return '<button type="button" class="enc__opt" role="radio" aria-checked="false" data-v="' + esc(o) + '">' +
+            (q.t === 'scale' ? esc(o) : '<span class="enc__key" aria-hidden="true">' + KEYS[k] + '</span>' + esc(o)) + '</button>';
+        }).join('') + '</div>' +
+        (q.t === 'scale' ? '<div class="enc__scale-l" aria-hidden="true"><span>Nada</span><span>Muchísimo</span></div>' : '');
+    } else if (q.t === 'long') {
+      body = '<textarea class="enc__in" rows="1" aria-labelledby="' + id + 'l" placeholder="' + esc(q.ph || 'Escribe aquí tu respuesta…') + '"></textarea>';
+    } else {
+      body = '<input class="enc__in" type="' + (q.t === 'email' ? 'email' : 'text') + '" aria-labelledby="' + id + 'l"' +
+        (q.t === 'email' ? ' autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false"' : '') +
+        ' placeholder="' + esc(q.ph || 'Escribe aquí…') + '">';
+    }
+    var fs = document.createElement('div');
+    fs.className = 'enc__screen enc__qs';
+    fs.setAttribute('role', 'group');
+    fs.setAttribute('aria-labelledby', id + 'l');
+    fs.dataset.i = i;
+    fs.innerHTML = head + body + '<div class="enc__err" role="alert"></div>' +
+      '<div class="enc__row"><button type="button" class="enc__go" data-act="next">' + (q.last ? 'Enviar respuestas' : 'Siguiente') + ' <span aria-hidden="true">' + (q.last ? '' : '→') + '</span></button></div>';
+    form.appendChild(fs);
+  });
+
+  var screens = form.querySelectorAll('.enc__qs');
+  var cur = -1;
+
+  function visible(i) { var q = Q[i]; return !q.when || q.when(A); }
+  function field(i) { return screens[i].querySelector('.enc__in'); }
+
+  function fillScreen(i) {
+    var q = Q[i], v = A[q.p] || '', s = screens[i];
+    if (q.t === 'one' || q.t === 'scale') {
+      s.querySelectorAll('.enc__opt').forEach(function (b) { b.setAttribute('aria-checked', b.dataset.v === v ? 'true' : 'false'); });
+    } else { field(i).value = v; grow(field(i)); }
+    updGo(i);
+  }
+  function updGo(i) {
+    var q = Q[i], go = screens[i].querySelector('[data-act="next"]');
+    if (q.last) return;
+    var has = !!(A[q.p] || '').trim();
+    go.firstChild.nodeValue = (!has && !q.req && q.t !== 'one') ? 'Saltar ' : 'Siguiente ';
+  }
+  function grow(t) { if (t && t.tagName === 'TEXTAREA') { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; } }
+
+  function progress(i) {
+    var n = 0;
+    for (var k = 0; k <= i && k < Q.length; k++) if (Q[k].n) n = Q[k].n;
+    var pct = i < 0 ? 0 : Math.round((n / TOTAL) * 100);
+    fill.style.width = pct + '%';
+    bar.setAttribute('aria-valuenow', pct);
+    count.textContent = n > 0 ? n + ' / ' + TOTAL : '';
+  }
+
+  function show(next, dir) {
+    var from = cur < 0 ? intro : screens[cur];
+    var to = next === 'done' ? done : screens[next];
+    from.classList.remove('is-on');
+    from.classList.toggle('is-up', dir > 0);
+    to.classList.remove('is-up');
+    if (next !== 'done') { fillScreen(next); }
+    to.classList.add('is-on');
+    cur = next === 'done' ? cur : next;
+    root.classList.toggle('is-q', next !== 'done');
+    progress(next === 'done' ? Q.length : next);
+    setTimeout(function () {
+      if (next === 'done') { done.focus(); return; }
+      var f = field(next) || to.querySelector('.enc__opt[aria-checked="true"]') || to.querySelector('.enc__opt');
+      if (f && window.matchMedia('(hover: hover)').matches) f.focus({ preventScroll: true });
+      else if (f && f.classList.contains('enc__opt')) f.focus({ preventScroll: true });
+    }, 380);
+  }
+
+  function err(i, msg) { screens[i].querySelector('.enc__err').textContent = msg || ''; }
+
+  function valid(i) {
+    var q = Q[i], v = (A[q.p] || '').trim();
+    if (q.t === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { err(i, v ? 'Revisa el email: parece que falta algo.' : 'Necesitamos tu email para unir tus respuestas a tu cuenta.'); return false; }
+    if (q.req && !v) { err(i, 'Elige una opción para seguir.'); return false; }
+    err(i, ''); return true;
+  }
+
+  function next() {
+    if (cur < 0) { show(0, 1); return; }
+    if (!valid(cur)) return;
+    if (Q[cur].last) { submit(); return; }
+    var n = cur + 1;
+    while (n < Q.length && !visible(n)) n++;
+    show(n, 1);
+  }
+  function back() {
+    if (cur <= 0) { screens[0].classList.remove('is-on'); intro.classList.add('is-on'); cur = -1; root.classList.remove('is-q'); progress(-1); return; }
+    var p = cur - 1;
+    while (p > 0 && !visible(p)) p--;
+    show(p, -1);
+  }
+
+  function submit() {
+    var go = screens[cur].querySelector('[data-act="next"]');
+    go.disabled = true; go.firstChild.nodeValue = 'Enviando… ';
+    var props = { monk_enc_fecha: 'dic-2026', monk_enc_fuente: SOURCE };
+    Q.forEach(function (q, i) { if (q.p !== '$email' && visible(i) && (A[q.p] || '').trim()) props[q.p] = A[q.p].trim(); });
+    var email = A['$email'].trim().toLowerCase();
+    var H = { 'Content-Type': 'application/vnd.api+json', 'Accept': 'application/vnd.api+json', 'revision': '2024-10-15' };
+    var base = 'https://a.klaviyo.com/client/';
+    // 1) Guarda las respuestas en el perfil. 2) Lo añade a la lista de respuestas, que dispara el email del Wrapped.
+    fetch(base + 'profiles/?company_id=' + COMPANY, { method: 'POST', headers: H, body: JSON.stringify(
+      { data: { type: 'profile', attributes: { email: email, properties: props } } }) })
+      .then(function (r) { if (!r.ok) throw new Error('perfil ' + r.status); return fetch(base + 'subscriptions/?company_id=' + COMPANY, { method: 'POST', headers: H, body: JSON.stringify(
+        { data: { type: 'subscription', attributes: { profile: { data: { type: 'profile', attributes: { email: email, properties: props } } } },
+          relationships: { list: { data: { type: 'list', id: LIST } } } } }) }); })
+      .then(function (r) { if (!r.ok) throw new Error('lista ' + r.status); try { localStorage.removeItem(STORE); } catch (e) {} show('done', 1); })
+      .catch(function () { go.disabled = false; go.firstChild.nodeValue = 'Enviar respuestas '; err(cur, 'No se han podido enviar. Revisa tu conexión y vuelve a intentarlo.'); });
+  }
+
+  function pick(i, b) {
+    var q = Q[i];
+    A[q.p] = b.dataset.v; save();
+    screens[i].querySelectorAll('.enc__opt').forEach(function (x) { x.setAttribute('aria-checked', x === b ? 'true' : 'false'); });
+    err(i, ''); updGo(i);
+    if (!q.last) setTimeout(next, 260);
+  }
+
+  root.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.classList.contains('enc__opt')) { pick(+b.closest('.enc__qs').dataset.i, b); return; }
+    var act = b.dataset.act;
+    if (act === 'start' || act === 'next') next();
+    if (act === 'back') back();
+  });
+  form.addEventListener('input', function (e) {
+    var t = e.target; if (!t.classList.contains('enc__in')) return;
+    var i = +t.closest('.enc__qs').dataset.i;
+    A[Q[i].p] = t.value; save(); grow(t); updGo(i);
+    if (screens[i].querySelector('.enc__err').textContent) err(i, '');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.isComposing) return;
+    var t = e.target;
+    if (e.key === 'Enter') {
+      if (t.tagName === 'TEXTAREA' && e.shiftKey) return;
+      if (t.tagName === 'BUTTON' && t.dataset.act !== undefined && t.dataset.act !== 'next') return;
+      if (t.classList && t.classList.contains('enc__opt')) { e.preventDefault(); pick(+t.closest('.enc__qs').dataset.i, t); return; }
+      if (done.classList.contains('is-on')) return;
+      e.preventDefault(); next(); return;
+    }
+    if (cur >= 0 && !done.classList.contains('is-on') && t.tagName !== 'TEXTAREA' && t.tagName !== 'INPUT' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      var q = Q[cur];
+      if (q.t === 'one') {
+        var k = KEYS.indexOf(e.key.toUpperCase());
+        var opts = screens[cur].querySelectorAll('.enc__opt');
+        if (k >= 0 && opts[k]) { pick(cur, opts[k]); opts[k].focus(); }
+      } else if (q.t === 'scale' && /^[0-9]$/.test(e.key)) {
+        var v = e.key === '0' ? '10' : e.key;
+        var o = screens[cur].querySelector('.enc__opt[data-v="' + v + '"]');
+        if (o) { pick(cur, o); o.focus(); }
+      }
+      if ((e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'ArrowRight' || e.key === 'ArrowLeft') && t.classList.contains('enc__opt')) {
+        var all = Array.prototype.slice.call(screens[cur].querySelectorAll('.enc__opt'));
+        var j = all.indexOf(t) + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1);
+        if (all[j]) { e.preventDefault(); all[j].focus(); }
+      }
+    }
+  });
+  progress(-1);
+})();
+</script>
+</body>
+</html>

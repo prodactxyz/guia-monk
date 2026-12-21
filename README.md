@@ -27,3 +27,11 @@ Resumen del año para quienes están en **Enfoque manual**, a un paso de Autoenf
 4. Flow de Klaviyo: disparador `Wrapped · solicitado`, filtro «`wrapped_id` existe», email con el botón a `{{ person.wrapped_url }}`.
 
 Demo con datos inventados: `/wrapped/?id=demo2026#k=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8`
+
+## Encuesta diciembre 2026 (`/encuesta-diciembre/`)
+
+Encuesta de 16 preguntas, una por pantalla, para la campaña «Entrevista a referral». El email 1 de Klaviyo enlaza a `/encuesta-diciembre/?email={{ email }}`, que deja el email ya rellenado.
+
+- Al enviarla guarda las respuestas en el perfil de Klaviyo (propiedades `monk_enc_*`) y añade a la persona a la lista «Encuesta clientes dic 2026 (respuestas)». Entrar en esa lista dispara el email con su Wrapped.
+- Usa la API pública de Klaviyo (`a.klaviyo.com/client/…` con el ID público de la cuenta): no lleva claves privadas.
+- Las respuestas a medias se guardan solo en el navegador de la persona (`localStorage`) y se borran al enviar.
