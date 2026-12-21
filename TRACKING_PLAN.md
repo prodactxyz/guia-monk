@@ -110,5 +110,6 @@ Otros:
 | `encuesta_email_confirmado` | Pasa la pantalla del email (aquí se identifica) | `cambiado` (escribió otro email distinto al del enlace) |
 | `encuesta_pregunta_saltada` | Sigue sin contestar una pregunta opcional | `pregunta`, `indice` |
 | `encuesta_abandonada` | Cierra o sale de la pestaña sin enviar | `indice`, `pregunta`, `respondidas` |
+| `encuesta_wrapped_pulsado` | Pulsa «Ver mi Wrapped ahora» en la pantalla final (solo sale si el email trae su enlace) | — |
 | `encuesta_error` | Falta un dato obligatorio o falla el envío | `motivo` (`validacion`, `envio`), `pregunta`, `detalle` |
 | `encuesta_cookies_aceptadas` | Acepta el aviso de cookies | |
