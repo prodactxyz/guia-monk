@@ -51,18 +51,21 @@
     position:fixed;inset:0;display:flex;flex-direction:column;background:var(--enc-bg);color:var(--enc-ink);
     font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;z-index:10}
   .enc *{box-sizing:border-box}
-  .enc__top{display:flex;align-items:center;gap:16px;padding:18px clamp(20px,4vw,40px)}
+  .enc__top{display:flex;align-items:center;gap:16px;width:100%;max-width:820px;margin:0 auto;padding:18px clamp(20px,8vw,120px)}
   .enc__brand{font-weight:700;letter-spacing:.02em;font-size:15px}
-  .enc__bar{flex:1;height:4px;border-radius:4px;background:var(--enc-soft);overflow:hidden;max-width:520px;margin:0 auto}
+  .enc__bar{flex:1;height:4px;border-radius:4px;background:var(--enc-soft);overflow:hidden}
   .enc__fill{display:block;height:100%;width:0;background:var(--enc-accent);border-radius:4px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
-  .enc__count{font-size:13px;color:var(--enc-mid);min-width:48px;text-align:right;font-variant-numeric:tabular-nums}
+  .enc__count{font-size:13px;color:var(--enc-mid);min-width:48px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   .enc__stage{flex:1;position:relative;overflow:hidden}
   .enc__form{display:contents}
-  .enc__screen{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+  .enc__screen{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-start;
     padding:24px clamp(20px,8vw,120px) 40px;max-width:820px;margin:0 auto;overflow-y:auto;
     opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
   .enc__screen.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease .05s,transform .45s cubic-bezier(.2,.8,.2,1) .05s,visibility 0s}
   .enc__screen.is-up{transform:translateY(-24px)}
+  .enc__screen>:first-child{margin-top:auto}
+  .enc__screen>:last-child{margin-bottom:auto}
+  .enc:has(#ck:not([hidden])) .enc__screen{padding-bottom:150px}
   .enc__kicker{margin:0 0 14px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--enc-accent);font-weight:700}
   .enc__h1{margin:0 0 18px;font-family:inherit;font-size:clamp(30px,5vw,48px);line-height:1.08;font-weight:700;letter-spacing:-.02em}
   .enc__lead{font-size:clamp(17px,2vw,20px);line-height:1.5;color:color-mix(in srgb,var(--enc-ink) 80%,transparent);max-width:60ch}
@@ -103,7 +106,7 @@
   .enc__go[disabled]{opacity:.6;cursor:progress}
   .enc__go--ghost{background:transparent;color:var(--enc-ink);border:1.5px solid color-mix(in srgb,var(--enc-ink) 20%,transparent)}
   .enc__err{min-height:22px;margin-top:10px;font-size:14px;color:#B3261E}
-  .enc__nav{display:flex;align-items:center;justify-content:space-between;padding:14px clamp(20px,4vw,40px) 20px}
+  .enc__nav{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:820px;margin:0 auto;padding:14px clamp(20px,8vw,120px) 20px}
   .enc__back{border:0;background:none;color:var(--enc-mid);font:inherit;font-size:15px;cursor:pointer;padding:8px 4px;visibility:hidden}
   .enc__back:hover{color:var(--enc-ink)}
   .enc.is-q .enc__back{visibility:visible}
@@ -128,7 +131,9 @@
   @media (max-width:640px){
     .enc__opts--scale{grid-template-columns:repeat(6,minmax(0,1fr))}
     .enc__keys{display:none}
-    .enc__screen{justify-content:flex-start;padding-top:8vh}
+    .enc__screen{padding-top:6vh}
+    .enc__screen>:first-child{margin-top:0}
+    .enc:has(#ck:not([hidden])) .enc__screen{padding-bottom:190px}
   }
   @media (prefers-reduced-motion:reduce){
     .enc__screen,.enc__screen.is-on,.enc__fill{transition:none;transform:none}
