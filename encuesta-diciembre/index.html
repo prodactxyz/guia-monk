@@ -7,14 +7,13 @@
 <meta name="referrer" content="no-referrer">
 <title>Tu camino con Monk · Encuesta</title>
 <meta name="description" content="17 preguntas sobre tu experiencia con Monk. Al terminar te enviamos tu Wrapped.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<style>html,body{margin:0;height:100%;background:#F5F3EE}</style>
+<link rel="preload" href="fonts/creato-display-regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/creato-display-bold.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Creato Display";src:url(fonts/creato-display-regular.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Creato Display";src:url(fonts/creato-display-medium.woff2) format("woff2");font-weight:500;font-display:swap}@font-face{font-family:"Creato Display";src:url(fonts/creato-display-bold.woff2) format("woff2");font-weight:700;font-display:swap}html,body{margin:0;height:100%;background:#DDE6EE}</style>
 </head>
 <body>
-<div class="enc" id="enc" data-list="Tj9kER" data-company="WTZech" style="--enc-accent: #D9648B; --enc-bg: #F5F3EE; --enc-ink: #263245;">
+<div class="enc" id="enc" data-list="Tj9kER" data-company="WTZech" style="--enc-accent: #41546B; --enc-bg: linear-gradient(180deg,#A9C4D5 0%,#CBD9E4 38%,#F0F0F0 100%); --enc-ink: #263245;">
   <header class="enc__top">
-    <span class="enc__brand">Monk</span>
+    <img class="enc__brand" src="logo-monk.png" alt="Monk" width="84" height="30">
     <div class="enc__bar" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="enc__fill"></span></div>
     <span class="enc__count" aria-live="polite"></span>
   </header>
@@ -49,12 +48,12 @@
 <style>
   .enc{--enc-soft:color-mix(in srgb,var(--enc-ink) 8%,transparent);--enc-mid:color-mix(in srgb,var(--enc-ink) 55%,transparent);
     position:fixed;inset:0;display:flex;flex-direction:column;background:var(--enc-bg);color:var(--enc-ink);
-    font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;z-index:10}
+    font-family:"Creato Display","IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;z-index:10}
   .enc *{box-sizing:border-box}
   .enc__top{display:flex;align-items:center;gap:16px;width:100%;max-width:820px;margin:0 auto;padding:18px clamp(20px,8vw,120px)}
-  .enc__brand{font-weight:700;letter-spacing:.02em;font-size:15px}
+  .enc__brand{display:block;height:28px;width:auto}
   .enc__bar{flex:1;height:4px;border-radius:4px;background:var(--enc-soft);overflow:hidden}
-  .enc__fill{display:block;height:100%;width:0;background:var(--enc-accent);border-radius:4px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+  .enc__fill{display:block;height:100%;width:0;background:linear-gradient(90deg,#263245 0%,#5C7E97 60%,#7FA7C1 100%);border-radius:4px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
   .enc__count{font-size:13px;color:var(--enc-mid);min-width:48px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   .enc__stage{flex:1;position:relative;overflow:hidden}
   .enc__form{display:contents}
@@ -139,6 +138,18 @@
     .enc__screen,.enc__screen.is-on,.enc__fill{transition:none;transform:none}
     .is-on .enc__check circle,.is-on .enc__check path{animation:none;stroke-dashoffset:0}
   }
+  /* Marca monktag.com: botones en píldora con degradado gris azulado, tarjetas de cristal */
+  .enc__bar{background:rgba(38,50,69,.12)}
+  .enc__h1,.enc__q{font-weight:500;letter-spacing:-.02em}
+  .enc__opt{background:rgba(255,255,255,.55);border-color:rgba(38,50,69,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .enc__opt:hover{border-color:#5C7E97;background:rgba(255,255,255,.75)}
+  .enc__opt[aria-checked="true"]{border-color:#263245;background:rgba(255,255,255,.9);box-shadow:0 0 0 1px #263245 inset}
+  .enc__opt[aria-checked="true"] .enc__key{background:#263245;border-color:#263245}
+  .enc__go{background:linear-gradient(73deg,#7D8EA3 0%,#41546B 55%,#263245 100%);font-weight:500;letter-spacing:.01em;box-shadow:0 8px 22px rgba(38,50,69,.22)}
+  .enc__go--ghost{background:rgba(255,255,255,.5);box-shadow:none}
+  .enc__in{border-bottom-color:rgba(38,50,69,.3)}
+  .enc__in:focus{border-bottom-color:#263245}
+  #ck .cy{background:linear-gradient(73deg,#7FA7C1 0%,#41546B 100%)}
 </style>
 
 <script>
