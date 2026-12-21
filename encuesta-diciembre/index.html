@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <title>Tu camino con Monk · Encuesta</title>
-<meta name="description" content="16 preguntas sobre tu experiencia con Monk. Al terminar te enviamos tu Wrapped.">
+<meta name="description" content="17 preguntas sobre tu experiencia con Monk. Al terminar te enviamos tu Wrapped.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>html,body{margin:0;height:100%;background:#F5F3EE}</style>
@@ -25,7 +25,7 @@
       <h1 class="enc__h1">Cuéntanos tu camino con Monk</h1>
       <div class="enc__lead"><p>Soy Xavier, me encargo de las nuevas funciones de Monk. Queremos entender tu camino: desde que nos descubriste hasta hoy. Responde con tus palabras: no hay respuestas buenas ni malas.</p><p>Al terminar te enviamos tu Wrapped: tu año con Monk en números.</p></div>
       <button type="button" class="enc__go" data-act="start">Empezar <span aria-hidden="true">→</span></button>
-      <p class="enc__hint">16 preguntas · unos 5 minutos</p>
+      <p class="enc__hint">17 preguntas · unos 5 minutos</p>
     </section>
 
     <div class="enc__form"></div>
@@ -225,9 +225,12 @@ window.EA={
     { p: 'monk_enc_falta', t: 'many', n: 15, q: '¿Qué le falta a Monk para ser un 10?', s: 'Puedes marcar varias.', x: ['Nada'],
       o: ['Monk para el ordenador', 'Usar más de un Monk con mi móvil', 'Ver mis datos y mi progreso', 'Cuenta para toda la familia', 'Nada', 'Otro'] },
     { p: 'monk_enc_comentarios', t: 'long', q: '¿Algo más que quieras contarnos?', s: 'Opcional' },
-    { p: 'monk_enc_contacto', t: 'one', n: 16, q: '¿Podemos volver a escribirte?', o: ['Sí, por email', 'Sí, por WhatsApp', 'Sí, y quiero probar novedades antes que nadie', 'No'], last: true }
+    { p: 'monk_enc_suscripcion_ia', t: 'one', n: 16, q: '¿Quieres ser de los primeros en probar nuestra suscripción?',
+      s: 'Estamos creando una suscripción mensual: nuestra IA sigue cómo usas Monk y te ayuda a mejorar mes a mes. Buscamos a los primeros en probarla.',
+      o: ['Sí, apúntame a la lista', 'Quizá, cuéntame más', 'No me interesa'] },
+    { p: 'monk_enc_contacto', t: 'one', n: 17, q: '¿Podemos volver a escribirte?', o: ['Sí, por email', 'Sí, por WhatsApp', 'Sí, y quiero probar novedades antes que nadie', 'No'], last: true }
   ];
-  var TOTAL = 16;
+  var TOTAL = 17;
   var KEYS = 'ABCDEFGHIJ';
 
   var form = root.querySelector('.enc__form');
