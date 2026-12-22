@@ -258,7 +258,7 @@ window.EA={
   // El email trae el enlace a su Wrapped en el fragmento (#w=...), que no llega a ningún servidor.
   var WR = '', hw = location.hash.indexOf('#w=') === 0 ? location.hash.slice(3) : '';
   try { hw = decodeURIComponent(hw); } catch (e) {}
-  if (/^https:\/\/prodactxyz\.github\.io\/guia-monk\/wrapped\/\?id=[0-9a-f]{8,32}#k=[A-Za-z0-9_-]{20,60}$/.test(hw)) WR = hw;
+  if (/^https:\/\/prodactxyz\.github\.io\/guia-monk\/wrapped(-beta)?\/\?id=[0-9a-f]{8,32}#k=[A-Za-z0-9_-]{20,60}$/.test(hw)) WR = hw;
   if (pe && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(pe)) A['$email'] = pe;
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
