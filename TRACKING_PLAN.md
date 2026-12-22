@@ -113,3 +113,7 @@ Otros:
 | `encuesta_wrapped_pulsado` | Pulsa «Ver mi Wrapped ahora» en la pantalla final (solo sale si el email trae su enlace) | — |
 | `encuesta_error` | Falta un dato obligatorio o falla el envío | `motivo` (`validacion`, `envio`), `pregunta`, `detalle` |
 | `encuesta_cookies_aceptadas` | Acepta el aviso de cookies | |
+
+## Guía «Mejora tu hábito» (`mejoratuhabito/`)
+
+Eventos `guia_<nombre>` en Mixpanel (proyecto UE) desde `GuiaAnalytics.track`, solo con consentimiento: el banner de Shopify si existe; si no, el aviso propio `#ck` (`localStorage.monk_guia_cookies`). Al dejar el email se identifica en Mixpanel y Klaviyo; con la casilla de marketing se suscribe a la lista UnAW4K. Nuevo: `guia_cookies_aceptadas`.
