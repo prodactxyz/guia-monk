@@ -108,6 +108,11 @@
   .enc__nav{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:820px;margin:0 auto;padding:14px clamp(20px,8vw,120px) 20px}
   .enc__back{border:0;background:none;color:var(--enc-mid);font:inherit;font-size:15px;cursor:pointer;padding:8px 4px;visibility:hidden}
   .enc__back:hover{color:var(--enc-ink)}
+  /* Botón Siguiente fijo abajo a la derecha, en la línea del pie (junto a «Atrás») */
+  .enc__nav{justify-content:flex-start;gap:24px;min-height:72px}
+  .enc.is-q .enc__screen .enc__row:has([data-act="next"]){position:fixed;z-index:12;margin:0;
+    right:max(clamp(20px,8vw,120px),calc((100vw - 820px)/2 + clamp(20px,8vw,120px)));bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  .enc:has(#ck:not([hidden])) .enc__screen .enc__row:has([data-act="next"]){bottom:calc(12px + env(safe-area-inset-bottom,0px))}
   .enc.is-q .enc__back{visibility:visible}
   .enc__keys{font-size:13px;color:var(--enc-mid);visibility:hidden}
   .enc.is-q .enc__keys{visibility:visible}
