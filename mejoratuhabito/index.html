@@ -376,6 +376,24 @@ body{padding-bottom:0}
 #chkList .row small{grid-column:1}
 #chkList .tick{grid-column:2}
 .perfil .ph{position:sticky;top:0;z-index:2;background:var(--solid)}
+/* ===== móvil: barra inferior pegada al borde y contenido más arriba ===== */
+html{overflow-x:clip}
+.dock{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
+.dock::after{content:"";position:absolute;left:0;right:0;top:100%;height:240px;background:var(--bg)}
+@media(max-width:560px){
+.stage{padding-top:14px;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+.ico{display:none}
+.sh{margin-bottom:16px}
+.step .eye{margin-bottom:8px}
+.step h2{font-size:27px;line-height:1.1}
+.step .lead{--lead:16px;margin-top:8px}
+.calc,.card{padding:16px}
+#lTabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%;max-width:calc(100vw - 2*var(--gut))}
+#lTabs .chip{flex:none;min-height:40px}
+.loop{margin-top:14px;gap:0}
+.ring{display:none}
+.lc{margin-bottom:8px}
+}
 #ck{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:18px;background:#263245;color:#eaf0f5;font-size:14px;line-height:1.45;box-shadow:var(--sombra)}
 #ck[hidden]{display:none}#ck p{margin:0;flex:1 1 240px}#ck div{display:flex;gap:8px}
 #ck button{border:0;border-radius:999px;min-height:44px;padding:0 18px;font:600 14px var(--sans);cursor:pointer}
