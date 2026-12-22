@@ -24,7 +24,7 @@
       <h1 class="enc__h1">Cuéntanos tu camino con Monk</h1>
       <div class="enc__lead"><p>Soy Xavier, me encargo de las nuevas funciones de Monk. Queremos entender tu camino: desde que nos descubriste hasta hoy. Responde con tus palabras: no hay respuestas buenas ni malas.</p><p>Al terminar te enviamos tu Wrapped: tu año con Monk en números.</p></div>
       <button type="button" class="enc__go" data-act="start">Empezar <span aria-hidden="true">→</span></button>
-      <p class="enc__hint">Unos 5 minutos</p>
+      <p class="enc__hint">Unos 3 minutos</p>
     </section>
 
     <div class="enc__form"></div>
@@ -194,54 +194,40 @@ window.EA={
   var SOURCE = 'Página encuesta-diciembre (web)';
 
   // Cada pregunta guarda su respuesta en el perfil de Klaviyo con la propiedad indicada en "p".
-  var USED = ['1 o 2 veces, al principio', 'De vez en cuando', 'A menudo'];
   var Q = [
     { p: '$email', t: 'email', n: 0, q: '¿Cuál es tu email?', s: 'El de tu compra o el de la app: así unimos tus respuestas a tu cuenta y te enviamos tu Wrapped.', req: true, ph: 'tu@email.com' },
     { p: 'monk_enc_origen', t: 'one', n: 1, q: '¿Dónde conociste Monk?', req: true,
       o: ['Anuncio en Instagram', 'Un creador en Instagram', 'TikTok', 'YouTube', 'Me lo recomendó alguien', 'Me lo regalaron', 'Google', 'Prensa, radio o TV', 'Otro'] },
-    { p: 'monk_enc_origen_detalle', t: 'short', q: '¿Qué recuerdas de lo que viste?', s: 'Opcional', ph: 'Ej.: un vídeo de una madre con sus hijos' },
-    { p: 'monk_enc_primera_impresion', t: 'one', n: 2, q: '¿Qué pensaste la primera vez que lo viste?',
-      o: ['Justo lo que necesitaba', 'Me dio curiosidad', 'Que a mí no me funcionaría', 'Que era caro', 'No entendí bien qué era'] },
-    { p: 'monk_enc_decision', t: 'one', n: 3, q: '¿Cómo te decidiste?',
+    { p: 'monk_enc_decision', t: 'one', n: 2, q: '¿Cómo te decidiste?',
       o: ['Lo compré en el momento', 'Miré la web y las reseñas unos días', 'Lo hablé antes con alguien de casa', 'Esperé a una oferta', 'Me lo regalaron'] },
-    { p: 'monk_enc_patron', t: 'one', n: 4, q: '¿Cuándo te diste cuenta de que el móvil te quitaba tiempo?',
+    { p: 'monk_enc_patron', t: 'one', n: 3, q: '¿Cuándo te diste cuenta de que el móvil te quitaba tiempo?',
       o: ['Por la noche, no podía soltarlo', 'Al ver el tiempo de pantalla', 'Me costaba concentrarme al estudiar o trabajar', 'Me lo dijo alguien de casa', 'Por cómo lo usaban mis hijos', 'Otro'] },
-    { p: 'monk_enc_antes', t: 'many', n: 5, q: 'Antes de Monk, ¿probaste algo para frenar?', s: 'Puedes marcar varias.', x: ['Nada'],
+    { p: 'monk_enc_antes', t: 'many', n: 4, q: 'Antes de Monk, ¿probaste algo para frenar?', s: 'Puedes marcar varias.', x: ['Nada'],
       o: ['Nada', 'Los límites del propio móvil', 'Otra app de bloqueo', 'Dejar el móvil en otra habitación', 'Un móvil básico', 'Otro'] },
     { p: 'monk_enc_antes_fallo', t: 'one', q: '¿Por qué no te funcionó?', when: function (a) { return !!(a.monk_enc_antes || '').split('; ').filter(function (v) { return v && v !== 'Nada'; }).length; },
       o: ['Me lo saltaba con un toque', 'Se me olvidaba ponerlo', 'Unos días frenaba y otros no', 'Otro'] },
-    { p: 'monk_enc_llegada', t: 'one', n: 6, q: 'Cuando llegó el Monk, ¿cuándo lo pusiste en marcha?',
+    { p: 'monk_enc_llegada', t: 'one', n: 5, q: 'Cuando llegó el Monk, ¿cuándo lo pusiste en marcha?',
       o: ['El mismo día', 'Durante la primera semana', 'Tardé más de una semana', 'Aún no lo he puesto en marcha'] },
     { p: 'monk_enc_familia', t: 'one', q: '¿Quién lo usa?', o: ['Solo yo', 'Mi pareja y yo', 'Toda la familia'] },
-    { p: 'monk_enc_hijos_movil', t: 'one', q: '¿Tus hijos tienen móvil?', o: ['No tengo hijos', 'No tienen móvil', 'Sí, menores de 12', 'Sí, de 12 a 17'] },
-    { p: 'monk_enc_objetivo', t: 'one', n: 7, q: '¿Qué objetivo de tiempo de pantalla te pusiste?',
-      o: ['Menos de 1 h', 'De 1 a 2 h', 'De 2 a 4 h', 'Más de 4 h', 'No puse ninguno', 'No me acuerdo'] },
-    { p: 'monk_enc_momento_aha', t: 'one', n: 8, q: '¿Cuándo notaste por primera vez que te servía?',
+    { p: 'monk_enc_momento_aha', t: 'one', n: 6, q: '¿Cuándo notaste por primera vez que te servía?',
       o: ['El primer día', 'La primera semana', 'El primer mes', 'Aún no lo he notado'] },
     { p: 'monk_enc_aha_momento', t: 'one', q: '¿En qué momento?', when: function (a) { return !!a.monk_enc_momento_aha && a.monk_enc_momento_aha !== 'Aún no lo he notado'; },
       o: ['Por la noche', 'Estudiando', 'Trabajando', 'En familia', 'Al despertar', 'Otro'] },
-    { p: 'monk_enc_emergencia', t: 'one', n: 9, q: '¿Has usado algún desbloqueo de emergencia?',
-      o: ['Nunca', '1 o 2 veces, al principio', 'De vez en cuando', 'A menudo', 'No sabía que existían'] },
-    { p: 'monk_enc_emergencia_detalle', t: 'one', q: '¿Qué pasó la última vez?', when: function (a) { return USED.indexOf(a.monk_enc_emergencia) >= 0; },
-      o: ['Una urgencia de verdad', 'No pude resistirme', 'Me fui de casa con el móvil monkeado', 'No sabía que eran limitados', 'Otro'] },
-    { p: 'monk_enc_modo', t: 'one', n: 10, q: '¿Cómo monkeas normalmente?',
+    { p: 'monk_enc_modo', t: 'one', n: 7, q: '¿Cómo monkeas normalmente?',
       o: ['Con un horario', 'Acerco el móvil al Monk cuando quiero', 'Las dos cosas', 'Ahora mismo no lo uso'] },
     { p: 'monk_enc_ultimo_monkeo', t: 'one', q: '¿Cuándo fue la última vez?', o: ['Hoy', 'Esta semana', 'Este mes', 'Hace más de un mes'] },
-    { p: 'monk_enc_tiempo_recuperado', t: 'many', n: 11, q: 'La última vez que tuviste el móvil monkeado, ¿qué hiciste en ese tiempo?', s: 'Puedes marcar varias.', x: ['Nada en especial'],
-      o: ['Dormir', 'Estudiar', 'Trabajar', 'Estar con la familia o la pareja', 'Leer', 'Deporte', 'Nada en especial', 'Otro'] },
-    { p: 'monk_enc_recomendado', t: 'one', n: 12, q: '¿Le has hablado de Monk a alguien?',
+    { p: 'monk_enc_recomendado', t: 'one', n: 8, q: '¿Le has hablado de Monk a alguien?',
       o: ['No', 'A 1 persona', 'A entre 2 y 5', 'A más de 5', 'Alguien ya lo ha comprado por mí'] },
-    { p: 'monk_enc_como_explicas', t: 'long', n: 13, q: '¿Cómo se lo explicas?', s: 'Con tus palabras, como se lo contarías a un amigo.', when: function (a) { return a.monk_enc_recomendado !== 'No'; } },
-    { p: 'monk_enc_satisfaccion', t: 'scale', n: 14, q: 'Del 0 al 10, ¿cuánto recomendarías Monk?', req: true },
-    { p: 'monk_enc_falta', t: 'many', n: 15, q: '¿Qué le falta a Monk para ser un 10?', s: 'Puedes marcar varias.', x: ['Nada'],
+    { p: 'monk_enc_como_explicas', t: 'long', n: 9, q: '¿Cómo se lo explicas?', s: 'Con tus palabras, como se lo contarías a un amigo.', when: function (a) { return a.monk_enc_recomendado !== 'No'; } },
+    { p: 'monk_enc_satisfaccion', t: 'scale', n: 10, q: 'Del 0 al 10, ¿cuánto recomendarías Monk?', req: true },
+    { p: 'monk_enc_falta', t: 'many', n: 11, q: '¿Qué le falta a Monk para ser un 10?', s: 'Puedes marcar varias.', x: ['Nada'],
       o: ['Monk para el ordenador', 'Usar más de un Monk con mi móvil', 'Ver mis datos y mi progreso', 'Cuenta para toda la familia', 'Nada', 'Otro'] },
-    { p: 'monk_enc_comentarios', t: 'long', q: '¿Algo más que quieras contarnos?', s: 'Opcional' },
-    { p: 'monk_enc_suscripcion_ia', t: 'one', n: 16, q: '¿Quieres ser de los primeros en probar nuestras nuevas funcionalidades?',
+    { p: 'monk_enc_suscripcion_ia', t: 'one', n: 12, q: '¿Quieres ser de los primeros en probar nuestras nuevas funcionalidades?',
       s: 'Estamos preparando cosas nuevas, como un seguimiento con nuestra IA que te ayuda a mejorar mes a mes. Nos encantaría que las probaras antes que nadie y nos dijeras qué te parecen.',
       o: ['Sí, cuenta conmigo', 'Quizá, cuéntame más', 'No, gracias'] },
-    { p: 'monk_enc_contacto', t: 'one', n: 17, q: '¿Podemos volver a escribirte?', o: ['Sí, por email', 'Sí, por WhatsApp', 'Sí, y quiero probar novedades antes que nadie', 'No'], last: true }
+    { p: 'monk_enc_contacto', t: 'one', n: 13, q: '¿Podemos volver a escribirte?', o: ['Sí, por email', 'Sí, por WhatsApp', 'Sí, y quiero probar novedades antes que nadie', 'No'], last: true }
   ];
-  var TOTAL = 17;
+  var TOTAL = 13;
   var KEYS = 'ABCDEFGHIJ';
 
   var form = root.querySelector('.enc__form');
