@@ -13,7 +13,7 @@ cifrados que nadie puede leer sin ese email.
 
 Columnas del CSV (una fila por persona):
     email, nombre, fecha_alta (AAAA-MM-DD),
-    dias_uso_ano, horas_ano, horas_recuperadas (si falta: 1 h por día de uso),
+    dias_uso_ano, horas_ano, horas_recuperadas (si falta, se deja vacía y esa parte no sale),
     semana_L, semana_M, semana_X, semana_J, semana_V, semana_S, semana_D
         (% de semanas del año en que usó Monk ese día),
     horario_hora (HH:MM), horario_dias (letras LMXJVSD que cubre su horario),
@@ -27,7 +27,8 @@ Necesita: pip install cryptography
 import base64, csv, json, os, secrets, sys
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
-BASE = 'https://prodactxyz.github.io/guia-monk/wrapped/'
+# El enlace que va en el email. WRAPPED_BASE permite usar la versión de prueba (wrapped-beta).
+BASE = os.environ.get('WRAPPED_BASE', 'https://prodactxyz.github.io/guia-monk/wrapped/')
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'wrapped', 'data')
 OUT = os.path.join(ROOT, 'fuera')
@@ -39,14 +40,14 @@ DAYS = 'LMXJVSD'
 
 
 def record(row):
-    num = lambda k: int(round(float(row.get(k) or 0)))
+    # Un dato que falta se queda en None: el wrapped no enseña esa parte. Nunca se rellena con un supuesto.
+    num = lambda k: None if str(row.get(k) or '').strip() == '' else int(round(float(row[k])))
     d = {k: num(k) for k in INT}
-    if not d['horas_recuperadas']:
-        d['horas_recuperadas'] = d['dias_uso_ano']
     d['email'] = (row['email'] or '').strip().lower()
     d['nombre'] = (row['nombre'] or '').strip().split(' ')[0].capitalize()
     d['fecha_alta'] = row['fecha_alta'].strip()[:10]
-    d['semana'] = {k: num('semana_' + k) for k in DAYS}
+    sem = {k: num('semana_' + k) for k in DAYS}
+    d['semana'] = sem if all(v is not None for v in sem.values()) else None
     d['horario_hora'] = (row.get('horario_hora') or '').strip()[:5]
     d['horario_dias'] = ''.join(c for c in (row.get('horario_dias') or '').upper() if c in DAYS)
     d['codigo'] = (row.get('codigo') or '').strip()
@@ -72,7 +73,7 @@ def main(path):
         w.writerow(['email', 'wrapped_id', 'wrapped_key', 'wrapped_url', 'wrapped_arquetipo'])
         for row in rows:
             wid, key = seal(record(row))
-            w.writerow([row['email'].strip().lower(), wid, key, f'{BASE}?id={wid}#k={key}', 'Enfoque manual'])
+            w.writerow([row['email'].strip().lower(), wid, key, f'{BASE}?id={wid}#k={key}', (row.get('arquetipo') or '').strip()])
     print(f'{len(rows)} wrapped en wrapped/data/ · claves en fuera/klaviyo_wrapped.csv (no subir al repo)')
 
 
