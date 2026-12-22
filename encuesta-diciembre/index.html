@@ -371,7 +371,7 @@ window.EA={
   function submit() {
     var go = screens[cur].querySelector('[data-act="next"]');
     go.disabled = true; go.firstChild.nodeValue = 'Enviando… ';
-    var props = { monk_enc_fecha: 'dic-2026', monk_enc_fuente: SOURCE };
+    var props = { monk_enc_fecha: 'dic-2026', monk_enc_ts: new Date().toISOString(), monk_enc_fuente: SOURCE };
     Q.forEach(function (q, i) { if (q.p !== '$email' && visible(i) && (A[q.p] || '').trim()) props[q.p] = A[q.p].trim(); });
     var email = A['$email'].trim().toLowerCase();
     var H = { 'Content-Type': 'application/vnd.api+json', 'Accept': 'application/vnd.api+json', 'revision': '2024-10-15' };
