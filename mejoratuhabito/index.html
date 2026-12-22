@@ -460,11 +460,12 @@ html{overflow-x:clip}
 <article class="step" id="p-prios" data-ap="cuenta" hidden>
 <header class="sh"><span class="ico" data-ic="star"></span><p class="eye" data-eye></p><h2 id="prioT" tabindex="-1">¿Y qué harías tú con ese tiempo?</h2><p class="lead" id="prioP">Haz primero la cuenta y te enseñamos qué harías con ese tiempo.</p></header>
 <div class="card lock" id="prioLock">Todavía no hay cuenta. <a href="#p-cuenta">Hacer la cuenta</a></div>
-<div id="prioBody" hidden><div id="prioChips"></div><div class="stats" id="stats"></div></div>
+<div id="prioBody" hidden><div id="prioChips"></div></div>
 </article>
 
 <article class="step" id="p-email" data-ap="cuenta" hidden>
-<header class="sh"><span class="ico" data-ic="mail"></span><p class="eye" data-eye></p><h2 tabindex="-1">Guarda tu cuenta y sigue.</h2><p class="lead">Déjanos tu email para pasar a la segunda parte: cómo funciona un hábito y tu plan con el Monk.</p></header>
+<header class="sh"><span class="ico" data-ic="mail"></span><p class="eye" data-eye></p><h2 tabindex="-1">Esta es tu cuenta.</h2><p class="lead">Déjanos tu email y te la enviamos con toda la información. Después pasas a la segunda parte: cómo funciona un hábito y tu plan con el Monk.</p></header>
+<div class="card sumc" id="cuentaSum"></div>
 <div class="card gate">
 <label for="gemail">Tu email</label><input id="gemail" type="email" inputmode="email" maxlength="120" autocomplete="email" placeholder="nombre@email.com">
 <label class="chk"><input type="checkbox" id="gpriv"><span>He leído y acepto la <a href="https://monktag.com/policies/privacy-policy" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
@@ -488,8 +489,7 @@ html{overflow-x:clip}
 </article>
 
 <article class="step" id="f-bucle" data-ap="funciona" hidden>
-<header class="sh"><span class="ico" data-ic="loop"></span><p class="eye" data-eye></p><h2 tabindex="-1">Todo hábito sigue los mismos cuatro pasos.</h2><p class="lead">Da igual que sea un café, unas galletas o salir a correr. Elige un ejemplo y míralo paso a paso.</p></header>
-<div class="chips" id="lTabs"></div>
+<header class="sh"><span class="ico" data-ic="loop"></span><p class="eye" data-eye></p><h2 tabindex="-1">Todo hábito sigue los mismos cuatro pasos.</h2><p class="lead">Da igual que sea un café, unas galletas o salir a correr. Míralo con el café de por la mañana.</p></header>
 <div class="loop"><div class="ring"><svg viewBox="0 0 320 320" id="ringSvg" aria-hidden="true"></svg><p>y vuelta<br>a empezar</p></div><div id="lCards"></div></div>
 </article>
 
@@ -526,10 +526,8 @@ html{overflow-x:clip}
 
 <!-- ============ 3 · TU PLAN ============ -->
 <article class="step" id="p-senales" data-ap="plan" hidden>
-<header class="sh"><span class="ico" data-ic="eye"></span><p class="eye" data-eye></p><h2 tabindex="-1">¿Cuándo coges el móvil sin darte cuenta?</h2><p class="lead">Casi nunca decides cogerlo. Lo coges porque aparece una señal: te despiertas, llegas al sofá, esperas a que salga el café. Y la mano va sola. Marca las tuyas.</p></header>
+<header class="sh"><span class="ico" data-ic="eye"></span><p class="eye" data-eye></p><h2 tabindex="-1">¿Cuándo coges más el móvil sin darte cuenta?</h2><p class="lead">Casi nunca decides cogerlo. Lo coges porque aparece una señal: te despiertas, llegas al sofá, esperas a que salga el café. Y la mano va sola. Elige la que más te pasa.</p></header>
 <div class="chips" id="cueChips"></div>
-<div class="tips" id="cueTips"></div>
-<div class="fld" style="max-width:420px" id="worstW" hidden><label for="worst">¿Cuál es la peor?</label><select id="worst"></select></div>
 </article>
 
 <article class="step" id="p-sitio" data-ap="plan" hidden>
@@ -549,7 +547,6 @@ html{overflow-x:clip}
 <div class="card" style="max-width:640px"><div class="f2"><div style="grid-column:1/-1"><label for="anchor">Monkeo mi móvil</label><select id="anchor"></select></div>
 <div><label for="tin">A las</label><input id="tin" type="time"></div><div><label for="tout">Lo recupero a las</label><input id="tout" type="time"></div></div>
 <p class="note" style="margin:16px 0 0">Estas mismas horas las dejas en la app, en Horarios, y el móvil se monkea solo aunque se te olvide.</p></div>
-<div class="prev"><h3>Así queda tu día</h3><ol class="day" id="day"></ol></div>
 </article>
 
 <article class="step" id="p-identidad" data-ap="plan" hidden>
@@ -570,11 +567,14 @@ html{overflow-x:clip}
 </article>
 
 <article class="step" id="p-compromiso" data-ap="plan" hidden>
-<header class="sh"><span class="ico" data-ic="pen"></span><p class="eye" data-eye></p><h2 tabindex="-1">Tu compromiso.</h2><p class="lead">Léelo una vez. Es lo que vas a hacer, con tus palabras.</p></header>
+<header class="sh"><span class="ico" data-ic="pen"></span><p class="eye" data-eye></p><h2 tabindex="-1">Tu plan.</h2><p class="lead">Esto es lo que has elegido. Léelo una vez: es lo que vas a hacer, con tus palabras.</p></header>
 <div class="card pact">
 <h3>Mi plan Monk</h3>
 <div class="f2"><div><label for="name">Tu nombre</label><input id="name" maxlength="40"></div><div><label for="buddy">Se lo cuento a</label><input id="buddy" placeholder="Tu testigo" maxlength="40"></div></div>
 <dl class="sum" id="sum"></dl>
+<div class="tip" id="cueTip" style="margin-top:18px"></div>
+<div class="prev"><h3>Así queda tu día</h3><ol class="day" id="day"></ol></div>
+<p class="note" style="margin:18px 0 0">Cuando firmes, te enviamos tu plan por email con toda la información.</p>
 <div id="signBox"></div>
 </div>
 </article>
@@ -718,8 +718,7 @@ const pieces=()=>{const c=cv(),ok=calcOk();return[
 {g:'Tu cuenta',k:'rec',l:'Recuperas',d:ok,v:ok?`${fmtH(S.rec)} · ${fmt(c.yr)} años`:'',h:'p-res'},
 {g:'Tu cuenta',k:'pri',l:'Tiempo para',d:S.prios.length>0&&ok,v:S.prios.join(', '),h:'p-prios',n:1},
 {g:'Tu cuenta',k:'em',l:'Email',d:!!S.emailOk,v:S.email,h:'p-email',n:1},
-{g:'Tu hábito',k:'cue',l:'Señales',d:S.cues.length>0,v:S.cues.map(id=>(CUES.find(x=>x[0]===id)||[])[1]).filter(Boolean).join(', '),h:'p-senales',n:1},
-{g:'Tu hábito',k:'wor',l:'La peor',d:!!worstCue(),v:(worstCue()||[])[1]||'',h:'p-senales',n:1},
+{g:'Tu hábito',k:'wor',l:'Cuándo',d:!!worstCue(),v:(worstCue()||[])[1]||'',h:'p-senales',n:1},
 {g:'Tu plan',k:'pla',l:'Monk en',d:S.place>=0,v:placeName(),h:'p-sitio',n:1},
 {g:'Tu plan',k:'sw',l:'En su lugar',d:!!S.swap,v:S.swap,h:'p-recompensa',n:1},
 {g:'Tu plan',k:'hor',l:'Horario',d:!!(S.anchor&&S.tin&&S.tout),v:S.anchor&&S.tin&&S.tout?`${S.tin} → ${S.tout}`:'',h:'p-cuando',n:1},
@@ -737,7 +736,7 @@ if(S.buddy.trim())p+=10;else m.push('tu testigo');
 return{p,m}};
 /* ---------- qué hace falta para seguir ---------- */
 const GATE={'p-cuenta':()=>calcOk(),'p-res':()=>calcOk(),'p-prios':()=>calcOk()&&S.prios.length>0,'p-email':()=>!!S.emailOk,'p-senales':()=>!!worstCue(),'p-sitio':()=>S.place>=0,'p-recompensa':()=>!!S.swap,'p-cuando':()=>!!(S.anchor&&S.tin&&S.tout),'p-identidad':()=>!!S.ident.trim()};
-const HINT={'p-res':'Haz primero la cuenta.','p-prios':'Elige al menos una para continuar.','p-email':'Déjanos tu email para seguir.','p-senales':'Marca una señal y di cuál es la peor.','p-sitio':'Elige dónde lo dejas para continuar.','p-recompensa':'Elige qué harás en su lugar.','p-cuando':'Faltan el momento y las dos horas.','p-identidad':'Termina la frase para continuar.'};
+const HINT={'p-res':'Haz primero la cuenta.','p-prios':'Elige al menos una para continuar.','p-email':'Déjanos tu email para seguir.','p-senales':'Elige una para continuar.','p-sitio':'Elige dónde lo dejas para continuar.','p-recompensa':'Elige qué harás en su lugar.','p-cuando':'Faltan el momento y las dos horas.','p-identidad':'Termina la frase para continuar.'};
 const stepDone=id=>id==='p-compromiso'?!!S.signed:id==='p-primer'?!!S.moved:GATE[id]?GATE[id]():!!S.vis[id];
 const firstOpen=ap=>{const l=IN_AP(ap);return l.find(id=>!stepDone(id))||l[0]};
 const nextOf=id=>ORDER[ORDER.indexOf(id)+1];
@@ -846,17 +845,15 @@ const tot=H*12,lived=Math.min(tot,(+S.age)*12),ph=Math.min(tot-lived,Math.round(
 $('#dots').innerHTML=Array.from({length:tot},(_,i)=>`<i class="${i<lived?'':i<tot-ph?'q':i<tot-ph+rc?'r':'m'}"></i>`).join('');
 $('#dotNote').textContent=`Cada punto es un mes de tu vida, hasta los ${H}. Los oscuros son los del móvil, si los juntáramos todos. La cuenta: horas al día por los años que te quedan hasta los ${H}${H===84?', la esperanza de vida en España según el INE (2024)':''}.`;
 $('#prioT').textContent=`¿Y qué harías tú con ${fmt(c.yr)} años?`;
-$('#prioP').textContent=`Elige lo que de verdad harías, todo lo que quieras. Te decimos en qué se convierte ${fmt(S.rec)} h menos al día.`;
+$('#prioP').textContent=`Elige lo que de verdad harías, todo lo que quieras. Al final de este apartado te decimos en qué se convierte.`;
 $('#prioChips').innerHTML=Object.entries(PRIOS).map(([g,l])=>`<div class="grp"><p class="eye">${g}</p><div class="chips">${l.map(x=>chip(x,S.prios.includes(x),`data-prio="${esc(x)}"`)).join('')}</div></div>`).join('');
 const n=Math.round(S.rec*365);
-$('#stats').innerHTML=S.prios.map(p=>{const s=STAT[p];return`<div class="card stat"><span class="ser">${(s[0]==='d'?Math.round(n/8):n).toLocaleString('es-ES')}</span><span>${s[1]}</span></div>`}).join('');
+$('#cuentaSum').innerHTML=`<p class="eye">Tu respuesta</p><p>Usas el móvil unas <b>${fmt(c.h)} h al día</b>. De aquí a los ${H} años son <b>${fmt(c.y)} años</b> mirando la pantalla. Con ${fmt(S.rec)} h menos al día recuperas <b>${fmt(c.yr)} años</b>.</p>`+(S.prios.length?`<p class="eye" style="margin-top:18px">Lo que harías con ese tiempo, cada año</p><div class="stats" style="margin-top:8px">${S.prios.map(p=>{const s=STAT[p];return`<div class="card stat"><span class="ser">${(s[0]==='d'?Math.round(n/8):n).toLocaleString('es-ES')}</span><span>${s[1]}</span></div>`}).join('')}</div>`:'');
 }
 function renderPlan(){
 $('#cueChips').innerHTML=CUES.map(c=>chip(c[1],S.cues.includes(c[0]),`data-cue="${c[0]}"`)).join('');
-$('#cueTips').innerHTML=CUES.filter(c=>S.cues.includes(c[0])).map(c=>`<div class="tip"><p class="eye">${esc(c[1])}</p><p>${esc(c[2])}</p></div>`).join('');
-$('#worstW').hidden=!S.cues.length;
-$('#worst').innerHTML=`<option value="">Elige una</option>`+CUES.filter(c=>S.cues.includes(c[0])).map(c=>`<option value="${c[0]}"${S.worst===c[0]?' selected':''}>${esc(c[1])}</option>`).join('');
 const so=swapOpts();
+{const w=worstCue();$('#cueTip').hidden=!w;$('#cueTip').innerHTML=w?`<p class="eye">Para «${esc(w[1].toLowerCase())}»</p><p>${esc(w[2])}</p>`:''}
 $('#swapChips').innerHTML=so.map(x=>chip(x,S.swap===x,`data-swap="${esc(x)}"`)).join('')+(S.swap&&!so.includes(S.swap)?chip(S.swap,true,`data-swap="${esc(S.swap)}"`):'');
 $('#swapP').textContent=S.prios.length?'Sale de lo que elegiste en tu cuenta. Empieza por una versión tan pequeña que no puedas decir que no: dos minutos.':'Empieza por una versión tan pequeña que no puedas decir que no: dos minutos. Primero se crea el hábito y después se hace más grande.';
 }
@@ -877,8 +874,7 @@ const rows=[['Elige tus apps en la app de Monk','Solo se pueden elegir desde den
 $('#chkList').innerHTML=rows.map((r,i)=>`<button type="button" class="row" data-chk="${i}" aria-pressed="${!!S.chk[i]}"><b>${esc(r[0])}</b><small>${esc(r[1])}</small><span class="tick">${ico('check')}</span></button>`).join('');
 $('#doneBox').innerHTML=S.moved?`<div class="card hecho"><span class="ser">Noche 1</span><p><b>Primera repetición contada.</b> No cuentes días: cuenta noches cumplidas. Y si una falla, nunca dos seguidas.</p><div class="nxt"><button type="button" class="btn ghost" data-act="copy">Copiar mi plan</button><button type="button" class="btn ghost" data-go="inicio">Volver al índice</button><button type="button" class="btn ghost" data-act="unmove">Deshacer</button></div></div>`:''}
 function renderLoop(){
-const x=LX[S.loop];
-$('#lTabs').innerHTML=Object.entries(LX).map(([k,v])=>chip(v[0],S.loop===k,`data-loop="${k}"`)).join('');
+const x=LX.cafe;
 $('#lCards').innerHTML=LS.map((l,i)=>`<button type="button" class="lc" data-ls="${i}" aria-pressed="${S.ls===i}"><span class="num">${i+1}</span><b>${l[0]}</b><span>${l[1]}</span><em>Ejemplo: <b>${x[i+1]}</b></em><span class="il" style="background:${TILE[i]}"><svg viewBox="0 0 100 100" aria-hidden="true">${ILL[S.loop][i]}</svg></span></button>`).join('');
 const pt=[[160,50],[270,160],[160,270],[50,160]];let s=`<circle cx="160" cy="160" r="110" fill="none" stroke="var(--line)" stroke-width="14"/><circle cx="160" cy="160" r="110" fill="none" stroke="var(--steel)" stroke-width="2" stroke-dasharray="2 7"/>`;
 for(let i=0;i<4;i++){const a=(i*90-45)*Math.PI/180,px=160+110*Math.cos(a),py=160+110*Math.sin(a);s+=`<path d="M-6 -6L6 0L-6 6z" fill="var(--soft)" transform="translate(${px} ${py}) rotate(${i*90+45})"/>`}
@@ -889,7 +885,7 @@ const stopLoop=()=>{clearInterval(lt);lt=null};
 const startLoop=()=>{stopLoop();if(touched||reduced())return;lt=setInterval(()=>{S.ls=(S.ls+1)%4;renderLoop()},2600)};
 function renderForm(){
 const P=pieces(),g=k=>P.find(x=>x.k===k);
-const rows=[['Yo',S.name.trim(),'p-compromiso'],['Soy alguien que',S.ident.trim(),'p-identidad'],['Mi peor señal',g('wor').v,'p-senales'],['Mi Monk vive',g('pla').d?LAD[S.place][0].toLowerCase():'','p-sitio'],['En su lugar',S.swap?`${S.swap}${S.prep.trim()?', con '+S.prep.trim():''}`:'','p-recompensa'],['Lo monkeo',S.anchor&&S.tin?`${S.anchor}, a las ${S.tin}`:'','p-cuando'],['Lo recupero',S.tout?`a las ${S.tout}`:'','p-cuando'],['Se lo cuento a',S.buddy.trim(),'p-compromiso'],['Si fallo','Nunca dos seguidos: vuelvo esa misma noche.','']];
+const rows=[['Yo',S.name.trim(),'p-compromiso'],['Soy alguien que',S.ident.trim(),'p-identidad'],['Cuándo lo cojo más',g('wor').v,'p-senales'],['Mi Monk vive',g('pla').d?LAD[S.place][0].toLowerCase():'','p-sitio'],['En su lugar',S.swap?`${S.swap}${S.prep.trim()?', con '+S.prep.trim():''}`:'','p-recompensa'],['Lo monkeo',S.anchor&&S.tin?`${S.anchor}, a las ${S.tin}`:'','p-cuando'],['Lo recupero',S.tout?`a las ${S.tout}`:'','p-cuando'],['Se lo cuento a',S.buddy.trim(),'p-compromiso'],['Si fallo','Nunca dos seguidos: vuelvo esa misma noche.','']];
 $('#sum').innerHTML=rows.map(([k,v,h])=>`<div><dt>${k}</dt><dd class="${v?'':'no'}">${v?esc(v):`<a href="#${h}">Falta por rellenar</a>`}</dd></div>`).join('');
 const miss=missing();let h='';
 if(S.signed)h=`<div class="signed"><span class="ser">Firmado</span><span class="note">${esc(S.signed)}</span></div><div class="nxt"><button type="button" class="btn ghost" data-act="unsign">Deshacer firma</button></div>`;
@@ -915,7 +911,7 @@ $('#gpriv').addEventListener('change',e=>T('casilla_marcada',{casilla:'privacida
 $('#gmkt').addEventListener('change',e=>T('casilla_marcada',{casilla:'marketing',activa:e.target.checked}));
 $('#gemail').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();via='enter';primary().run()}});
 $('#anchor').addEventListener('change',e=>{S.anchor=e.target.value;T('ancla_elegida',{ancla:S.anchor});renderAfter()});
-$('#worst').addEventListener('change',e=>{S.worst=e.target.value;T('peor_senal',{senal:(worstCue()||[])[1]||null,id_senal:S.worst});renderAfter()});
+
 $('#rec').addEventListener('input',e=>{S.rec=+e.target.value;renderAfter()});
 $('#rec').addEventListener('change',()=>T('recuperar_fijado',{horas_recupera:S.rec,anos_recupera:r1(cv().yr)}));
 $('#p-cuenta').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();via='enter';primary().run()}});
@@ -940,7 +936,7 @@ if(t.id==='ph'){if(mobile())syncSheet(false);return}
 if(t.id==='tag'){if(dbusy)return;dbusy=true;t.classList.add('tap');setTimeout(()=>{dm=!dm;T('demo_monk',{estado:dm?'monkeado':'abierto'});renderDemo();t.classList.remove('tap');dbusy=false},reduced()?0:520);return}
 if(d.u!==undefined){const u=U[+d.u];S.hh=String(u[1]);S.mm=u[2]?String(u[2]):'0';T('uso_elegido',{opcion:u[0],horas_movil:hours()});renderAfter()}
 else if(d.prio){S.prios=tog(S.prios,d.prio);T('prioridad_marcada',{prioridad:d.prio,activa:S.prios.includes(d.prio),n_prioridades:S.prios.length});renderAfter()}
-else if(d.cue){S.cues=tog(S.cues,d.cue);if(!S.cues.includes(S.worst))S.worst='';if(S.cues.length===1)S.worst=S.cues[0];T('senal_marcada',{senal:(CUES.find(c=>c[0]===d.cue)||[])[1],id_senal:d.cue,activa:S.cues.includes(d.cue),n_senales:S.cues.length});renderAfter()}
+else if(d.cue){S.cues=S.cues.includes(d.cue)&&S.cues.length===1?[]:[d.cue];S.worst=S.cues[0]||'';T('senal_marcada',{senal:(CUES.find(c=>c[0]===d.cue)||[])[1],id_senal:d.cue,activa:S.cues.includes(d.cue),n_senales:S.cues.length});renderAfter()}
 else if(d.place!==undefined){S.place=+d.place;T('sitio_elegido',{sitio:LAD[S.place][3],escalon:S.place+1,desde_recomendacion:false});renderAfter()}
 else if(d.rec!==undefined){S.place=+d.rec;T('sitio_elegido',{sitio:LAD[S.place][3],escalon:S.place+1,escalon_recomendado:S.place+1,desde_recomendacion:true});renderAfter()}
 else if(d.swap){S.swap=d.swap;T('recompensa_elegida',{recompensa:S.swap});renderAfter()}
@@ -964,7 +960,7 @@ $('#apps').innerHTML=APPS.map(a=>`<div class="app ${a[2]?'b':''}"><i>${ico(a[1])
 $('#stripes').innerHTML=Array.from({length:32},(_,i)=>`<i class="${[0,2,3,5,8,9,12,14,17,19,20,24,27,29].includes(i)?'d':''}"></i>`).join('');
 renderDemo();
 let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
-S={...mk(),...saved};if(!S.vis||typeof S.vis!=='object')S.vis={};if(!Array.isArray(S.chk))S.chk=[false,false,false];if(!(S.place>=0&&S.place<LAD.length))S.place=-1;S.placeTxt='';
+S={...mk(),...saved};if(!S.vis||typeof S.vis!=='object')S.vis={};if(!Array.isArray(S.chk))S.chk=[false,false,false];if(!(S.place>=0&&S.place<LAD.length))S.place=-1;if(S.cues.length>1)S.cues=S.worst&&S.cues.includes(S.worst)?[S.worst]:[];S.loop='cafe';S.placeTxt='';
 GA.resumeIdentity(S.emailOk?S.email:'');
 setInputs();renderAll();
 T('vista',{reanuda:!!S.last,ultimo_paso:S.last||null,referrer:document.referrer||null});
