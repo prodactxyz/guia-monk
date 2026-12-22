@@ -378,6 +378,7 @@ body{padding-bottom:0}
 .perfil .ph{position:sticky;top:0;z-index:2;background:var(--solid)}
 /* ===== móvil: barra inferior pegada al borde y contenido más arriba ===== */
 html{overflow-x:clip}
+@media(min-width:1040px){.perfil{max-height:calc(100dvh - 78px - 92px - env(safe-area-inset-bottom))}}
 .dock{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
 .dock::after{content:"";position:absolute;left:0;right:0;top:100%;height:240px;background:var(--bg)}
 @media(max-width:560px){
