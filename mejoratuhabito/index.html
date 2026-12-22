@@ -656,6 +656,10 @@ window.GuiaAnalytics={
   subscribe(email,firstName){
     return fetch('https://a.klaviyo.com/client/subscriptions/?company_id='+ANALYTICS.klaviyoCompany,{method:'POST',keepalive:true,headers:{'content-type':'application/vnd.api+json',accept:'application/vnd.api+json',revision:'2024-10-15'},body:JSON.stringify({data:{type:'subscription',attributes:{custom_source:'Guía del hábito /mejoratuhabito',profile:{data:{type:'profile',attributes:{email,...(firstName?{first_name:firstName}:{}),subscriptions:{email:{marketing:{consent:'SUBSCRIBED'}}}}}}},relationships:{list:{data:{type:'list',id:ANALYTICS.klaviyoList}}}}})}).catch(()=>{});
   },
+  /* Evento para el email con su resumen: lo pide la persona al dejar su email, así que no depende de las cookies */
+  send(email,name,props){
+    return fetch('https://a.klaviyo.com/client/events/?company_id='+ANALYTICS.klaviyoCompany,{method:'POST',keepalive:true,headers:{'content-type':'application/vnd.api+json',accept:'application/vnd.api+json',revision:'2024-10-15'},body:JSON.stringify({data:{type:'event',attributes:{properties:{...props,version_guia:ANALYTICS.version},metric:{data:{type:'metric',attributes:{name}}},profile:{data:{type:'profile',attributes:{email}}}}}})}).catch(()=>{});
+  },
   resumeIdentity(email){identified=!!email}
 };
 }
@@ -753,6 +757,7 @@ const c=cv();
 GA.identify(em,S.name.trim(),{guia_horas_movil:hours(),guia_edad:+S.age,guia_anos_movil:r1(c.y),guia_prioridades:S.prios.join(', '),guia_marketing:S.mkt});
 if(S.mkt)GA.subscribe(em,S.name.trim());
 T('email_enviado',{marketing:S.mkt});
+{const n=Math.round(S.rec*365);GA.send(em,'Guía · Resumen de tu cuenta',{horas_movil:fmt(c.h),edad:+S.age,hasta:hz(),anos_movil:fmt(c.y),dias_al_ano:c.days,horas_recupera:fmt(S.rec),anos_recupera:fmt(c.yr),prioridades:S.prios,equivalencias:S.prios.map(p=>{const x=STAT[p];return x?`${(x[0]==='d'?Math.round(n/8):n).toLocaleString('es-ES')} ${x[1]}`:''}).filter(Boolean)})}
 T('fase1_completada',{horas_movil:hours(),edad:+S.age,anos_movil:r1(c.y),horas_recupera:S.rec,anos_recupera:r1(c.yr),prioridades:S.prios,n_prioridades:S.prios.length});
 renderAfter();return true}
 /* ---------- acción principal de la barra ---------- */
@@ -762,7 +767,9 @@ er.hidden=true;S.calc=true;const c=cv();T('cuenta_calculada',{horas_movil:hours(
 function copyPlan(){const txt='MI PLAN MONK\n'+$$('#sum div').map(d=>`${$('dt',d).textContent}: ${$('dd',d).textContent}`).join('\n')+(S.signed?`\nFirmado: ${S.signed}`:'');
 navigator.clipboard.writeText(txt).then(()=>{$('#cMsg').textContent='Plan copiado.';T('plan_copiado',{ok:true})}).catch(()=>{$('#cMsg').textContent='No se ha podido copiar. Selecciona el texto del plan y cópialo.';T('plan_copiado',{ok:false})})}
 const planProps=()=>{const f=firm();return{firmeza:f.p,sitio:S.place>=0?LAD[S.place][3]:null,escalon:S.place+1,peor_senal:(worstCue()||[])[1]||null,senales:S.cues,recompensa:S.swap||null,ancla:S.anchor||null,hora_monkeo:S.tin||null,hora_recupera:S.tout||null,tiene_testigo:!!S.buddy.trim(),tiene_identidad:!!S.ident.trim()}};
-const sign=()=>{S.signed=new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});T('plan_firmado',planProps());renderAfter()};
+const sign=()=>{S.signed=new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});T('plan_firmado',planProps());
+if(S.emailOk&&S.email){const w=worstCue();GA.send(S.email,'Guía · Tu plan',{nombre:S.name.trim(),senal:w?w[1]:'',consejo:w?w[2]:'',sitio:S.place>=0?LAD[S.place][0]:'',recompensa:S.swap||'',preparacion:S.prep.trim(),ancla:S.anchor||'',hora_monkeo:S.tin||'',hora_recupera:S.tout||'',identidad:S.ident.trim(),testigo:S.buddy.trim(),firmado:S.signed})}
+renderAfter()};
 function primary(){const id=cur,nx=nextOf(id);
 if(id==='p-cuenta')return{l:calcOk()?'Continuar':'Hacer la cuenta',ok:true,run:()=>{if(calcOk()||tryCalc())go('p-res')}};
 if(id==='p-email')return{l:S.emailOk?'Continuar':'Guardar y seguir',ok:true,run:()=>{if(S.emailOk||submitEmail())go(nx)}};
