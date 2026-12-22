@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tu 2026 con Monk</title>
+<meta name="description" content="Tu resumen del año con Monk: las horas que tu móvil ha pasado lejos de ti, tus días, tu hora y tu racha.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#A9C4D5">
+<meta property="og:title" content="Mi 2026 con Monk">
+<meta property="og:description" content="Las horas que he recuperado sin pantalla este año.">
+<link rel="preload" as="font" href="assets/fonts/creato-display-extrabold.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="wrapped.css">
+<script>
+/* La clave del wrapped viaja en el #fragmento del enlace del email. Se lee y se borra de la barra
+   antes de cargar nada más, para que no llegue a ninguna herramienta de analítica. */
+(function(){try{var m=location.hash.match(/k=([A-Za-z0-9_-]{20,})/);var q=new URLSearchParams(location.search);var id=q.get('id');
+if(m&&id){sessionStorage.setItem('monk_wr_'+id,m[1]);history.replaceState(null,'',location.pathname+location.search)}}catch(e){}})();
+</script>
+<script src="escenas.js"></script>
+</head>
+<body>
+<main id="app"></main>
+<aside id="ck" hidden role="region" aria-label="Cookies"><p>Usamos cookies de analítica (Mixpanel) para saber qué partes gustan y cuáles sobran. Nada de publicidad.</p><div><button type="button" class="cy" data-ck="si">Aceptar</button><button type="button" class="cn2" data-ck="no">Rechazar</button></div></aside>
+<script>
+/* =====================================================================
+   ANALÍTICA · mismo proyecto de Mixpanel (UE) y mismo aviso de cookies que la guía.
+   Eventos: wrapped_<nombre>. Plan completo en TRACKING_PLAN.md.
+   ===================================================================== */
+const CFG={
+  klaviyoCompany:'WTZech',
+  mpToken:'922c7dd762b5a9303ad6b2ff960e2067',
+  mpHost:'https://api-eu.mixpanel.com',
+  version:'w26-3-beta',
+  shop:'https://monktag.com',
+  product:'/products/the-monk-tag',
+  guide:'',
+  debug:/[?&]debug_wrapped=1/.test(location.search)
+};
+{
+const CK='monk_guia_cookies';
+const own=()=>{try{return localStorage.getItem(CK)||''}catch(e){return ''}};
+const ok=()=>own()==='si',pending=()=>!own();
+let ready=false,loading=false;const Q=[];
+const load=()=>{if(loading||!ok())return;loading=true;const m=window.mixpanel=window.mixpanel||[];if(!m.__SV){m._i=[];m.__SV=1.2;m.init=(t,c,n)=>{m._i.push([t,c,n||'mixpanel'])}}m.init(CFG.mpToken,{api_host:CFG.mpHost,persistence:'localStorage',track_pageview:false,ip:false,batch_requests:false,debug:CFG.debug});const s=document.createElement('script');s.async=true;s.src='https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js';s.onload=()=>{try{if(window.mixpanel&&window.mixpanel.track){ready=true;Q.splice(0).forEach(f=>{try{f()}catch(e){}})}}catch(e){}};document.head.appendChild(s)};
+const mp=f=>{if(ok()){load();ready?f():(Q.length<300&&Q.push(f))}else if(pending()&&Q.length<300)Q.push(f)};
+const set=v=>{try{localStorage.setItem(CK,v)}catch(e){}document.querySelectorAll('aside#ck').forEach(a=>a.hidden=true);if(v==='si'){load();WA.track('cookies_aceptadas')}else Q.length=0};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(b)set(b.dataset.ck)});
+if(pending())document.querySelector('aside#ck').hidden=false;
+load();
+let sid;try{sid=sessionStorage.getItem('monk_wr_sid');if(!sid){sid=Math.random().toString(36).slice(2,10)+Date.now().toString(36);sessionStorage.setItem('monk_wr_sid',sid)}}catch(e){sid='x'}
+const utm=Object.fromEntries([...new URLSearchParams(location.search)].filter(([k])=>k.startsWith('utm_')));
+let ctx={};
+window.WA={
+  ctx(o){Object.assign(ctx,o)},
+  track(ev,props={},opts){const name='wrapped_'+ev,p={...ctx,...props,sesion:sid,version_wrapped:CFG.version,...utm},ts=Date.now()/1000;
+    if(CFG.debug)console.log('[wrapped]',name,p);
+    try{(window.dataLayer=window.dataLayer||[]).push({event:name,...p})}catch(e){}
+    if(!ok()&&!pending())return;
+    mp(()=>opts?mixpanel.track(name,{...p,time:ts},opts):mixpanel.track(name,{...p,time:ts}))},
+  identify(id,props){mp(()=>{mixpanel.identify(id);mixpanel.people.set(props||{})})}
+};
+}
+</script>
+<script>
+{
+/* Cada escena sale solo si esa persona tiene el dato. Nada de medias ni de cifras de otros. */
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const num=v=>v===''||v===null||v===undefined||isNaN(+v)?null:+v;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=$('#app');
+const q=new URLSearchParams(location.search);
+const DN={L:'lunes',M:'martes',X:'miércoles',J:'jueves',V:'viernes',S:'sábado',D:'domingo'},DK=['L','M','X','J','V','S','D'];
+const DP={L:'lunes',M:'martes',X:'miércoles',J:'jueves',V:'viernes',S:'sábados',D:'domingos'};
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1];
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const shareUrl=(code,name,h)=>{const u=new URL(location.pathname,location.origin);u.searchParams.set('a',code);u.searchParams.set('n',name);if(h)u.searchParams.set('h',h);return u.href};
+const buyUrl=code=>code?`${CFG.shop}/discount/${encodeURIComponent(code)}?redirect=${encodeURIComponent(CFG.product)}`:CFG.shop+CFG.product;
+const LOGO='assets/img/logo-monk-white.png';
+const FUENTE='Datos de tu app Monk, 2026.';
+
+/* ---------- 1 · sin enlace: pide el email y manda el wrapped por correo ---------- */
+function landing(){
+  WA.ctx({modo:'portada'});
+  document.body.className='claro';
+  app.innerHTML=`<section class="land"><div class="ph"><img class="ft" src="assets/img/mar.webp" alt="Una mano sujeta un Monk frente al mar" width="1200" height="1600"><img class="logo" src="${LOGO}" alt="Monk"></div><div class="box">
+  <p class="eye">Tu 2026 con Monk</p>
+  <h1>Las horas que has recuperado <span class="mel">este año</span></h1>
+  <p>Hemos preparado tu resumen: cuánto ha estado tu móvil lejos de ti, tus días, tu hora y tu racha. Con tus datos, no con medias.</p>
+  <form id="f" novalidate>
+    <label for="em">Tu email</label>
+    <p class="hint" id="emh">El email con el que creaste tu cuenta en la app de Monk.</p>
+    <div class="row"><input id="em" name="email" type="email" autocomplete="email" inputmode="email" placeholder="tu@email.com" aria-describedby="emh" required><button class="boton" id="go" type="submit">Enviarme mi wrapped</button></div>
+    <p class="err" id="er" role="alert" hidden></p>
+  </form>
+  <div class="ok" id="ok" role="status" hidden></div>
+  <p class="small">Solo usamos tu email para mandarte el resumen. <a href="${CFG.shop}/policies/privacy-policy">Privacidad</a></p>
+  </div></section>`;
+  WA.track('portada_vista',{referrer:document.referrer||''});
+  const f=$('#f'),em=$('#em'),er=$('#er');
+  em.addEventListener('focus',()=>WA.track('email_empezado'),{once:true});
+  f.addEventListener('submit',async e=>{e.preventDefault();
+    const v=em.value.trim().toLowerCase();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){er.textContent='Revisa el email: parece que le falta algo.';er.hidden=false;WA.track('email_error',{motivo:'formato'});em.focus();return}
+    er.hidden=true;$('#go').disabled=true;
+    try{
+      const r=await fetch('https://a.klaviyo.com/client/events/?company_id='+CFG.klaviyoCompany,{method:'POST',headers:{'content-type':'application/vnd.api+json',accept:'application/vnd.api+json',revision:'2024-10-15'},
+        body:JSON.stringify({data:{type:'event',attributes:{properties:{origen:'wrapped_web',version_wrapped:CFG.version,...utm()},metric:{data:{type:'metric',attributes:{name:'Wrapped · solicitado'}}},profile:{data:{type:'profile',attributes:{email:v}}}}}})});
+      if(!r.ok&&r.status!==202)throw new Error(r.status);
+      f.hidden=true;const o=$('#ok');o.hidden=false;
+      o.innerHTML=`<b>Hecho.</b> Si <b>${esc(v)}</b> es el email de tu cuenta de Monk, en unos minutos te llega tu wrapped. Si no lo ves, mira en promociones o en spam.`;
+      WA.identify(v,{$email:v});WA.track('email_enviado');
+    }catch(err){$('#go').disabled=false;er.textContent='No hemos podido enviarlo. Prueba otra vez en un momento.';er.hidden=false;WA.track('email_error',{motivo:'red'})}
+  });
+}
+const utm=()=>Object.fromEntries([...q].filter(([k])=>k.startsWith('utm_')));
+
+/* ---------- 2 · el wrapped: descifra los datos con la clave del enlace ---------- */
+const b64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4)),c=>c.charCodeAt(0));
+async function openData(id,key){
+  const r=await fetch(`../wrapped/data/${id}.json`,{cache:'no-store'});if(!r.ok)throw new Error('no_encontrado');
+  const j=await r.json();
+  const k=await crypto.subtle.importKey('raw',b64(key),'AES-GCM',false,['decrypt']);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(j.iv)},k,b64(j.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+function message(t,x,btn){document.body.className='noche';app.innerHTML=`<section class="msg noche"><div><img src="${LOGO}" alt="Monk"><h1>${t}</h1>${x?`<p>${x}</p>`:''}${btn||''}</div></section>`}
+
+/* el reloj: agujas a su hora (sin animación ya quedan en su sitio) */
+function reloj(hm){const [H,M]=hm.split(':').map(Number),hr=((H%12)+M/60)*30,mn=M*6;
+  const tk=Array.from({length:12},(_,i)=>{const a=i*30*Math.PI/180,r1=i%3?150:138,r2=164;return `<line x1="${(200+r1*Math.sin(a)).toFixed(1)}" y1="${(200-r1*Math.cos(a)).toFixed(1)}" x2="${(200+r2*Math.sin(a)).toFixed(1)}" y2="${(200-r2*Math.cos(a)).toFixed(1)}" stroke="${i%3?'rgba(203,217,228,.45)':'#fff'}" stroke-width="${i%3?3:6}" stroke-linecap="round"/>`}).join('');
+  return `<svg viewBox="0 0 400 400" aria-hidden="true"><defs><radialGradient id="rg" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#3a4d68"/><stop offset="1" stop-color="#1c2734"/></radialGradient></defs>
+  <circle cx="200" cy="200" r="190" fill="url(#rg)" stroke="rgba(156,195,220,.35)" stroke-width="2"/>${tk}
+  <line class="hr" x1="200" y1="200" x2="200" y2="108" stroke="#fff" stroke-width="12" stroke-linecap="round" style="transform:rotate(${hr}deg)"/>
+  <line class="mn" x1="200" y1="200" x2="200" y2="62" stroke="#9cc3dc" stroke-width="6" stroke-linecap="round" style="transform:rotate(${mn}deg)"/>
+  <circle cx="200" cy="200" r="11" fill="#fff"/></svg>`}
+
+function build(d){
+  const nombre=esc(d.nombre||'');
+  const S=[];
+  const alta=d.fecha_alta?new Date(d.fecha_alta+'T12:00:00'):null;
+  const fin=new Date(Math.min(Date.now(),new Date(2026,11,31,12).getTime()));
+  const diasCon=alta&&!isNaN(alta)?Math.max(1,Math.round((fin-alta)/864e5)):null;
+  const desde=alta&&!isNaN(alta)?`${alta.getDate()} de ${MES[alta.getMonth()]}${alta.getFullYear()!==2026?` de ${alta.getFullYear()}`:''}`:'';
+  const hAno=num(d.horas_ano),dUso=num(d.dias_uso_ano),rec=num(d.horas_recuperadas),racha=num(d.racha_semanas),manual=num(d.pct_manual),d30=num(d.dias_30);
+  const hora=/^\d{1,2}:\d{2}$/.test(d.horario_hora||'')?d.horario_hora.padStart(5,'0'):'';
+  const hDias=(d.horario_dias||'').toUpperCase();
+
+  /* 1 · portada */
+  S.push({id:'portada',html:`<section class="hero" id="portada" data-pid="portada" aria-label="Portada"><img class="ft" src="assets/img/mar.webp" alt="Una mano sujeta un Monk frente al mar" width="1200" height="1600" fetchpriority="high"><img class="logo" src="${LOGO}" alt="Monk">
+    <div class="in wrap"><p class="eye">Tu 2026 con Monk</p><h1>${nombre?nombre+', este':'Este'} es tu año</h1>${desde?`<p>Desde el ${desde}${diasCon?` · ${fmt(diasCon)} días con Monk`:''}</p>`:''}<p class="baja"><i></i>Baja despacio</p></div></section>`});
+
+  /* 2 · horas monkeado: la cifra sube */
+  if(hAno){const dias=Math.floor(hAno/24);
+    S.push({id:'horas',html:`<section class="scene cifra noche grano" id="horas" data-pid="horas" aria-label="Tus horas con Monk"><div class="stage">
+      <p class="eye">Tu móvil pasó</p><div class="n"><span data-num="${hAno}">${fmt(hAno)}</span><small> h</small></div><p class="k">dentro de Monk este año</p>
+      ${dias>=1?`<p class="x" data-at=".58">Son <b>${fmt(dias)} ${dias===1?'día entero':'días enteros'}</b> sin móvil.</p>`:''}<p class="fuente" data-at=".58">${FUENTE}</p></div></section>`})}
+
+  /* 3 · cuando lo usas, lo usas de verdad (tramo para respirar) */
+  if(hAno&&dUso){const hd=Math.round(hAno/dUso*10)/10;
+    S.push({id:'dias',html:`<section class="duo grad grano" id="dias" data-pid="dias"><div class="wrap">
+      <div class="ph rv"><img src="assets/img/hamaca.webp" alt="Una mano sujeta un Monk junto a una hamaca" width="1200" height="1600" loading="lazy"></div>
+      <div><p class="eye rv">Tus días</p><h2 class="rv d1">Cuando lo usas, lo usas <span class="mel">de verdad</span></h2>
+      <p class="rv d2">De media, ${String(hd).replace('.',',')} horas con el móvil en Monk cada día que lo pones.</p>
+      <div class="dato rv d3"><div><b>${fmt(dUso)}</b><span>días con Monk este año</span></div><div><b>${String(hd).replace('.',',')} h</b><span>por día de uso</span></div>${d30!==null?`<div><b>${d30}</b><span>días en los últimos 30</span></div>`:''}</div></div></div></section>`})}
+
+  /* 4 · tu semana */
+  const sem=d.semana&&typeof d.semana==='object'?DK.map(k=>[k,num(d.semana[k])]).filter(([,v])=>v!==null):[];
+  if(sem.length===7){const vs=sem.map(([,v])=>v),mx=Math.max(...vs),mn=Math.min(...vs),top=sem.find(([,v])=>v===mx)[0],low=sem.find(([,v])=>v===mn)[0],con=mx-mn>=15;
+    const de10=v=>Math.max(0,Math.min(10,Math.round(v/10)));
+    S.push({id:'semana',html:`<section class="scene semana claro grano" id="semana" data-pid="semana" aria-label="Tu semana con Monk"><div class="stage">
+      <p class="eye">Tu semana</p><h2>${con?`Los ${DP[top]} no fallas. Los ${DP[low]}, se te escapa.`:'Tu semana con Monk, casi igual cada día.'}</h2>
+      <div class="bars">${sem.map(([k,v])=>`<div class="bar ${con&&k===top?'top':''} ${con&&k===low?'low':''}"><span>${cap(DN[k])}</span><i><b style="--v:${Math.max(2,v)}"></b></i><em>${de10(v)} de 10</em></div>`).join('')}</div>
+      <p class="fuente">Semanas del año en las que usaste Monk ese día. ${FUENTE}</p></div></section>`})}
+
+  /* 5 · tu hora */
+  if(hora){const dias=DK.filter(k=>hDias.includes(k)),fuera=DK.filter(k=>!hDias.includes(k));
+    const txt=!hDias||dias.length===7?'Todos los días, sin que tengas que acordarte.':`Los ${list(dias.map(k=>DP[k]))}. ${fuera.length?`Los ${list(fuera.map(k=>DP[k]))} depende de ti.`:''}`;
+    S.push({id:'hora',html:`<section class="scene hora noche grano" id="hora" data-pid="hora" aria-label="Tu horario"><div class="stage">
+      <div class="reloj">${reloj(hora)}</div>
+      <div><p class="eye">Tu hora</p><h2>Tu Monk arranca solo a las <span class="n" data-hm="${hora}">${hora}</span></h2><p data-at=".6">${txt}</p></div></div></section>`})}
+
+  /* 6 · de cada 10 veces */
+  if(manual!==null){const m=Math.max(0,Math.min(10,Math.round(manual/10))),yo=m>=5,v=yo?m:10-m;
+    S.push({id:'manual',html:`<section class="scene diez grad grano" id="manual" data-pid="manual" data-valor="${v}" aria-label="Cómo lo pones"><div class="stage">
+      <p class="eye">Cómo lo pones</p><div class="n">${v}</div><h3>${yo?'de cada 10 veces lo pones tú, a mano.':'de cada 10 veces arranca solo, con tu horario.'}</h3>
+      <div class="mk" aria-hidden="true">${Array.from({length:10},(_,i)=>`<img src="assets/img/monk-cae.png" alt="" width="240" height="225" class="${i<v?'a':''}">`).join('')}</div>
+      <p class="x" data-at=".62">${yo?(hora?'El resto lo hace tu horario. Cuanto más le dejes, menos tienes que acordarte.':'Con un horario puesto, arranca solo y no tienes que acordarte.'):'Las demás lo pones tú. Así no depende de acordarte.'}</p></div></section>`})}
+
+  /* 7 · racha: un Monk por semana */
+  if(racha&&racha>=1){
+    S.push({id:'racha',html:`<section class="scene lluvia claro grano" id="racha" data-pid="racha" aria-label="Tu racha"><div class="stage"><canvas data-img="assets/img/monk-cae.png" data-n="${racha}" aria-hidden="true"></canvas>
+      <div class="tx"><p class="eye">Tu racha más larga</p><div class="n">${racha}</div><h2>${racha===1?'semana':'semanas seguidas'}</h2><p>Con 3 días o más de Monk cada semana. Un Monk por semana.</p></div></div></section>`})}
+
+  /* 8 · lo que recuperaste */
+  if(rec){const eq=[[Math.max(1,Math.round(rec/8)),'libros de principio a fin','A 8 horas por libro.','Libros'],[Math.round(rec/2),'cenas largas sin mirar el móvil','A 2 horas por cena.','Cenas'],[Math.round(rec),'paseos de una hora','A 1 hora por paseo.','Paseos']];
+    S.push({id:'recuperado',html:`<section class="scene pila noche" id="recuperado" data-pid="recuperado" aria-label="Lo que recuperaste"><div class="stage">
+      <div class="cab"><p class="eye">Y tú recuperaste</p><h2>${fmt(rec)} horas de tu vida</h2><p>Horas con el móvil en Monk fuera de las de dormir. Eso da para…</p></div>
+      <div class="rail" aria-hidden="true"><i class="fill"></i><ol>${eq.map(e=>`<li>${e[3]}</li>`).join('')}</ol></div>
+      <div class="deck">${eq.map(([n,t,b])=>`<article class="pc"><b>${fmt(n)}</b><h3>${t}</h3><p>${b} O lo que tú quieras: es tu tiempo.</p></article>`).join('')}</div></div></section>`})}
+
+  /* 9 · cierre: compartir */
+  const code=d.codigo||'';
+  const big=rec?[fmt(rec)+' h','recuperadas sin pantalla']:hAno?[fmt(hAno)+' h','con el móvil en Monk']:null;
+  S.push({id:'compartir',html:`<section class="cierre grad grano" id="compartir" data-pid="compartir"><div class="wrap">
+    <div><p class="eye rv">Tu 2026</p><h2 class="rv">Has recuperado <span class="mel">tu vida</span></h2>
+    <p class="x rv d1">Compártelo con tus colegas. ${code?'Les llega tu resumen y, si quieren, su Monk con un 10 % de descuento.':'Les llega tu resumen y un enlace para conocer Monk.'}</p>
+    <div class="acc rv d2"><button class="boton" id="sh" type="button">Compartir por WhatsApp</button><div class="fb" id="fbk" hidden></div></div></div>
+    <div class="tarjeta rv d1"><img class="ft" src="assets/img/plantas.webp" alt="" width="900" height="1600" loading="lazy"><div class="in"><div><img class="lg" src="${LOGO}" alt="Monk"><p class="eye" style="margin-top:14px">${esc((d.nombre||'').toUpperCase())} · 2026</p></div>
+    ${big?`<div class="h"><b>${big[0]}</b><span>${big[1]}</span></div>`:''}</div></div></div></section>`});
+
+  /* 10 · plan para enero, con su horario y sus días */
+  const weak=DK.filter(k=>!hDias.includes(k));
+  const P1=hora&&weak.length&&weak.length<7?[`Extiende tu horario al ${list(weak.map(k=>DN[k]))}`,`Misma franja, a las ${hora}. Que Monk arranque solo también esos días.`]:hora?['Mantén tu horario','Ya cubre toda la semana. Que siga decidiendo él, no tú.']:['Pon un horario en la app','Elige a qué hora se va tu móvil. Que Monk arranque solo cada día.'];
+  const PLAN=[P1,['Deja de ponerlo a mano','Si el horario lo cubre todo, no tienes que acordarte.'],['Saca el Monk de la habitación','Que esté en la entrada. Si hay que ir a por él, no vas.']];
+  S.push({id:'plan',html:`<section class="plan claro" id="plan" data-pid="plan"><div class="wrap"><p class="eye rv">Tu plan para enero</p><h2 class="rv">Tres cosas para que 2027 sea aún mejor</h2>
+    <ol>${PLAN.map(([a,b],i)=>`<li class="rv d${i+1}"><i>${i+1}</i><h3>${esc(a)}</h3><p>${esc(b)}</p></li>`).join('')}</ol></div></section>
+    <footer class="pie claro"><div class="wrap"><span>${FUENTE} Solo tú ves este resumen.</span><a href="${CFG.shop}">monktag.com</a></div></footer>`});
+  return S;
+}
+
+function story(d,id){
+  const SL=build(d);
+  const code=d.codigo||'',rec=num(d.horas_recuperadas)||0,share=shareUrl(code,d.nombre||'',rec);
+  const msg=rec?`He recuperado mi vida: ${rec} horas sin pantalla este año con Monk.${code?' Con mi enlace tienes un 10 % de descuento en el tuyo:':' Míralo aquí:'}`:`Mi 2026 con Monk.${code?' Con mi enlace tienes un 10 % de descuento en el tuyo:':' Míralo aquí:'}`,text=`${msg} ${share}`;
+  document.body.className='claro';
+  app.innerHTML=SL.map(s=>s.html).join('');
+  Escenas.init();
+  /* analítica: qué partes se ven y cuánto */
+  WA.ctx({modo:'wrapped',wrapped_id:id});
+  const em=(d.email||'').trim().toLowerCase();WA.identify(em||'wrapped:'+id,{...(em?{$email:em}:{}),$name:d.nombre||'',wrapped_id:id});
+  WA.track('abierto',{n_pantallas:SL.length,pantallas:SL.map(s=>s.id).join(',')});
+  const seen=new Set();let t0=Date.now(),done=false;
+  const vo=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const pid=e.target.dataset.pid,i=SL.findIndex(s=>s.id===pid);if(seen.has(pid))return;seen.add(pid);
+    const s=Math.round((Date.now()-t0)/1000);t0=Date.now();WA.track('pantalla_'+String(i+1).padStart(2,'0')+'_'+pid,{indice:i,pantalla:pid,primera_vez:true,segundos_anterior:s});
+    if(pid==='compartir'){prep();if(!done){done=true;WA.track('completado',{pantallas_vistas:seen.size})}}}),{threshold:.35});
+  document.querySelectorAll('[data-pid]').forEach(e=>vo.observe(e));
+  let fileV=null,fileP=null;const prep=()=>fileP||(fileP=cardPng(d).then(b=>fileV=new File([b],'mi-2026-con-monk.png',{type:'image/png'})).catch(()=>null));
+  $('#sh').onclick=async()=>{
+    WA.track('compartir_pulsado');
+    /* Se comparte texto + enlace (sin imagen): WhatsApp descarta el texto cuando va con una imagen, y el enlace es lo que importa */
+    const sd={title:'Mi 2026 con Monk',text:msg,url:share};
+    if(navigator.share&&(!navigator.canShare||navigator.canShare(sd))){
+      let open=true;const away=()=>{if(open&&document.visibilityState==='hidden')WA.track('compartir_salio_a_app',{metodo:'menu_del_movil'},{transport:'sendBeacon'})};
+      document.addEventListener('visibilitychange',away);
+      WA.track('compartir_menu_abierto',{metodo:'menu_del_movil',con_codigo:!!code});
+      try{await navigator.share(sd);WA.track('compartido',{metodo:'menu_del_movil'},{transport:'sendBeacon'})}
+      catch(e){WA.track('compartir_cancelado',{metodo:'menu_del_movil',motivo:e&&e.name||''},{transport:'sendBeacon'})}
+      finally{open=false;document.removeEventListener('visibilitychange',away)}
+      return}
+    /* Sin menú de compartir (ordenador): descarga la imagen y abre WhatsApp con el texto y el enlace */
+    const file=fileV||await prep();
+    const fb=$('#fbk');fb.hidden=false;
+    const img=file?URL.createObjectURL(file):'';
+    fb.innerHTML=`${img?`<a class="boton sec2" id="dl" href="${img}" download="mi-2026-con-monk.png">1 · Descargar mi imagen</a>`:''}<a class="boton sec2" id="wa" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">${img?'2 · ':''}Abrir WhatsApp con mi enlace</a>`;
+    WA.track('compartir_alternativa_vista');
+    fb.querySelector('#dl')?.addEventListener('click',()=>WA.track('imagen_descargada'));
+    fb.querySelector('#wa').addEventListener('click',()=>WA.track('compartido',{metodo:'whatsapp_web'}));
+  };
+}
+
+/* Imagen para WhatsApp: la tarjeta dibujada en un canvas (1080 × 1350), con foto real y el logo oficial */
+const loadImg=src=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=src});
+async function cardPng(d){
+  await Promise.all(['800 40px Creato','700 40px Creato','400 40px Melodrame'].map(f=>document.fonts.load(f).catch(()=>{})));
+  const [ph,lg]=await Promise.all([loadImg('assets/img/plantas.webp'),loadImg(LOGO)]);
+  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  const s=Math.max(W/ph.width,H/ph.height);g.drawImage(ph,(W-ph.width*s)/2,(H-ph.height*s)/2,ph.width*s,ph.height*s);
+  let gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'rgba(10,15,22,.6)');gr.addColorStop(.4,'rgba(10,15,22,.05)');gr.addColorStop(1,'rgba(10,15,22,.8)');g.fillStyle=gr;g.fillRect(0,0,W,H);
+  g.drawImage(lg,80,80,200,lg.height*200/lg.width);
+  g.fillStyle='#fff';g.font='700 34px Creato';g.letterSpacing='6px';g.fillText(`${(d.nombre||'').toUpperCase()} · 2026`,80,80+lg.height*200/lg.width+70);g.letterSpacing='0px';
+  const rec=num(d.horas_recuperadas),hA=num(d.horas_ano);
+  if(rec||hA){g.font='800 220px Creato';g.fillText(`${fmt(rec||hA)} h`,70,H-260);g.font='700 58px Creato';g.fillText(rec?'recuperadas sin pantalla':'con el móvil en Monk',80,H-170)}
+  g.font='700 34px Creato';g.globalAlpha=.85;g.fillText('monktag.com',80,H-90);g.globalAlpha=1;
+  return new Promise((ok,ko)=>c.toBlob(b=>b?ok(b):ko(new Error('png')),'image/png'));
+}
+
+/* ---------- 3 · lo que ve el amigo: la tarjeta y el botón al producto ---------- */
+function friend(){
+  const code=(q.get('a')||'').replace(/[^A-Za-z0-9-]/g,'').slice(0,30);
+  const name=(q.get('n')||'').replace(/[^\p{L} '-]/gu,'').slice(0,24)||'Tu amigo';
+  const h=Math.max(0,Math.min(5000,parseInt(q.get('h'),10)||0));
+  WA.ctx({modo:'amigo',codigo:code});
+  document.body.className='grad';
+  app.innerHTML=`<section class="friend grad grano">
+  <div class="tarjeta"><img class="ft" src="assets/img/plantas.webp" alt="" width="900" height="1600"><div class="in"><div><img class="lg" src="${LOGO}" alt="Monk"><p class="eye" style="margin-top:14px">${esc(name.toUpperCase())} · 2026</p></div>${h?`<div class="h"><b>${fmt(h)} h</b><span>recuperadas sin pantalla</span></div>`:''}</div></div>
+  <div><p class="eye">Te lo manda ${esc(name)}</p><h1>${esc(name)} ha recuperado ${h?fmt(h)+' horas':'su tiempo'} <span class="mel">sin pantalla</span></h1>
+  <p>Monk es un dispositivo que bloquea tus apps: acercas el móvil y se bloquean hasta que vuelves a por él. ${code?`Con su enlace tienes un <b>10 % de descuento</b>.`:''}</p>
+  <a class="boton" id="buy" href="${buyUrl(code)}">${code?'Quiero mi Monk con un 10 %':'Quiero mi Monk'}</a></div></section>`;
+  WA.track('amigo_vista',{tiene_codigo:!!code});
+  $('#buy').onclick=()=>WA.track('amigo_comprar_pulsado',{tiene_codigo:!!code});
+}
+
+/* ---------- arranque ---------- */
+(async()=>{
+  if(q.get('a')!==null)return friend();
+  const id=(q.get('id')||'').toLowerCase();
+  if(!id)return landing();
+  if(!/^[a-z0-9]{4,40}$/.test(id)){WA.track('error',{motivo:'id'});return landing()}
+  let key='';try{key=sessionStorage.getItem('monk_wr_'+id)||''}catch(e){}
+  if(!key){WA.track('error',{motivo:'sin_clave'});return message('Este enlace está incompleto.','Abre el enlace directamente desde el email, o pide otro con tu email.',`<a class="boton claro" href="${location.pathname}">Pedir mi wrapped</a>`)}
+  message('Preparando tu año…','');
+  try{story(await openData(id,key),id)}
+  catch(e){console.error(e);WA.track('error',{motivo:e.message==='no_encontrado'?'no_encontrado':'descifrar'});message('No encontramos este wrapped.','Puede que el enlace esté cortado. Pide otro con tu email y te lo mandamos de nuevo.',`<a class="boton claro" href="${location.pathname}">Pedir mi wrapped</a>`)}
+})();
+}
+</script>
+</body>
+</html>
