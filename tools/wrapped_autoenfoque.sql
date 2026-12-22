@@ -25,7 +25,9 @@ m as (select u.user_id, u.primero, u.ultimo, h.hoy,
   from u cross join h left join fr using (user_id) left join sc using (user_id)),
 a as (select pu.id user_id, lower(pu.email) email, (pu.created_at at time zone 'Europe/Madrid')::date alta
   from public.users pu join m on m.user_id = pu.id
-  where m.ultimo > m.hoy - 30 and m.hoy - m.primero >= 14 and m.racha >= 4 and m.rutina >= 50),
+  where (m.ultimo > m.hoy - 30 and m.hoy - m.primero >= 14 and m.racha >= 4 and m.rutina >= 50)
+     -- Cuentas de prueba (Xavier y Mauro), para revisar su Wrapped con el año completo
+     or lower(pu.email) in ('xavier@prodact.xyz', 'mauroflecha@gmail.com')),
 -- 2 · Sus sesiones de 2026
 s as (select s.user_id, (s.start_time at time zone 'Europe/Madrid') ini, (s.end_time at time zone 'Europe/Madrid') fin, s.started_by
   from sessions s join a using (user_id)
@@ -64,7 +66,8 @@ select a.email, '' nombre, a.alta fecha_alta,
   sem."semana_L", sem."semana_M", sem."semana_X", sem."semana_J", sem."semana_V", sem."semana_S", sem."semana_D",
   hora.hm horario_hora, hdias.horario_dias, tot.pct_manual,
   coalesce(racha.racha_semanas, 0) racha_semanas, dias.dias_30,
-  null::int rutina_30, null::int pct_horario_30, null::int semanas3_30, '' codigo, 'Autoenfoque' arquetipo
+  null::int rutina_30, null::int pct_horario_30, null::int semanas3_30, '' codigo,
+  case when lower(a.email) in ('xavier@prodact.xyz', 'mauroflecha@gmail.com') then 'Prueba' else 'Autoenfoque' end arquetipo
 from a
 left join tot using (user_id) left join dias using (user_id) left join sem using (user_id)
 left join racha using (user_id) left join hora using (user_id) left join hdias using (user_id)
