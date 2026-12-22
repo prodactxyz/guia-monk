@@ -156,7 +156,7 @@ function build(d){
   if(hAno){const dias=Math.floor(hAno/24);
     S.push({id:'horas',html:`<section class="scene cifra noche grano" id="horas" data-pid="horas" aria-label="Tus horas con Monk"><div class="stage">
       <p class="eye">Tu móvil pasó</p><div class="n"><span data-num="${hAno}">${fmt(hAno)}</span><small> h</small></div><p class="k">dentro de Monk este año</p>
-      ${dias>=1?`<p class="x" data-at=".58">Son <b>${fmt(dias)} ${dias===1?'día entero':'días enteros'}</b> sin móvil.</p>`:''}<p class="fuente" data-at=".58">${FUENTE}</p></div></section>`})}
+      ${dias>=1?`<p class="x" data-at=".58">${dias===1?'Es <b>1 día entero</b>':`Son <b>${fmt(dias)} días enteros</b>`} sin móvil.</p>`:''}<p class="fuente" data-at=".58">${FUENTE}</p></div></section>`})}
 
   /* 3 · cuando lo usas, lo usas de verdad (tramo para respirar) */
   if(hAno&&dUso){const hd=Math.round(hAno/dUso*10)/10;
