@@ -62,10 +62,10 @@ Mismo proyecto de Mixpanel y mismo aviso de cookies que la guía. Todos los even
 |---|---|---|---|
 | 1 | `wrapped_portada_vista` | Abre la página para pedir su wrapped | `referrer` |
 | 2 | `wrapped_email_enviado` | Pide su wrapped (Klaviyo recibe `Wrapped · solicitado`) | |
-| 3 | `wrapped_abierto` | Abre su wrapped desde el enlace del email | `n_pantallas` |
-| 4 | `wrapped_pantalla_NN_<id>` | Un evento distinto por pantalla: `wrapped_pantalla_01_portada`, `_02_horas`, `_03_recuperado`, `_04_equivalencias`, `_05_semana`, `_06_se_escapa`, `_07_racha`, `_08_arquetipo`, `_09_te_falta`, `_10_plan`, `_11_mapa`, `_12_compartir` | `indice`, `pantalla`, `primera_vez`, `segundos_anterior` |
+| 3 | `wrapped_abierto` | Abre su wrapped desde el enlace del email. Desde `w26-3-sueltalo` es el concepto B «Suéltalo» | `n_pantallas`, `pantallas` (ids separados por comas), `con_horas` |
+| 4 | `wrapped_pantalla_NN_<id>` | Un evento distinto por escena, numerado según las escenas que tiene esa persona (cada escena sale solo si tiene el dato). Ids posibles: `portada`, `espiral`, `horas`, `origen`, `semana`, `hora`, `racha`, `casa`, `recuperadas`, `tarjeta`, `mazo`, `plan`, `adios` | `indice`, `pantalla`, `primera_vez`, `segundos_anterior` |
 | 5 | `wrapped_completado` | Llega a la última pantalla | `pantallas_vistas` |
-| 6 | `wrapped_compartir_pulsado` | Pulsa «Compartir por WhatsApp» | |
+| 6 | `wrapped_compartir_pulsado` | Pulsa «Compartir» o «Guardar imagen» en la tarjeta | `metodo` (`menu_del_movil`, `guardar_imagen`), `dato`, `con_nombre` |
 | 7 | `wrapped_compartido` | El menú del móvil confirma el envío, o abre WhatsApp Web | `metodo` (`menu_del_movil`, `whatsapp_web`) |
 | 8 | `wrapped_amigo_vista` | Un amigo abre el enlace compartido | `codigo`, `tiene_codigo` |
 | 9 | `wrapped_amigo_comprar_pulsado` | El amigo pulsa el botón al producto | `codigo`, `tiene_codigo` |
@@ -87,8 +87,13 @@ La compra del amigo se mide en Shopify/Klaviyo con su código de Regala (`Regala
 | `wrapped_cerrado` | Pulsa la × | `indice` |
 | `wrapped_error` | Enlace sin clave, wrapped no encontrado o no se puede descifrar | `motivo` |
 | `wrapped_cookies_aceptadas` | Acepta el aviso de cookies | |
+| `wrapped_gesto_completado` | Completa el gesto de mantener el dedo en el Monk (portada, espiral, horas) | `pantalla` |
+| `wrapped_respuesta` | Contesta una pregunta dentro del wrapped. También se guarda en su perfil de Klaviyo como evento `Wrapped · respuesta` | `pregunta`, `respuesta` |
+| `wrapped_oculto` | La página pasa a segundo plano (va con `sendBeacon`) | `pantalla` |
 
-> Pantallas (`pantalla`): portada, horas, recuperado, equivalencias, semana, se_escapa, racha, arquetipo, te_falta, plan, mapa, compartir.
+> Preguntas (`pregunta`): `como_nos_conocio`, `quien_lo_usa`, `seguimiento_ia`, `que_le_falta`, `nps` (0 a 10), y las que salen de tocar el wrapped: `hora_2027`, `dias_2027`, `lo_cambia_por`, `dato_tarjeta` (esta última solo va a Mixpanel).
+>
+> Hasta `w26-2` las pantallas eran: portada, horas, recuperado, equivalencias, semana, se_escapa, racha, arquetipo, te_falta, plan, mapa, compartir. Esa versión sigue en `wrapped/inicio.html`, que ahora solo se usa para pedir el wrapped y para el enlace del amigo.
 
 ## Encuesta diciembre 2026 (`/encuesta-diciembre/`)
 
