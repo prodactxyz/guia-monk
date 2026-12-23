@@ -807,6 +807,8 @@ const firstOpen=ap=>{const l=IN_AP(ap);return l.find(id=>!stepDone(id))||l[0]};
 const nextOf=id=>ORDER[ORDER.indexOf(id)+1];
 /* ---------- email obligatorio para la fase 2 ---------- */
 const EMRE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+/* datos de la cuenta para los emails de Klaviyo: los usan tal cual, no cambies los nombres */
+const cuentaProps=()=>{if(!calcOk())return{};const c=cv(),n=Math.round(S.rec*365);return{horas_movil:fmt(c.h),edad:+S.age,hasta:hz(),anos_movil:fmt(c.y),dias_al_ano:c.days,horas_recupera:fmt(S.rec),anos_recupera:fmt(c.yr),prioridades:S.prios,equivalencias:S.prios.map(p=>{const x=STAT[p];return x?`${(x[0]==='d'?Math.round(n/8):n).toLocaleString('es-ES')} ${x[1]}`:''}).filter(Boolean)}};
 function submitEmail(){
 const em=$('#gemail').value.trim().toLowerCase(),er=$('#gerr');
 let why='';
@@ -818,7 +820,7 @@ const c=cv();
 GA.identify(em,S.name.trim(),{guia_horas_movil:hours(),guia_edad:+S.age,guia_anos_movil:r1(c.y),guia_prioridades:S.prios.join(', '),guia_marketing:S.mkt});
 if(S.mkt)GA.subscribe(em,S.name.trim());
 T('email_enviado',{marketing:S.mkt});
-{const n=Math.round(S.rec*365);GA.send(em,'Guía · Resumen de tu cuenta',{horas_movil:fmt(c.h),edad:+S.age,hasta:hz(),anos_movil:fmt(c.y),dias_al_ano:c.days,horas_recupera:fmt(S.rec),anos_recupera:fmt(c.yr),prioridades:S.prios,equivalencias:S.prios.map(p=>{const x=STAT[p];return x?`${(x[0]==='d'?Math.round(n/8):n).toLocaleString('es-ES')} ${x[1]}`:''}).filter(Boolean)})}
+GA.send(em,'Guía · Resumen de tu cuenta',cuentaProps());
 T('fase1_completada',{horas_movil:hours(),edad:+S.age,anos_movil:r1(c.y),horas_recupera:S.rec,anos_recupera:r1(c.yr),prioridades:S.prios,n_prioridades:S.prios.length});
 renderAfter();return true}
 /* el aviso de error puede quedar bajo la barra inferior: lo traemos a la vista */
@@ -831,7 +833,7 @@ function copyPlan(){const txt='MI PLAN MONK\n'+$$('#sum div').map(d=>`${$('dt',d
 navigator.clipboard.writeText(txt).then(()=>{$('#cMsg').textContent='Plan copiado.';T('plan_copiado',{ok:true})}).catch(()=>{$('#cMsg').textContent='No se ha podido copiar. Selecciona el texto del plan y cópialo.';T('plan_copiado',{ok:false})})}
 const planProps=()=>{const f=firm();return{firmeza:f.p,sitio:S.place>=0?LAD[S.place][3]:null,escalon:S.place+1,peor_senal:(worstCue()||[])[1]||null,senales:S.cues,recompensa:S.swap||null,ancla:S.anchor||null,hora_monkeo:S.tin||null,hora_recupera:S.tout||null,tiene_testigo:!!S.buddy.trim(),tiene_identidad:!!S.ident.trim()}};
 const sign=()=>{S.signed=new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});T('plan_firmado',planProps());
-if(S.emailOk&&S.email){const w=worstCue();GA.send(S.email,'Guía · Tu plan',{nombre:S.name.trim(),senal:w?w[1]:'',consejo:w?w[2]:'',sitio:S.place>=0?LAD[S.place][0]:'',recompensa:S.swap||'',preparacion:S.prep.trim(),ancla:S.anchor||'',hora_monkeo:S.tin||'',hora_recupera:S.tout||'',identidad:S.ident.trim(),testigo:S.buddy.trim(),firmado:S.signed})}
+if(S.emailOk&&S.email){const w=worstCue();GA.send(S.email,'Guía · Tu plan',{...cuentaProps(),nombre:S.name.trim(),senal:w?w[1]:'',consejo:w?w[2]:'',sitio:S.place>=0?LAD[S.place][0]:'',recompensa:S.swap||'',preparacion:S.prep.trim(),ancla:S.anchor||'',hora_monkeo:S.tin||'',hora_recupera:S.tout||'',identidad:S.ident.trim(),testigo:S.buddy.trim(),firmado:S.signed})}
 renderAfter()};
 function primary(){const id=cur,nx=nextOf(id);
 if(id==='p-cuenta')return{l:calcOk()?'Continuar':'Hacer la cuenta',ok:true,run:()=>{if(calcOk()||tryCalc())go('p-res')}};
