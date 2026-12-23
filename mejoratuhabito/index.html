@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mejora tu hábito · Guía Monk</title>
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-monk.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -437,6 +437,9 @@ body:has(#ck:not([hidden])) .stage{padding-bottom:270px}
 .topin{gap:6px}.logo{font-size:24px}.tabs a{padding:0 6px;font-size:12.5px}.pbtn{width:40px;height:40px}.pbtn svg{inset:2px}
 input[type=time]{padding:0 10px}
 }
+/* el punto de lo elegido va en el margen: así el botón no cambia de ancho y no mueve a los demás */
+.chip{position:relative}
+.chip[aria-pressed=true]::before{position:absolute;left:7px;top:50%;margin-top:-3px}
 /* horario con opciones */
 .hor{max-width:640px}.hor>div+div{margin-top:22px}
 .hl{font-size:14px;font-weight:600;color:var(--mute);margin:0 0 10px}
@@ -447,6 +450,19 @@ input[type=time]{padding:0 10px}
 .topin{min-height:52px}.ico{display:none}.stage{padding-top:14px;padding-bottom:96px}
 .dock{padding:5px 0 calc(5px + env(safe-area-inset-bottom))}.dock .btn{min-height:44px}
 .perfil{max-height:92dvh}
+}
+/* ===== móvil y tablet: la página no se desplaza, solo el contenido entre las dos barras =====
+   En iPhone, al esconderse las barras del navegador, lo fijo (position:fixed) puede quedar desplazado
+   y se veía contenido por debajo de la barra inferior. Aquí cabecera y barra van en el flujo. */
+.in{padding-inline:max(var(--gut),env(safe-area-inset-left)) max(var(--gut),env(safe-area-inset-right))}
+@media(max-width:1039px){
+html{height:100%;overflow:hidden}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+.top,.dock{position:relative;flex:none}
+.dock::after{display:none}
+main{position:relative;flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-padding-block:16px}
+.stage{min-height:100%;padding-bottom:36px}
+body:has(#ck:not([hidden])) .stage{padding-bottom:190px}
 }
 </style>
 </head>
@@ -861,9 +877,20 @@ renderChrome();renderStatus();renderPerfil();save();
 if(!mobile()){const p=$('#perfil'),c=$('.pr.cur',p);if(c)p.scrollTop=Math.max(0,c.offsetTop-p.clientHeight/2);moreP()}
 if(prev!==id||how==='inicio')T(`pantalla_${String(i1+1).padStart(2,'0')}_${PANT[i1]}`,{pantalla:PANT[i1],desde:prev,via:how||via||'otro',primera_vez:first,segundos_paso_anterior:prev!==id?secs:null});
 via='';stepT=Date.now();
-scrollTo({top:0,behavior:'instant'});
+scrollTo({top:0,behavior:'instant'});$('main').scrollTo({top:0,behavior:'instant'});
 const h=$('h2',el);if(h&&id!=='inicio')h.focus({preventScroll:true});
 }
+/* Actualiza solo lo que cambia. Rehacer los botones al tocarlos hacía que la página saltara en el móvil */
+function put(el,html){const t=el.cloneNode(false);t.innerHTML=html;sync(el,t)}
+function sync(a,b){const x=[...a.childNodes],y=[...b.childNodes];
+y.forEach((n,i)=>{const o=x[i];
+if(!o)a.append(n);
+else if(o.nodeName!==n.nodeName)o.replaceWith(n);
+else if(n.nodeType!==1){if(o.data!==n.data)o.data=n.data}
+else{for(const k of o.getAttributeNames())if(!n.hasAttribute(k))o.removeAttribute(k);
+for(const k of n.getAttributeNames())if(o.getAttribute(k)!==n.getAttribute(k))o.setAttribute(k,n.getAttribute(k));
+sync(o,n)}});
+x.slice(y.length).forEach(o=>o.remove())}
 function renderChrome(){
 const ap=APMAP[cur],cover=cur==='inicio';
 $('#dock').hidden=cover;
@@ -873,9 +900,9 @@ const st=$('#start');
 if(cover){const r=S.last&&S.last!=='inicio';st.textContent=r?'Seguir donde lo dejaste':'Empezar por tu cuenta';st.setAttribute('href','#'+(r?S.last:'p-cuenta'));return}
 const list=IN_AP(ap),n=list.indexOf(cur)+1;
 $('[data-eye]',$('#'+cur)).textContent=`${AP[ap]} · ${n} de ${list.length}`;
-$('#dts').innerHTML=list.map((id,i)=>`<button type="button" class="dt ${id===cur?'cur':S.vis[id]?'vis':''}" data-go="${id}" data-via="punto" aria-label="Paso ${i+1} de ${list.length}"${id===cur?' aria-current="step"':''}><i></i></button>`).join('');
+put($('#dts'),list.map((id,i)=>`<button type="button" class="dt ${id===cur?'cur':S.vis[id]?'vis':''}" data-go="${id}" data-via="punto" aria-label="Paso ${i+1} de ${list.length}"${id===cur?' aria-current="step"':''}><i></i></button>`).join(''));
 const P=primary(),b=$('#next');b.textContent=P.l;b.setAttribute('aria-disabled',String(!P.ok));
-const g=GATE[cur]&&!GATE[cur]();$('#skip').hidden=!g||cur==='p-email';
+const g=GATE[cur]&&!GATE[cur]();const sk=$('#skip');sk.hidden=!GATE[cur]||cur==='p-email';sk.style.visibility=g?'':'hidden';
 }
 /* ---------- render ---------- */
 /* ficha: ¿queda contenido por debajo? */
@@ -894,9 +921,9 @@ h+=`<div class="firm"><div class="fh"><span>Firmeza del plan</span><b>${started?
 if(S.ex)h+=`<p class="ex">Perfil de ejemplo. Edítalo o empieza de cero.</p>`;
 h+=`<div class="pt">${S.ex?'':'<button type="button" data-act="ex">Ver un perfil de ejemplo</button>'}<button type="button" data-act="reset">Empezar de cero</button></div></div>`;
 const open=$('#perfil').classList.contains('open');
-$('#perfil').innerHTML=h;syncSheet(open);moreP();
+put($('#perfil'),h);syncSheet(open);moreP();
 const C=2*Math.PI*15;
-$('#pbtn').innerHTML=`<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--line)" stroke-width="3.5"/><circle cx="18" cy="18" r="15" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-cnt/tot)}"/></svg><span>${cnt}</span>`;
+put($('#pbtn'),`<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--line)" stroke-width="3.5"/><circle cx="18" cy="18" r="15" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-cnt/tot)}"/></svg><span>${cnt}</span>`);
 }
 function syncSheet(open){const mob=matchMedia('(max-width:1039px)').matches;const on=mob&&open;
 $('#perfil').classList.toggle('open',on);$('#perfil').toggleAttribute('inert',mob&&!open);
@@ -909,36 +936,36 @@ for(const el of $$('[data-st]')){const[a,b]=st[el.dataset.st];el.className='st '
 for(const t of $$('.tabs a')){const[a,b]=st[t.dataset.ap];t.classList.toggle('done',a===b);$('b',t).textContent=a===b?'✓':({cuenta:1,funciona:2,plan:3})[t.dataset.ap]}}
 function renderCuenta(){
 const ok=calcOk();$('#res').hidden=!ok;$('#resLock').hidden=ok;$('#prioLock').hidden=ok;$('#prioBody').hidden=!ok;
-$('#uChips').innerHTML=U.map((u,i)=>chip(u[0],u[1]!==null&&hours()===u[1]+(u[2]||0)/60&&(S.hh!==''),`data-u="${i}"`)).join('');
+put($('#uChips'),U.map((u,i)=>chip(u[0],u[1]!==null&&hours()===u[1]+(u[2]||0)/60&&(S.hh!==''),`data-u="${i}"`)).join(''));
 if(!ok){$('#prioT').textContent='¿Y qué harías tú con ese tiempo?';$('#prioP').textContent='Haz primero la cuenta y te enseñamos qué harías con ese tiempo.';return}
 const c=cv(),H=hz();$('#bigYrs').textContent=fmt(c.y);
-$('#resTxt').innerHTML=`Es lo que vas a pasar mirando el móvil de aquí a que tengas ${H} años. Cada año son <b>${c.days} días enteros</b>${c.days>=30?', más que todas tus vacaciones juntas':''}.`;
+put($('#resTxt'),`Es lo que vas a pasar mirando el móvil de aquí a que tengas ${H} años. Cada año son <b>${c.days} días enteros</b>${c.days>=30?', más que todas tus vacaciones juntas':''}.`);
 const mx=Math.max(.5,Math.min(8,Math.floor(c.h*2)/2)),r=$('#rec');r.max=mx;if(S.rec>mx)S.rec=mx;r.value=S.rec;
 $('#slTitle').textContent=`¿Y si fuera ${fmt(S.rec)} h menos al día?`;
-$('#slTxt').innerHTML=`Recuperas <span class="ser">${fmt(c.yr)} años</span> de tu vida.`;
+put($('#slTxt'),`Recuperas <span class="ser">${fmt(c.yr)} años</span> de tu vida.`);
 const tot=H*12,lived=Math.min(tot,(+S.age)*12),ph=Math.min(tot-lived,Math.round(c.y*12)),rc=Math.min(ph,Math.round(c.yr*12));
-$('#dots').innerHTML=Array.from({length:tot},(_,i)=>`<i class="${i<lived?'':i<tot-ph?'q':i<tot-ph+rc?'r':'m'}"></i>`).join('');
+put($('#dots'),Array.from({length:tot},(_,i)=>`<i class="${i<lived?'':i<tot-ph?'q':i<tot-ph+rc?'r':'m'}"></i>`).join(''));
 $('#dotNote').textContent=`Cada punto es un mes de tu vida, hasta los ${H}. Los oscuros son los del móvil, si los juntáramos todos. La cuenta: horas al día por los años que te quedan hasta los ${H}${H===84?', la esperanza de vida en España según el INE (2024)':''}.`;
 $('#prioT').textContent=`¿Y qué harías tú con ${fmt(c.yr)} años?`;
 $('#prioP').textContent=`Elige lo que de verdad harías, todo lo que quieras. Al final de este apartado te decimos en qué se convierte.`;
-$('#prioChips').innerHTML=Object.entries(PRIOS).map(([g,l])=>`<div class="grp"><p class="eye">${g}</p><div class="chips">${l.map(x=>chip(x,S.prios.includes(x),`data-prio="${esc(x)}"`)).join('')}</div></div>`).join('');
+put($('#prioChips'),Object.entries(PRIOS).map(([g,l])=>`<div class="grp"><p class="eye">${g}</p><div class="chips">${l.map(x=>chip(x,S.prios.includes(x),`data-prio="${esc(x)}"`)).join('')}</div></div>`).join(''));
 const n=Math.round(S.rec*365);
-$('#cuentaSum').innerHTML=`<p class="eye">Tu respuesta</p><p>Usas el móvil unas <b>${fmt(c.h)} h al día</b>. De aquí a los ${H} años son <b>${fmt(c.y)} años</b> mirando la pantalla. Con ${fmt(S.rec)} h menos al día recuperas <b>${fmt(c.yr)} años</b>.</p>`+(S.prios.length?`<p class="eye" style="margin-top:18px">Lo que harías con ese tiempo, cada año</p><div class="stats" style="margin-top:8px">${S.prios.map(p=>{const s=STAT[p];return`<div class="card stat"><span class="ser">${(s[0]==='d'?Math.round(n/8):n).toLocaleString('es-ES')}</span><span>${s[1]}</span></div>`}).join('')}</div>`:'');
+put($('#cuentaSum'),`<p class="eye">Tu respuesta</p><p>Usas el móvil unas <b>${fmt(c.h)} h al día</b>. De aquí a los ${H} años son <b>${fmt(c.y)} años</b> mirando la pantalla. Con ${fmt(S.rec)} h menos al día recuperas <b>${fmt(c.yr)} años</b>.</p>`+(S.prios.length?`<p class="eye" style="margin-top:18px">Lo que harías con ese tiempo, cada año</p><div class="stats" style="margin-top:8px">${S.prios.map(p=>{const s=STAT[p];return`<div class="card stat"><span class="ser">${(s[0]==='d'?Math.round(n/8):n).toLocaleString('es-ES')}</span><span>${s[1]}</span></div>`}).join('')}</div>`:''));
 }
 function renderPlan(){
-$('#cueChips').innerHTML=CUES.map(c=>chip(c[1],S.cues.includes(c[0]),`data-cue="${c[0]}"`)).join('');
+put($('#cueChips'),CUES.map(c=>chip(c[1],S.cues.includes(c[0]),`data-cue="${c[0]}"`)).join(''));
 const so=swapOpts();
-{const w=worstCue();$('#cueTip').hidden=!w;$('#cueTip').innerHTML=w?`<p class="eye">Para «${esc(w[1].toLowerCase())}»</p><p>${esc(w[2])}</p>`:''}
-$('#swapChips').innerHTML=so.map(x=>chip(x,S.swap===x,`data-swap="${esc(x)}"`)).join('')+(S.swap&&!so.includes(S.swap)?chip(S.swap,true,`data-swap="${esc(S.swap)}"`):'');
+{const w=worstCue();$('#cueTip').hidden=!w;put($('#cueTip'),w?`<p class="eye">Para «${esc(w[1].toLowerCase())}»</p><p>${esc(w[2])}</p>`:'')}
+put($('#swapChips'),so.map(x=>chip(x,S.swap===x,`data-swap="${esc(x)}"`)).join('')+(S.swap&&!so.includes(S.swap)?chip(S.swap,true,`data-swap="${esc(S.swap)}"`):''));
 $('#swapP').textContent=S.prios.length?'Sale de lo que elegiste en tu cuenta. Empieza por una versión tan pequeña que no puedas decir que no: dos minutos.':'Empieza por una versión tan pequeña que no puedas decir que no: dos minutos. Primero se crea el hábito y después se hace más grande.';
 }
 function renderHorario(){
-$('#anchorChips').innerHTML=ANCH.map(a=>chip(cap(a),S.anchor===a,`data-anchor="${esc(a)}"`)).join('');
+put($('#anchorChips'),ANCH.map(a=>chip(cap(a),S.anchor===a,`data-anchor="${esc(a)}"`)).join(''));
 for(const k of['tin','tout']){const o=otra(k);$('#'+k).hidden=!o;
-$('#'+k+'Chips').innerHTML=HORAS[k].map(h=>chip(h,!o&&S[k]===h,`data-hora="${h}" data-campo="${k}"`)).join('')+chip('Otra hora',o,`data-hora="" data-campo="${k}"`)}
+put($('#'+k+'Chips'),HORAS[k].map(h=>chip(h,!o&&S[k]===h,`data-hora="${h}" data-campo="${k}"`)).join('')+chip('Otra hora',o,`data-hora="" data-campo="${k}"`))}
 }
 function renderSitio(){
-$('#ladder').innerHTML=LAD.map((l,i)=>`<button type="button" class="rung" style="--i:0" data-place="${i}" aria-pressed="${S.place===i}"><i>${i+1}</i><b>${l[0]}</b><small>${l[1]}</small></button>`).join('');
+put($('#ladder'),LAD.map((l,i)=>`<button type="button" class="rung" style="--i:0" data-place="${i}" aria-pressed="${S.place===i}"><i>${i+1}</i><b>${l[0]}</b><small>${l[1]}</small></button>`).join(''));
 }
 function renderDay(){
 const pl=placeName(),w=worstCue(),next=S.tin&&S.tout&&S.tout<=S.tin;
@@ -947,35 +974,35 @@ const it=[
 {t:'Después',s:'',k:S.swap||'Lo que haces en su lugar',d:S.prep.trim()?`Con ${S.prep.trim()}.`:'',ok:!!S.swap},
 {t:S.tout||'—:—',s:next?'Al día siguiente':'',k:'Recuperas tu móvil',d:'Hasta entonces, no hay nada que decidir.',ok:!!S.tout},
 {t:'Si fallas',s:'',k:'Nunca dos seguidos',d:'Esa misma noche vuelves a monkearlo.',ok:true}];
-$('#day').innerHTML=it.map(x=>`<li class="${x.ok?'':'no'}"><span class="tm">${esc(x.t)}${x.s?`<small>${esc(x.s)}</small>`:''}</span><span class="pt2"></span><span><b>${esc(x.k)}</b>${x.d?`<span class="d">${esc(x.d)}</span>`:''}</span></li>`).join('')}
+put($('#day'),it.map(x=>`<li class="${x.ok?'':'no'}"><span class="tm">${esc(x.t)}${x.s?`<small>${esc(x.s)}</small>`:''}</span><span class="pt2"></span><span><b>${esc(x.k)}</b>${x.d?`<span class="d">${esc(x.d)}</span>`:''}</span></li>`).join(''))}
 function renderPrimer(){
 const pl=placeName();
 const rows=[['Elige tus apps en la app de Monk','Solo se pueden elegir desde dentro de la app.'],[`Deja el Monk ${pl||'en su sitio'}`,'Donde tengas que levantarte a por él.'],[`${cap(S.anchor||'A tu hora')}${S.tin?', a las '+S.tin:''}`,'Acerca el móvil al Monk. Ese es tu primer monkeo.']];
-$('#chkList').innerHTML=rows.map((r,i)=>`<button type="button" class="row" data-chk="${i}" aria-pressed="${!!S.chk[i]}"><b>${esc(r[0])}</b><small>${esc(r[1])}</small><span class="tick">${ico('check')}</span></button>`).join('');
-$('#doneBox').innerHTML=S.moved?`<div class="card hecho"><span class="ser">Noche 1</span><p><b>Primera repetición contada.</b> No cuentes días: cuenta noches cumplidas. Y si una falla, nunca dos seguidas.</p><div class="nxt"><button type="button" class="btn ghost" data-act="copy">Copiar mi plan</button><button type="button" class="btn ghost" data-go="inicio">Volver al índice</button><button type="button" class="btn ghost" data-act="unmove">Deshacer</button></div></div>`:''}
+put($('#chkList'),rows.map((r,i)=>`<button type="button" class="row" data-chk="${i}" aria-pressed="${!!S.chk[i]}"><b>${esc(r[0])}</b><small>${esc(r[1])}</small><span class="tick">${ico('check')}</span></button>`).join(''));
+put($('#doneBox'),S.moved?`<div class="card hecho"><span class="ser">Noche 1</span><p><b>Primera repetición contada.</b> No cuentes días: cuenta noches cumplidas. Y si una falla, nunca dos seguidas.</p><div class="nxt"><button type="button" class="btn ghost" data-act="copy">Copiar mi plan</button><button type="button" class="btn ghost" data-go="inicio">Volver al índice</button><button type="button" class="btn ghost" data-act="unmove">Deshacer</button></div></div>`:'')}
 function renderLoop(){
 const x=LX.cafe;
-$('#lCards').innerHTML=LS.map((l,i)=>`<button type="button" class="lc" data-ls="${i}" aria-pressed="${S.ls===i}"><span class="num">${i+1}</span><b>${l[0]}</b><span>${l[1]}</span><em>Ejemplo: <b>${x[i+1]}</b></em><span class="il" style="background:${TILE[i]}"><svg viewBox="0 0 100 100" aria-hidden="true">${ILL[S.loop][i]}</svg></span></button>`).join('');
+put($('#lCards'),LS.map((l,i)=>`<button type="button" class="lc" data-ls="${i}" aria-pressed="${S.ls===i}"><span class="num">${i+1}</span><b>${l[0]}</b><span>${l[1]}</span><em>Ejemplo: <b>${x[i+1]}</b></em><span class="il" style="background:${TILE[i]}"><svg viewBox="0 0 100 100" aria-hidden="true">${ILL[S.loop][i]}</svg></span></button>`).join(''));
 const pt=[[160,50],[270,160],[160,270],[50,160]];let s=`<circle cx="160" cy="160" r="110" fill="none" stroke="var(--line)" stroke-width="14"/><circle cx="160" cy="160" r="110" fill="none" stroke="var(--steel)" stroke-width="2" stroke-dasharray="2 7"/>`;
 for(let i=0;i<4;i++){const a=(i*90-45)*Math.PI/180,px=160+110*Math.cos(a),py=160+110*Math.sin(a);s+=`<path d="M-6 -6L6 0L-6 6z" fill="var(--soft)" transform="translate(${px} ${py}) rotate(${i*90+45})"/>`}
 pt.forEach((p,i)=>{const on=S.ls===i;s+=`<circle cx="${p[0]}" cy="${p[1]}" r="${on?19:15}" fill="${on?'var(--btn)':'var(--bg)'}" stroke="var(--btn)" stroke-width="2.5"/><text x="${p[0]}" y="${p[1]+5}" text-anchor="middle" font-size="14" font-weight="700" fill="${on?'var(--btnink)':'var(--btn)'}" font-family="sans-serif">${i+1}</text>`});
-$('#ringSvg').innerHTML=s}
+put($('#ringSvg'),s)}
 let lt=null,touched=false;
 const stopLoop=()=>{clearInterval(lt);lt=null};
 const startLoop=()=>{stopLoop();if(touched||reduced())return;lt=setInterval(()=>{S.ls=(S.ls+1)%4;renderLoop()},2600)};
 function renderForm(){
 const P=pieces(),g=k=>P.find(x=>x.k===k);
 const rows=[['Yo',S.name.trim(),'p-compromiso'],['Soy alguien que',S.ident.trim(),'p-identidad'],['Cuándo lo cojo más',g('wor').v,'p-senales'],['Mi Monk vive',g('pla').d?LAD[S.place][0].toLowerCase():'','p-sitio'],['En su lugar',S.swap?`${S.swap}${S.prep.trim()?', con '+S.prep.trim():''}`:'','p-recompensa'],['Lo monkeo',S.anchor&&S.tin?`${S.anchor}, a las ${S.tin}`:'','p-cuando'],['Lo recupero',S.tout?`a las ${S.tout}`:'','p-cuando'],['Se lo cuento a',S.buddy.trim(),'p-compromiso'],['Si fallo','Nunca dos seguidos: vuelvo esa misma noche.','']];
-$('#sum').innerHTML=rows.map(([k,v,h])=>`<div><dt>${k}</dt><dd class="${v?'':'no'}">${v?esc(v):`<a href="#${h}">Falta por rellenar</a>`}</dd></div>`).join('');
+put($('#sum'),rows.map(([k,v,h])=>`<div><dt>${k}</dt><dd class="${v?'':'no'}">${v?esc(v):`<a href="#${h}">Falta por rellenar</a>`}</dd></div>`).join(''));
 const miss=missing();let h='';
 if(S.signed)h=`<div class="signed"><span class="ser">Firmado</span><span class="note">${esc(S.signed)}</span></div><div class="nxt"><button type="button" class="btn ghost" data-act="unsign">Deshacer firma</button></div>`;
 else h=`<button type="button" class="btn" data-act="sign" aria-disabled="${miss.length>0}" style="width:100%">Lo firmo</button><p class="note" style="margin:12px 0 0">${miss.length?`Te faltan ${miss.length} ${miss.length===1?'pieza':'piezas'} del perfil para poder firmar: ${miss.map(x=>`<a href="#${x.h}">${x.l.toLowerCase()}</a>`).join(', ')}.`:'Firmar es un compromiso contigo. Léelo una vez más.'}</p>`;
-$('#signBox').innerHTML=h}
+put($('#signBox'),h)}
 let dm=false,dbusy=false;
 function renderDemo(){
 $('#phone').classList.toggle('lock',dm);$('#tag').setAttribute('aria-pressed',String(dm));
 $('#tagL').textContent=dm?'Toca otra vez para abrirlas':'Acerca el móvil';
-$('#demoTxt').innerHTML=dm?'<b>Monkeado.</b> Las apps que elegiste se quedan cerradas. Las llamadas y los mensajes siguen funcionando.':'<b>Sin Monk.</b> Todo está a un toque. Acerca el móvil al Monk y mira qué pasa.'}
+put($('#demoTxt'),dm?'<b>Monkeado.</b> Las apps que elegiste se quedan cerradas. Las llamadas y los mensajes siguen funcionando.':'<b>Sin Monk.</b> Todo está a un toque. Acerca el móvil al Monk y mira qué pasa.')}
 function renderAll(){renderCuenta();renderPlan();renderSitio();renderHorario();renderDay();renderLoop();renderForm();renderPrimer();renderPerfil();renderStatus();renderChrome();save()}
 function renderAfter(){renderCuenta();renderPlan();renderSitio();renderHorario();renderDay();renderForm();renderPrimer();renderPerfil();renderStatus();renderChrome();save()}
 function setInputs(){for(const k of['age','placeTxt','tin','tout','prep','ident','name','buddy'])$('#'+k).value=S[k];$('#cname').value=S.name;$('#ageV').textContent=S.age||'30';}
@@ -1031,6 +1058,8 @@ else if(d.act==='copy')copyPlan();
 else if(d.act==='ex'){S={...mk(),...SAMPLE,last:S.last,email:S.email,emailOk:S.emailOk,mkt:S.mkt};T('perfil_ejemplo',{});setInputs();renderAfter()}
 else if(d.act==='reset'){const keep={email:S.email,emailOk:S.emailOk,mkt:S.mkt};T('reiniciada',{});S={...mk(),...keep};setInputs();renderAll();via='reiniciar';go('inicio')}
 });
+/* iPhone: al cerrar el teclado la página puede quedarse movida; la devolvemos a su sitio */
+document.addEventListener('focusout',()=>{if(mobile())setTimeout(()=>{if(!/^(INPUT|SELECT)$/.test(document.activeElement.tagName))scrollTo(0,0)},80)});
 $('#perfil').addEventListener('scroll',moreP,{passive:true});
 addEventListener('resize',moreP);
 $('#scrim').addEventListener('click',()=>syncSheet(false));
