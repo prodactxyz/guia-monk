@@ -7,9 +7,12 @@ Uso:
 Por cada fila crea wrapped/data/<id>.json, cifrado con AES-256-GCM y una clave
 propia de esa persona. La clave NO se guarda en el repo: va solo en
 fuera/klaviyo_wrapped.csv, que se importa en Klaviyo como propiedades del perfil
-(wrapped_id, wrapped_key, wrapped_url). El email que manda Klaviyo lleva el
+(wrapped_id, wrapped_key, wrapped_url y monk_fecha_alta). El email que manda Klaviyo lleva el
 enlace con la clave en el #fragmento, así que el repo público solo tiene datos
 cifrados que nadie puede leer sin ese email.
+
+monk_fecha_alta sirve para que el email 1 de la campaña cuente los mismos
+«días con Monk» que el Wrapped (desde el alta hasta el día del envío).
 
 Columnas del CSV (una fila por persona):
     email, nombre, fecha_alta (AAAA-MM-DD),
@@ -69,10 +72,11 @@ def main(path):
     rows = list(csv.DictReader(open(path, encoding='utf-8-sig')))
     with open(os.path.join(OUT, 'klaviyo_wrapped.csv'), 'w', newline='') as f:
         w = csv.writer(f)
-        w.writerow(['email', 'wrapped_id', 'wrapped_key', 'wrapped_url', 'wrapped_arquetipo'])
+        w.writerow(['email', 'wrapped_id', 'wrapped_key', 'wrapped_url', 'wrapped_arquetipo', 'monk_fecha_alta'])
         for row in rows:
             wid, key = seal(record(row))
-            w.writerow([row['email'].strip().lower(), wid, key, f'{BASE}?id={wid}#k={key}', 'Enfoque manual'])
+            w.writerow([row['email'].strip().lower(), wid, key, f'{BASE}?id={wid}#k={key}', 'Enfoque manual',
+                        row['fecha_alta'].strip()[:10]])
     print(f'{len(rows)} wrapped en wrapped/data/ · claves en fuera/klaviyo_wrapped.csv (no subir al repo)')
 
 
