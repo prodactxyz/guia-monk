@@ -624,7 +624,7 @@ const CK='monk_guia_cookies';const ownCk=()=>{try{return localStorage.getItem(CK
 const consentOk=()=>{try{const cp=window.Shopify&&window.Shopify.customerPrivacy;if(!cp||typeof cp.analyticsProcessingAllowed!=='function')return ownCk()==='si';return !!cp.analyticsProcessingAllowed()}catch(e){return ownCk()==='si'}};
 /* ---------- Mixpanel: el SDK no se carga ni guarda nada hasta que hay consentimiento ---------- */
 let mpReady=false,mpLoading=false;const mpQ=[];
-const mpLoad=()=>{if(mpLoading||!ANALYTICS.mpToken||!consentOk())return;mpLoading=true;const s=addScript('https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js');s.onload=()=>{try{window.mixpanel.init(ANALYTICS.mpToken,{api_host:ANALYTICS.mpHost,persistence:'localStorage',track_pageview:false,ip:false,debug:ANALYTICS.debug});mpReady=true;mpQ.splice(0).forEach(f=>f())}catch(e){}}};
+const mpLoad=()=>{if(mpLoading||!ANALYTICS.mpToken||!consentOk())return;mpLoading=true;/* el SDK necesita el stub antes de cargarse; sin él window.mixpanel no existe y no sale ningún evento */const m=window.mixpanel=window.mixpanel||[];if(!m.__SV){m._i=[];m.__SV=1.2;m.init=(t,c,n)=>{m._i.push([t,c,n||'mixpanel'])}}m.init(ANALYTICS.mpToken,{api_host:ANALYTICS.mpHost,persistence:'localStorage',track_pageview:false,ip:false,batch_requests:false,debug:ANALYTICS.debug});const s=addScript('https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js');s.onload=()=>{try{if(window.mixpanel&&window.mixpanel.track){mpReady=true;mpQ.splice(0).forEach(f=>{try{f()}catch(e){}})}}catch(e){}}};
 mpLoad();
 document.addEventListener('visitorConsentCollected',mpLoad);
 const ckBox=document.getElementById('ck');
