@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mejora tu hábito · Guía Monk</title>
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-monk.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:search" content="Guía interactiva en tres partes para cambiar el hábito de usar el móvil: una cuenta de cuántos años se van en la pantalla, cómo funciona un hábito y un plan personal que se firma. Pide el email para pasar a la segunda parte. Estilo cielo azul y gris con tarjetas translúcidas.">
 <meta name="description" content="La guía de Monk para cambiar tu hábito con el móvil: tu cuenta, cómo funciona un hábito y tu plan, en 15 minutos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -653,7 +655,7 @@ const ANALYTICS={
   klaviyoList:'UnAW4K',
   mpToken:'922c7dd762b5a9303ad6b2ff960e2067',
   mpHost:'https://api-eu.mixpanel.com',
-  version:'web-1',
+  version:'web-2',
   debug:/[?&]debug_guia=1/.test(location.search)
 };
 {
@@ -664,15 +666,19 @@ if(!document.querySelector('script[src*="klaviyo.js"]'))addScript('https://stati
 /* ---------- consentimiento de Shopify (banner de cookies) ---------- */
 const CK='monk_guia_cookies';const ownCk=()=>{try{return localStorage.getItem(CK)||''}catch(e){return ''}};
 const consentOk=()=>{try{const cp=window.Shopify&&window.Shopify.customerPrivacy;if(!cp||typeof cp.analyticsProcessingAllowed!=='function')return ownCk()==='si';return !!cp.analyticsProcessingAllowed()}catch(e){return ownCk()==='si'}};
-/* ---------- Mixpanel: el SDK no se carga ni guarda nada hasta que hay consentimiento ---------- */
+/* ---------- Mixpanel: el SDK no se carga ni guarda nada hasta que hay consentimiento.
+   La librería del CDN necesita el objeto previo del snippet oficial (m._i, m.__SV): sin él no arranca y no sale ningún evento.
+   Lo que pasa antes de responder al aviso espera en memoria con su hora: se envía si acepta y se borra si rechaza ---------- */
 let mpReady=false,mpLoading=false;const mpQ=[];
-const mpLoad=()=>{if(mpLoading||!ANALYTICS.mpToken||!consentOk())return;mpLoading=true;const s=addScript('https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js');s.onload=()=>{try{window.mixpanel.init(ANALYTICS.mpToken,{api_host:ANALYTICS.mpHost,persistence:'localStorage',track_pageview:false,ip:false,debug:ANALYTICS.debug});mpReady=true;mpQ.splice(0).forEach(f=>f())}catch(e){}}};
+const shopCk=()=>!!(window.Shopify&&window.Shopify.customerPrivacy);
+const pending=()=>!shopCk()&&!ownCk();
+const mpLoad=()=>{if(mpLoading||!ANALYTICS.mpToken||!consentOk())return;mpLoading=true;const m=window.mixpanel=window.mixpanel||[];if(!m.__SV){m._i=[];m.__SV=1.2;m.init=(t,c,n)=>{m._i.push([t,c,n||'mixpanel'])}}m.init(ANALYTICS.mpToken,{api_host:ANALYTICS.mpHost,persistence:'localStorage',track_pageview:false,ip:false,batch_requests:false,debug:ANALYTICS.debug});const s=addScript('https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js');s.onload=()=>{if(window.mixpanel&&window.mixpanel.track){mpReady=true;mpQ.splice(0).forEach(f=>{try{f()}catch(e){}})}}};
 mpLoad();
 document.addEventListener('visitorConsentCollected',mpLoad);
 const ckBox=document.getElementById('ck');
 if(ckBox&&!(window.Shopify&&window.Shopify.customerPrivacy)&&!ownCk())ckBox.hidden=false;
-document.addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(!b)return;try{localStorage.setItem(CK,b.dataset.ck)}catch(x){}if(ckBox)ckBox.hidden=true;if(b.dataset.ck==='si'){mpLoad();window.GuiaAnalytics&&window.GuiaAnalytics.track('cookies_aceptadas',{})}});
-const mp=f=>{if(!ANALYTICS.mpToken||!consentOk())return;mpLoad();mpReady?f():(mpQ.length<300&&mpQ.push(f))};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(!b)return;try{localStorage.setItem(CK,b.dataset.ck)}catch(x){}if(ckBox)ckBox.hidden=true;if(b.dataset.ck==='si'){mpLoad();window.GuiaAnalytics&&window.GuiaAnalytics.track('cookies_aceptadas',{})}else mpQ.length=0});
+const mp=f=>{if(!ANALYTICS.mpToken)return;if(consentOk()){mpLoad();mpReady?f():(mpQ.length<300&&mpQ.push(f))}else if(pending()&&mpQ.length<300)mpQ.push(f)};
 /* ---------- API común ---------- */
 let sid=sessionStorage.getItem('monk_guia_sid');if(!sid){sid=Math.random().toString(36).slice(2,10)+Date.now().toString(36);sessionStorage.setItem('monk_guia_sid',sid)}
 const utm=Object.fromEntries([...new URLSearchParams(location.search)].filter(([k])=>k.startsWith('utm_')));
@@ -686,14 +692,15 @@ window.GuiaAnalytics={
     if(ANALYTICS.debug)console.log('[guia]',name,p);
     try{(window.dataLayer=window.dataLayer||[]).push({event:name,...p})}catch(e){}
     try{window.Shopify&&window.Shopify.analytics&&window.Shopify.analytics.publish&&window.Shopify.analytics.publish(name,p)}catch(e){}
-    if(!consentOk())return;
-    mp(()=>window.mixpanel.track(name,p));
-    if(identified)try{window.klaviyo.push(['track','Guía · '+ev.replace(/_/g,' '),p])}catch(e){}
+    if(!consentOk()&&!pending())return;
+    const ts=Date.now()/1000,out=ev==='oculta';
+    mp(()=>window.mixpanel.track(name,{...p,time:ts},out?{transport:'sendBeacon'}:undefined));
+    if(identified&&consentOk())try{window.klaviyo.push(['track','Guía · '+(ev.startsWith('pantalla_')?'paso visto':ev.replace(/_/g,' ')),p])}catch(e){}
   },
   identify(email,firstName,extra={}){
     identified=true;
     try{window.klaviyo.push(['identify',{email,...(firstName?{first_name:firstName}:{}),guia_mejoratuhabito:true,...extra}])}catch(e){}
-    if(consentOk())mp(()=>{window.mixpanel.identify(email);window.mixpanel.people.set({$email:email,...(firstName?{$first_name:firstName}:{}),...extra})});
+    mp(()=>{window.mixpanel.identify(email);window.mixpanel.people.set({$email:email,...(firstName?{$first_name:firstName}:{}),...extra})});
   },
   subscribe(email,firstName){
     return fetch('https://a.klaviyo.com/client/subscriptions/?company_id='+ANALYTICS.klaviyoCompany,{method:'POST',keepalive:true,headers:{'content-type':'application/vnd.api+json',accept:'application/vnd.api+json',revision:'2024-10-15'},body:JSON.stringify({data:{type:'subscription',attributes:{custom_source:'Guía del hábito /mejoratuhabito',profile:{data:{type:'profile',attributes:{email,...(firstName?{first_name:firstName}:{}),subscriptions:{email:{marketing:{consent:'SUBSCRIBED'}}}}}}},relationships:{list:{data:{type:'list',id:ANALYTICS.klaviyoList}}}}})}).catch(()=>{});
@@ -702,7 +709,7 @@ window.GuiaAnalytics={
   send(email,name,props){
     return fetch('https://a.klaviyo.com/client/events/?company_id='+ANALYTICS.klaviyoCompany,{method:'POST',keepalive:true,headers:{'content-type':'application/vnd.api+json',accept:'application/vnd.api+json',revision:'2024-10-15'},body:JSON.stringify({data:{type:'event',attributes:{properties:{...props,version_guia:ANALYTICS.version},metric:{data:{type:'metric',attributes:{name}}},profile:{data:{type:'profile',attributes:{email}}}}}})}).catch(()=>{});
   },
-  resumeIdentity(email){identified=!!email}
+  resumeIdentity(email){identified=!!email;if(email)mp(()=>window.mixpanel.identify(email))}
 };
 }
 </script>
@@ -735,6 +742,8 @@ const APPS=[['Teléfono','call',0],['Mensajes','chat',0],['Mapas','map',0],['Cá
 /* ---------- recorrido ---------- */
 const AP={cuenta:'Tu cuenta',funciona:'Cómo funciona',plan:'Tu plan'};
 const ORDER=['inicio','p-cuenta','p-res','p-prios','p-email','f-auto','f-bucle','f-voluntad','f-vuelta','f-monk','p-senales','p-sitio','p-recompensa','p-cuando','p-identidad','p-esperar','p-compromiso','p-primer'];
+/* nombre de cada pantalla en Mixpanel: guia_pantalla_NN_<nombre>, en el mismo orden que ORDER */
+const PANT=['portada','cuenta','resultado','prioridades','email','automatico','bucle','voluntad','vuelta','monk','senal','sitio','recompensa','horario','identidad','que_esperar','plan','primer_monkeo'];
 const GATE_AT=ORDER.indexOf('p-email');
 const APMAP=Object.fromEntries(ORDER.map(id=>[id,id==='inicio'?'':$('#'+id).dataset.ap]));
 const IN_AP=ap=>ORDER.filter(id=>APMAP[id]===ap);
@@ -838,7 +847,7 @@ stopLoop();if(id==='f-bucle')startLoop();
 if(id==='p-email'){$('#gemail').value=S.email||'';$('#gmkt').checked=!!S.mkt;$('#gpriv').checked=!!S.emailOk;$('#gok').hidden=!S.emailOk;$('#gok').textContent=S.emailOk?'Email guardado. Ya puedes seguir.':''}
 renderChrome();renderStatus();renderPerfil();save();
 if(!mobile()){const p=$('#perfil'),c=$('.pr.cur',p);if(c)p.scrollTop=Math.max(0,c.offsetTop-p.clientHeight/2);moreP()}
-if(prev!==id||how==='inicio')T('paso_visto',{desde:prev,via:how||via||'otro',primera_vez:first,segundos_paso_anterior:prev!==id?secs:null});
+if(prev!==id||how==='inicio')T(`pantalla_${String(i1+1).padStart(2,'0')}_${PANT[i1]}`,{pantalla:PANT[i1],desde:prev,via:how||via||'otro',primera_vez:first,segundos_paso_anterior:prev!==id?secs:null});
 via='';stepT=Date.now();
 scrollTo({top:0,behavior:'instant'});
 const h=$('h2',el);if(h&&id!=='inicio')h.focus({preventScroll:true});
