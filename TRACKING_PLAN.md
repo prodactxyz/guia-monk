@@ -17,7 +17,7 @@ Todos los eventos se envían como `guia_<nombre>` y llevan las propiedades comun
 
 | Evento | Se dispara cuando | Propiedades propias |
 |---|---|---|
-| `guia_paso_visto` | Llega a un paso | `desde`, `via`, `primera_vez`, `segundos_paso_anterior` |
+| `guia_pantalla_NN_<pantalla>` | Un evento distinto por pantalla: `_01_portada`, `_02_cuenta`, `_03_resultado`, `_04_prioridades`, `_05_email`, `_06_automatico`, `_07_bucle`, `_08_voluntad`, `_09_vuelta`, `_10_monk`, `_11_senal`, `_12_sitio`, `_13_recompensa`, `_14_horario`, `_15_identidad`, `_16_que_esperar`, `_17_plan`, `_18_primer_monkeo`. A Klaviyo sigue llegando como «Guía · paso visto» | `pantalla`, `desde`, `via`, `primera_vez`, `segundos_paso_anterior` |
 | `guia_apartado_pulsado` | Salta a un apartado | `destino`, `origen` |
 | `guia_paso_saltado` | Se salta un paso | |
 | `guia_continuar_bloqueado` | Pulsa continuar sin completar | `motivo` |
@@ -116,4 +116,4 @@ Otros:
 
 ## Guía «Mejora tu hábito» (`mejoratuhabito/`)
 
-Eventos `guia_<nombre>` en Mixpanel (proyecto UE) desde `GuiaAnalytics.track`, solo con consentimiento: el banner de Shopify si existe; si no, el aviso propio `#ck` (`localStorage.monk_guia_cookies`). Al dejar el email se identifica en Mixpanel y Klaviyo; con la casilla de marketing se suscribe a la lista UnAW4K. Nuevo: `guia_cookies_aceptadas`.
+Eventos `guia_<nombre>` en Mixpanel (proyecto UE) desde `GuiaAnalytics.track`, solo con consentimiento: el banner de Shopify si existe; si no, el aviso propio `#ck` (`localStorage.monk_guia_cookies`). Al dejar el email se identifica en Mixpanel y Klaviyo; con la casilla de marketing se suscribe a la lista UnAW4K. Nuevo: `guia_cookies_aceptadas`. Lo que pasa antes de responder al aviso espera en memoria con su hora: se envía si acepta y se borra si rechaza. Se envía sin lotes (`batch_requests:false`), igual que el Wrapped, y el distinct ID es el email desde que la persona lo deja.
