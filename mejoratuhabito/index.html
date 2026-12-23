@@ -437,6 +437,11 @@ body:has(#ck:not([hidden])) .stage{padding-bottom:270px}
 .topin{gap:6px}.logo{font-size:24px}.tabs a{padding:0 6px;font-size:12.5px}.pbtn{width:40px;height:40px}.pbtn svg{inset:2px}
 input[type=time]{padding:0 10px}
 }
+/* horario con opciones */
+.hor{max-width:640px}.hor>div+div{margin-top:22px}
+.hl{font-size:14px;font-weight:600;color:var(--mute);margin:0 0 10px}
+.hor input{max-width:200px;margin-top:10px}
+.hor .chip{font-variant-numeric:tabular-nums}
 /* móvil en horizontal */
 @media(max-height:500px) and (max-width:1039px){
 .topin{min-height:52px}.ico{display:none}.stage{padding-top:14px;padding-bottom:96px}
@@ -588,8 +593,10 @@ input[type=time]{padding:0 10px}
 
 <article class="step" id="p-cuando" data-ap="plan" hidden>
 <header class="sh"><span class="ico" data-ic="cal"></span><p class="eye" data-eye></p><h2 tabindex="-1">Decide cuándo se acaba tu día.</h2><p class="lead">Elige algo que ya haces todos los días y pega el Monk a eso. Así no dependes de acordarte.</p></header>
-<div class="card" style="max-width:640px"><div class="f2"><div style="grid-column:1/-1"><label for="anchor">Monkeo mi móvil</label><select id="anchor"></select></div>
-<div><label for="tin">A las</label><input id="tin" type="time"></div><div><label for="tout">Lo recupero a las</label><input id="tout" type="time"></div></div>
+<div class="card hor">
+<div role="group" aria-labelledby="hA"><p class="hl" id="hA">Monkeo mi móvil</p><div class="chips" id="anchorChips"></div></div>
+<div role="group" aria-labelledby="hI"><p class="hl" id="hI">A las</p><div class="chips" id="tinChips"></div><input id="tin" type="time" aria-label="Otra hora para monkearlo" hidden></div>
+<div role="group" aria-labelledby="hO"><p class="hl" id="hO">Lo recupero a las</p><div class="chips" id="toutChips"></div><input id="tout" type="time" aria-label="Otra hora para recuperarlo" hidden></div>
 <p class="note" style="margin:16px 0 0">Estas mismas horas las dejas en la app, en Horarios, y el móvil se monkea solo aunque se te olvide.</p></div>
 </article>
 
@@ -733,6 +740,9 @@ const CUES=[['des','Nada más despertarme','Si el Monk duerme fuera del dormitor
 const LAD=[['En otra habitación','La opción más fácil para empezar.','','Otra habitación'],['En la entrada, con las llaves','Así cuesta más volver a por él.','','Entrada'],['Fuera de casa','En el coche o en el trabajo. Hasta mañana.','','Fuera de casa']];
 const REC={des:[1,'Que lo primero que veas al despertar no sea una pantalla'],cama:[1,'Que el móvil no duerma contigo'],sofa:[2,'Desde el sofá, cualquier otra habitación queda a un paseo; en la entrada hay que ponerse algo para ir'],bano:[1,'Fuera del baño, antes de cerrar la puerta'],com:[1,'Fuera de la mesa y de la cocina'],trab:[2,'En el trabajo manda la distancia: que haya que salir a por él'],esp:[2,'Si no lo tienes encima, la espera deja de ser una pantalla']};
 const ANCH=['después de cenar','al llegar a casa','después de lavarme los dientes','al acostar a los niños','a una hora fija'];
+/* horas para elegir de un toque; «Otra hora» abre el campo */
+const HORAS={tin:['19:00','20:00','21:00','21:30','22:00','22:30','23:00','00:00'],tout:['06:30','07:00','07:30','08:00','08:30','09:00']};
+const otra=k=>!!S[k+'O']||(!!S[k]&&!HORAS[k].includes(S[k]));
 const DEFSW=['Leer 2 páginas','Dar un paseo corto','Estirar 5 minutos','Escribir 3 líneas'];
 const LS=[['La señal','Algo que tu cerebro relaciona con un premio: una hora, un sitio, una persona, un rato de aburrimiento. No la eliges. Aparece y pone todo en marcha.'],['Las ganas','No quieres el hábito, quieres lo que te da. Y el cerebro suelta dopamina antes de tenerlo, cuando lo anticipa. Por eso tiran tanto.'],['Lo haces','Que lo hagas o no depende menos de las ganas que de lo fácil que lo tengas. Si está a un gesto, lo haces. Si hay que levantarse, muchas veces no.'],['La recompensa','Lo que te llevas. Si funciona, tu cerebro lo apunta y la próxima vez la señal tira más fuerte. Y vuelta a empezar.']];
 const TILE=['#9CB4F0','#F4B3CB','#86D0CB','#F59A8E'];
@@ -748,7 +758,7 @@ const GATE_AT=ORDER.indexOf('p-email');
 const APMAP=Object.fromEntries(ORDER.map(id=>[id,id==='inicio'?'':$('#'+id).dataset.ap]));
 const IN_AP=ap=>ORDER.filter(id=>APMAP[id]===ap);
 /* ---------- estado ---------- */
-const D0={hh:'',mm:'',email:'',emailOk:false,mkt:false,age:'30',hz:'84',calc:false,rec:1,prios:[],cues:[],worst:'',place:-1,placeTxt:'',anchor:'',tin:'',tout:'',swap:'',prep:'',ident:'',name:'',buddy:'',signed:'',moved:false,ex:false,loop:'cafe',ls:0,last:''};
+const D0={hh:'',mm:'',email:'',emailOk:false,mkt:false,age:'30',hz:'84',calc:false,rec:1,prios:[],cues:[],worst:'',place:-1,placeTxt:'',anchor:'',tin:'',tout:'',tinO:false,toutO:false,swap:'',prep:'',ident:'',name:'',buddy:'',signed:'',moved:false,ex:false,loop:'cafe',ls:0,last:''};
 const mk=()=>({...D0,vis:{},chk:[false,false,false]});
 let S=mk(),cur='inicio',via='',stepT=Date.now();
 const SAMPLE={hh:'5',mm:'0',age:'34',hz:'84',calc:true,rec:2,prios:['Dormir mejor','Leer','Mi pareja'],cues:['cama','sofa'],worst:'cama',place:1,placeTxt:'',anchor:'después de cenar',tin:'22:30',tout:'07:30',swap:'Leer 2 páginas',prep:'el libro encima de la almohada',ident:'está presente por las noches',name:'Carlos',buddy:'Marta',signed:'',moved:false,ex:true,vis:{'f-auto':1,'f-bucle':1,'f-voluntad':1,'f-vuelta':1,'f-monk':1},chk:[false,false,false]};
@@ -791,7 +801,7 @@ if(S.buddy.trim())p+=10;else m.push('tu testigo');
 return{p,m}};
 /* ---------- qué hace falta para seguir ---------- */
 const GATE={'p-cuenta':()=>calcOk(),'p-res':()=>calcOk(),'p-prios':()=>calcOk()&&S.prios.length>0,'p-email':()=>!!S.emailOk,'p-senales':()=>!!worstCue(),'p-sitio':()=>S.place>=0,'p-recompensa':()=>!!S.swap,'p-cuando':()=>!!(S.anchor&&S.tin&&S.tout),'p-identidad':()=>!!S.ident.trim()};
-const HINT={'p-res':'Haz primero la cuenta.','p-prios':'Elige al menos una para continuar.','p-email':'Déjanos tu email para seguir.','p-senales':'Elige una para continuar.','p-sitio':'Elige dónde lo dejas para continuar.','p-recompensa':'Elige qué harás en su lugar.','p-cuando':'Faltan el momento y las dos horas.','p-identidad':'Termina la frase para continuar.'};
+const HINT={'p-res':'Haz primero la cuenta.','p-prios':'Elige al menos una para continuar.','p-email':'Déjanos tu email para seguir.','p-senales':'Elige una para continuar.','p-sitio':'Elige dónde lo dejas para continuar.','p-recompensa':'Elige qué harás en su lugar.','p-cuando':'Elige el momento y las dos horas.','p-identidad':'Termina la frase para continuar.'};
 const stepDone=id=>id==='p-compromiso'?!!S.signed:id==='p-primer'?!!S.moved:GATE[id]?GATE[id]():!!S.vis[id];
 const firstOpen=ap=>{const l=IN_AP(ap);return l.find(id=>!stepDone(id))||l[0]};
 const nextOf=id=>ORDER[ORDER.indexOf(id)+1];
@@ -920,6 +930,11 @@ const so=swapOpts();
 $('#swapChips').innerHTML=so.map(x=>chip(x,S.swap===x,`data-swap="${esc(x)}"`)).join('')+(S.swap&&!so.includes(S.swap)?chip(S.swap,true,`data-swap="${esc(S.swap)}"`):'');
 $('#swapP').textContent=S.prios.length?'Sale de lo que elegiste en tu cuenta. Empieza por una versión tan pequeña que no puedas decir que no: dos minutos.':'Empieza por una versión tan pequeña que no puedas decir que no: dos minutos. Primero se crea el hábito y después se hace más grande.';
 }
+function renderHorario(){
+$('#anchorChips').innerHTML=ANCH.map(a=>chip(cap(a),S.anchor===a,`data-anchor="${esc(a)}"`)).join('');
+for(const k of['tin','tout']){const o=otra(k);$('#'+k).hidden=!o;
+$('#'+k+'Chips').innerHTML=HORAS[k].map(h=>chip(h,!o&&S[k]===h,`data-hora="${h}" data-campo="${k}"`)).join('')+chip('Otra hora',o,`data-hora="" data-campo="${k}"`)}
+}
 function renderSitio(){
 $('#ladder').innerHTML=LAD.map((l,i)=>`<button type="button" class="rung" style="--i:0" data-place="${i}" aria-pressed="${S.place===i}"><i>${i+1}</i><b>${l[0]}</b><small>${l[1]}</small></button>`).join('');
 }
@@ -959,9 +974,9 @@ function renderDemo(){
 $('#phone').classList.toggle('lock',dm);$('#tag').setAttribute('aria-pressed',String(dm));
 $('#tagL').textContent=dm?'Toca otra vez para abrirlas':'Acerca el móvil';
 $('#demoTxt').innerHTML=dm?'<b>Monkeado.</b> Las apps que elegiste se quedan cerradas. Las llamadas y los mensajes siguen funcionando.':'<b>Sin Monk.</b> Todo está a un toque. Acerca el móvil al Monk y mira qué pasa.'}
-function renderAll(){renderCuenta();renderPlan();renderSitio();renderDay();renderLoop();renderForm();renderPrimer();renderPerfil();renderStatus();renderChrome();save()}
-function renderAfter(){renderCuenta();renderPlan();renderSitio();renderDay();renderForm();renderPrimer();renderPerfil();renderStatus();renderChrome();save()}
-function setInputs(){for(const k of['age','placeTxt','tin','tout','prep','ident','name','buddy'])$('#'+k).value=S[k];$('#cname').value=S.name;$('#ageV').textContent=S.age||'30';$('#anchor').innerHTML=`<option value="">Elige…</option>`+ANCH.map(a=>`<option${S.anchor===a?' selected':''}>${a}</option>`).join('')}
+function renderAll(){renderCuenta();renderPlan();renderSitio();renderHorario();renderDay();renderLoop();renderForm();renderPrimer();renderPerfil();renderStatus();renderChrome();save()}
+function renderAfter(){renderCuenta();renderPlan();renderSitio();renderHorario();renderDay();renderForm();renderPrimer();renderPerfil();renderStatus();renderChrome();save()}
+function setInputs(){for(const k of['age','placeTxt','tin','tout','prep','ident','name','buddy'])$('#'+k).value=S[k];$('#cname').value=S.name;$('#ageV').textContent=S.age||'30';}
 /* ---------- eventos ---------- */
 for(const k of['age','placeTxt','tin','tout','prep','ident','name','buddy'])$('#'+k).addEventListener('input',e=>{S[k]=e.target.value;if(k==='name')$('#cname').value=S.name;if(k==='age')$('#ageV').textContent=S.age;renderAfter()});
 $('#cname').addEventListener('input',e=>{S.name=e.target.value;$('#name').value=S.name;renderAfter()});
@@ -973,7 +988,6 @@ $('#gemail').addEventListener('change',e=>T('campo_rellenado',{campo:'email',rel
 $('#gpriv').addEventListener('change',e=>T('casilla_marcada',{casilla:'privacidad',activa:e.target.checked}));
 $('#gmkt').addEventListener('change',e=>T('casilla_marcada',{casilla:'marketing',activa:e.target.checked}));
 $('#gemail').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();via='enter';primary().run()}});
-$('#anchor').addEventListener('change',e=>{S.anchor=e.target.value;T('ancla_elegida',{ancla:S.anchor});renderAfter()});
 
 $('#rec').addEventListener('input',e=>{S.rec=+e.target.value;renderAfter()});
 $('#rec').addEventListener('change',()=>T('recuperar_fijado',{horas_recupera:S.rec,anos_recupera:r1(cv().yr)}));
@@ -1002,6 +1016,8 @@ else if(d.prio){S.prios=tog(S.prios,d.prio);T('prioridad_marcada',{prioridad:d.p
 else if(d.cue){S.cues=S.cues.includes(d.cue)&&S.cues.length===1?[]:[d.cue];S.worst=S.cues[0]||'';T('senal_marcada',{senal:(CUES.find(c=>c[0]===d.cue)||[])[1],id_senal:d.cue,activa:S.cues.includes(d.cue),n_senales:S.cues.length});renderAfter()}
 else if(d.place!==undefined){S.place=+d.place;T('sitio_elegido',{sitio:LAD[S.place][3],escalon:S.place+1,desde_recomendacion:false});renderAfter()}
 else if(d.rec!==undefined){S.place=+d.rec;T('sitio_elegido',{sitio:LAD[S.place][3],escalon:S.place+1,escalon_recomendado:S.place+1,desde_recomendacion:true});renderAfter()}
+else if(d.anchor){S.anchor=d.anchor;T('ancla_elegida',{ancla:S.anchor});renderAfter()}
+else if(d.campo){const k=d.campo,h=d.hora;if(!h&&otra(k)){$('#'+k).focus();return}S[k]=h;S[k+'O']=!h;$('#'+k).value=h;if(h)T('horario_fijado',{hora_monkeo:S.tin,hora_recupera:S.tout});renderAfter();if(!h)$('#'+k).focus()}
 else if(d.swap){S.swap=d.swap;T('recompensa_elegida',{recompensa:S.swap});renderAfter()}
 else if(d.chk!==undefined){S.chk[+d.chk]=!S.chk[+d.chk];T('checklist_marcado',{item:+d.chk+1,activo:S.chk[+d.chk]});renderAfter()}
 else if(d.loop){touched=true;stopLoop();S.loop=d.loop;T('bucle_ejemplo',{ejemplo:LX[d.loop][0]});renderLoop();save()}
