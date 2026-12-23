@@ -8,11 +8,11 @@ La guía interactiva no se publica. Su código, con la analítica de Mixpanel, s
 
 ## Wrapped 2026 (`/wrapped/`)
 
-Resumen del año para quienes están en **Enfoque manual**, a un paso de Autoenfoque. Tres pantallas en un solo archivo, `wrapped/index.html`:
+Resumen del año de cada cliente. Desde diciembre de 2026 es el concepto B de Mauro, **«Suéltalo»**: un solo Monk real te acompaña por toda la web y hay dos gestos, mantener el dedo y girar. Cada escena sale solo si esa persona tiene el dato.
 
-1. **Portada** (`/wrapped/`): pide el email con el que creó su cuenta de Monk y manda a Klaviyo el evento `Wrapped · solicitado`. Siempre responde lo mismo, para no revelar quién tiene wrapped.
-2. **Su wrapped** (`/wrapped/?id=<id>#k=<clave>`): el enlace le llega por email. Descifra `wrapped/data/<id>.json` con la clave del enlace y enseña 12 historias. Al final, «Compartir por WhatsApp» genera la imagen de su resumen y abre el menú de compartir del móvil (en ordenador: descargar imagen + WhatsApp Web con el texto).
-3. **Amigo** (`/wrapped/?a=<código>&n=<nombre>&h=<horas>`): lo que ve quien recibe el enlace: la tarjeta y un botón al producto con el 10 % de su código de Regala.
+1. **Portada** (`/wrapped/` → `wrapped/inicio.html`): pide el email con el que creó su cuenta de Monk y manda a Klaviyo el evento `Wrapped · solicitado`. Siempre responde lo mismo, para no revelar quién tiene wrapped.
+2. **Su wrapped** (`/wrapped/?id=<id>#k=<clave>`, `wrapped/index.html` + `juguete.js` + `juguete.css` + `assets/`): el enlace le llega por email. Descifra `wrapped/data/<id>.json` con la clave del enlace y arranca las escenas. Las respuestas a las preguntas van a Mixpanel (`wrapped_respuesta`) y a su perfil de Klaviyo (`Wrapped · respuesta`). La tarjeta final se comparte como imagen; si tiene código de Regala, el enlace lleva a la página del amigo.
+3. **Amigo** (`/wrapped/?a=<código>&n=<nombre>&h=<horas>` → `wrapped/inicio.html`): lo que ve quien recibe el enlace: la tarjeta y un botón al producto con el 10 % de su código de Regala.
 
 ### Privacidad
 
