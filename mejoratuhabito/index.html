@@ -399,6 +399,48 @@ html{overflow-x:clip}
 #ck[hidden]{display:none}#ck p{margin:0;flex:1 1 240px}#ck div{display:flex;gap:8px}
 #ck button{border:0;border-radius:999px;min-height:44px;padding:0 18px;font:600 14px var(--sans);cursor:pointer}
 #ck .cy{background:linear-gradient(73deg,#7FA7C1 0%,#41546B 100%);color:#fff}#ck .cn2{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+/* ===== repaso móvil y escritorio ===== */
+.sumc{margin-bottom:16px}
+#signBox{margin-top:18px}
+#calcErr{color:var(--accent);font-weight:600}
+.dt{flex:0 1 18px}.dt.cur{flex:0 0 28px}
+.dock .btn{white-space:nowrap}
+.logo{position:relative}.logo::after{content:"";position:absolute;inset:-8px 0}
+.mini a{display:inline-flex;align-items:center;min-height:40px}
+.app{grid-template-columns:minmax(0,1fr);font-size:8px;letter-spacing:-.02em}.apps{column-gap:4px}
+input[type=time]{-webkit-appearance:none;appearance:none}
+input[type=time]::-webkit-date-and-time-value{text-align:left}
+#ck{border:1px solid rgba(255,255,255,.16)}
+body:has(#dock[hidden]) #ck{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+/* mientras se ve el aviso de cookies, hueco para poder llegar a lo que queda debajo */
+body:has(#ck:not([hidden])) #inicio{padding-bottom:180px}
+body:has(#ck:not([hidden])) .stage{padding-bottom:270px}
+@container (min-width:700px){.loop{align-items:start}.ring{position:sticky;top:88px}}
+/* la ficha cabe en portátiles; si aun así no cabe, un degradado avisa de que sigue */
+.perfil.more::after{content:"";position:sticky;bottom:0;display:block;height:44px;margin-top:-44px;background:linear-gradient(transparent,var(--solid));pointer-events:none}
+@media(min-width:1040px) and (max-height:960px){.pr{min-height:30px}.ph{min-height:60px;padding-block:8px}.pg{margin-top:8px}}
+@media(min-width:1040px) and (max-height:820px){.pr{min-height:26px;font-size:13.5px}.pr::after{font-size:16px}.pg{margin:6px 4px 3px}.firm{margin-top:8px;padding:6px 12px}.firm .fh b{font-size:26px}.firm .fb{margin:4px 0}.pt{margin-top:4px}}
+@media(max-width:560px){
+.tabs a{position:relative}.tabs a.done{box-shadow:none}
+.tabs a.done::after{content:"";position:absolute;left:50%;bottom:4px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--steel)}
+.demo{grid-template-columns:auto minmax(0,1fr);gap:16px 14px}
+.demo .phone{zoom:.74}
+.demo .tagwrap{display:contents}
+.demo .tag{justify-self:center;width:clamp(100px,34cqi,124px);height:auto;aspect-ratio:1}
+.demo .tag .tl{font-size:9.5px;letter-spacing:.06em;max-width:84px}
+#demoTxt{grid-column:1/-1;max-width:none;font-size:16px}
+}
+@media(max-width:480px){.dt{flex-basis:14px}.dt.cur{flex-basis:22px}.dock .btn{padding:0 18px}}
+@media(max-width:359px){
+.topin{gap:6px}.logo{font-size:24px}.tabs a{padding:0 6px;font-size:12.5px}.pbtn{width:40px;height:40px}.pbtn svg{inset:2px}
+input[type=time]{padding:0 10px}
+}
+/* móvil en horizontal */
+@media(max-height:500px) and (max-width:1039px){
+.topin{min-height:52px}.ico{display:none}.stage{padding-top:14px;padding-bottom:96px}
+.dock{padding:5px 0 calc(5px + env(safe-area-inset-bottom))}.dock .btn{min-height:44px}
+.perfil{max-height:92dvh}
+}
 </style>
 </head>
 <body>
@@ -711,7 +753,7 @@ const calcOk=()=>S.calc&&hours()>0&&ageOk();
 const chip=(t,on,a='')=>`<button type="button" class="chip" aria-pressed="${on}" ${a}>${esc(t)}</button>`;
 const swapOpts=()=>{const l=S.prios.map(p=>STAT[p]&&STAT[p][2]).filter(Boolean).slice(0,5);return l.length?l:DEFSW};
 const worstCue=()=>S.worst&&S.cues.includes(S.worst)?CUES.find(c=>c[0]===S.worst):null;
-const placeName=()=>S.place>=0?(S.placeTxt.trim()||LAD[S.place][3].toLowerCase()):'';
+const placeName=()=>['en otra habitación','en la entrada','fuera de casa'][S.place]||'';
 const r1=n=>Math.round(n*10)/10;
 /* ---------- analítica: contexto común de cada evento ---------- */
 const T=(ev,p)=>GA.track(ev,p);
@@ -723,7 +765,7 @@ const pieces=()=>{const c=cv(),ok=calcOk();return[
 {g:'Tu cuenta',k:'pri',l:'Tiempo para',d:S.prios.length>0&&ok,v:S.prios.join(', '),h:'p-prios',n:1},
 {g:'Tu cuenta',k:'em',l:'Email',d:!!S.emailOk,v:S.email,h:'p-email',n:1},
 {g:'Tu hábito',k:'wor',l:'Cuándo',d:!!worstCue(),v:(worstCue()||[])[1]||'',h:'p-senales',n:1},
-{g:'Tu plan',k:'pla',l:'Monk en',d:S.place>=0,v:placeName(),h:'p-sitio',n:1},
+{g:'Tu plan',k:'pla',l:'Sitio',d:S.place>=0,v:placeName(),h:'p-sitio',n:1},
 {g:'Tu plan',k:'sw',l:'En su lugar',d:!!S.swap,v:S.swap,h:'p-recompensa',n:1},
 {g:'Tu plan',k:'hor',l:'Horario',d:!!(S.anchor&&S.tin&&S.tout),v:S.anchor&&S.tin&&S.tout?`${S.tin} → ${S.tout}`:'',h:'p-cuando',n:1},
 {g:'Tu plan',k:'ide',l:'Identidad',d:!!S.ident.trim(),v:S.ident.trim(),h:'p-identidad',n:1},
@@ -751,7 +793,7 @@ const em=$('#gemail').value.trim().toLowerCase(),er=$('#gerr');
 let why='';
 if(!EMRE.test(em))why='Escribe un email válido, por ejemplo nombre@email.com.';
 else if(!$('#gpriv').checked)why='Para seguir, acepta la política de privacidad.';
-if(why){er.hidden=false;er.textContent=why;T('email_error',{motivo:!EMRE.test(em)?'email_invalido':'sin_privacidad'});return false}
+if(why){er.hidden=false;er.textContent=why;show(er);T('email_error',{motivo:!EMRE.test(em)?'email_invalido':'sin_privacidad'});return false}
 er.hidden=true;S.email=em;S.emailOk=true;S.mkt=$('#gmkt').checked;
 const c=cv();
 GA.identify(em,S.name.trim(),{guia_horas_movil:hours(),guia_edad:+S.age,guia_anos_movil:r1(c.y),guia_prioridades:S.prios.join(', '),guia_marketing:S.mkt});
@@ -760,9 +802,11 @@ T('email_enviado',{marketing:S.mkt});
 {const n=Math.round(S.rec*365);GA.send(em,'Guía · Resumen de tu cuenta',{horas_movil:fmt(c.h),edad:+S.age,hasta:hz(),anos_movil:fmt(c.y),dias_al_ano:c.days,horas_recupera:fmt(S.rec),anos_recupera:fmt(c.yr),prioridades:S.prios,equivalencias:S.prios.map(p=>{const x=STAT[p];return x?`${(x[0]==='d'?Math.round(n/8):n).toLocaleString('es-ES')} ${x[1]}`:''}).filter(Boolean)})}
 T('fase1_completada',{horas_movil:hours(),edad:+S.age,anos_movil:r1(c.y),horas_recupera:S.rec,anos_recupera:r1(c.yr),prioridades:S.prios,n_prioridades:S.prios.length});
 renderAfter();return true}
+/* el aviso de error puede quedar bajo la barra inferior: lo traemos a la vista */
+function show(el){el.scrollIntoView({block:'center',behavior:reduced()?'instant':'smooth'})}
 /* ---------- acción principal de la barra ---------- */
 function tryCalc(){const er=$('#calcErr');
-if(!(hours()>0)||!ageOk()){er.hidden=false;er.textContent=!(hours()>0)?'Dinos cuántas horas usas el móvil, aunque sea a ojo.':`Pon una edad entre 10 y ${hz()-1} años.`;T('cuenta_error',{motivo:!(hours()>0)?'sin_horas':'edad'});return false}
+if(!(hours()>0)||!ageOk()){er.hidden=false;er.textContent=!(hours()>0)?'Dinos cuántas horas usas el móvil, aunque sea a ojo.':`Pon una edad entre 10 y ${hz()-1} años.`;show(er);T('cuenta_error',{motivo:!(hours()>0)?'sin_horas':'edad'});return false}
 er.hidden=true;S.calc=true;const c=cv();T('cuenta_calculada',{horas_movil:hours(),edad:+S.age,anos_movil:r1(c.y),dias_al_ano:c.days});renderAfter();return true}
 function copyPlan(){const txt='MI PLAN MONK\n'+$$('#sum div').map(d=>`${$('dt',d).textContent}: ${$('dd',d).textContent}`).join('\n')+(S.signed?`\nFirmado: ${S.signed}`:'');
 navigator.clipboard.writeText(txt).then(()=>{$('#cMsg').textContent='Plan copiado.';T('plan_copiado',{ok:true})}).catch(()=>{$('#cMsg').textContent='No se ha podido copiar. Selecciona el texto del plan y cópialo.';T('plan_copiado',{ok:false})})}
@@ -793,6 +837,7 @@ if(id!=='inicio'){el.classList.remove('in-f','in-b');void el.offsetWidth;el.clas
 stopLoop();if(id==='f-bucle')startLoop();
 if(id==='p-email'){$('#gemail').value=S.email||'';$('#gmkt').checked=!!S.mkt;$('#gpriv').checked=!!S.emailOk;$('#gok').hidden=!S.emailOk;$('#gok').textContent=S.emailOk?'Email guardado. Ya puedes seguir.':''}
 renderChrome();renderStatus();renderPerfil();save();
+if(!mobile()){const p=$('#perfil'),c=$('.pr.cur',p);if(c)p.scrollTop=Math.max(0,c.offsetTop-p.clientHeight/2);moreP()}
 if(prev!==id||how==='inicio')T('paso_visto',{desde:prev,via:how||via||'otro',primera_vez:first,segundos_paso_anterior:prev!==id?secs:null});
 via='';stepT=Date.now();
 scrollTo({top:0,behavior:'instant'});
@@ -812,6 +857,8 @@ const P=primary(),b=$('#next');b.textContent=P.l;b.setAttribute('aria-disabled',
 const g=GATE[cur]&&!GATE[cur]();$('#skip').hidden=!g||cur==='p-email';
 }
 /* ---------- render ---------- */
+/* ficha: ¿queda contenido por debajo? */
+function moreP(){const p=$('#perfil');p.classList.toggle('more',p.scrollHeight-p.clientHeight-p.scrollTop>8)}
 function renderPerfil(){
 const P=pieces(),cnt=P.filter(x=>x.n&&x.d).length,tot=P.filter(x=>x.n).length,fr=firm();
 const started=S.place>=0||S.anchor||S.swap||S.ident.trim()||S.buddy.trim();
@@ -826,7 +873,7 @@ h+=`<div class="firm"><div class="fh"><span>Firmeza del plan</span><b>${started?
 if(S.ex)h+=`<p class="ex">Perfil de ejemplo. Edítalo o empieza de cero.</p>`;
 h+=`<div class="pt">${S.ex?'':'<button type="button" data-act="ex">Ver un perfil de ejemplo</button>'}<button type="button" data-act="reset">Empezar de cero</button></div></div>`;
 const open=$('#perfil').classList.contains('open');
-$('#perfil').innerHTML=h;syncSheet(open);
+$('#perfil').innerHTML=h;syncSheet(open);moreP();
 const C=2*Math.PI*15;
 $('#pbtn').innerHTML=`<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--line)" stroke-width="3.5"/><circle cx="18" cy="18" r="15" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-cnt/tot)}"/></svg><span>${cnt}</span>`;
 }
@@ -870,14 +917,14 @@ $('#ladder').innerHTML=LAD.map((l,i)=>`<button type="button" class="rung" style=
 function renderDay(){
 const pl=placeName(),w=worstCue(),next=S.tin&&S.tout&&S.tout<=S.tin;
 const it=[
-{t:S.tin||'—:—',s:S.anchor?cap(S.anchor):'Elige un momento',k:'Monkeas tu móvil',d:pl?`Lo dejas en ${pl}.${w?` «${w[1]}» ya no tiene móvil.`:''}`:'',ok:!!(S.anchor&&S.tin)},
+{t:S.tin||'—:—',s:S.anchor?cap(S.anchor):'Elige un momento',k:'Monkeas tu móvil',d:pl?`Lo dejas ${pl}.${w?` «${w[1]}» ya no tiene móvil.`:''}`:'',ok:!!(S.anchor&&S.tin)},
 {t:'Después',s:'',k:S.swap||'Lo que haces en su lugar',d:S.prep.trim()?`Con ${S.prep.trim()}.`:'',ok:!!S.swap},
 {t:S.tout||'—:—',s:next?'Al día siguiente':'',k:'Recuperas tu móvil',d:'Hasta entonces, no hay nada que decidir.',ok:!!S.tout},
 {t:'Si fallas',s:'',k:'Nunca dos seguidos',d:'Esa misma noche vuelves a monkearlo.',ok:true}];
 $('#day').innerHTML=it.map(x=>`<li class="${x.ok?'':'no'}"><span class="tm">${esc(x.t)}${x.s?`<small>${esc(x.s)}</small>`:''}</span><span class="pt2"></span><span><b>${esc(x.k)}</b>${x.d?`<span class="d">${esc(x.d)}</span>`:''}</span></li>`).join('')}
 function renderPrimer(){
 const pl=placeName();
-const rows=[['Elige tus apps en la app de Monk','Solo se pueden elegir desde dentro de la app.'],[`Deja el Monk ${pl?'en '+pl:'en su sitio'}`,'Donde tengas que levantarte a por él.'],[`${cap(S.anchor||'A tu hora')}${S.tin?', a las '+S.tin:''}`,'Acerca el móvil al Monk. Ese es tu primer monkeo.']];
+const rows=[['Elige tus apps en la app de Monk','Solo se pueden elegir desde dentro de la app.'],[`Deja el Monk ${pl||'en su sitio'}`,'Donde tengas que levantarte a por él.'],[`${cap(S.anchor||'A tu hora')}${S.tin?', a las '+S.tin:''}`,'Acerca el móvil al Monk. Ese es tu primer monkeo.']];
 $('#chkList').innerHTML=rows.map((r,i)=>`<button type="button" class="row" data-chk="${i}" aria-pressed="${!!S.chk[i]}"><b>${esc(r[0])}</b><small>${esc(r[1])}</small><span class="tick">${ico('check')}</span></button>`).join('');
 $('#doneBox').innerHTML=S.moved?`<div class="card hecho"><span class="ser">Noche 1</span><p><b>Primera repetición contada.</b> No cuentes días: cuenta noches cumplidas. Y si una falla, nunca dos seguidas.</p><div class="nxt"><button type="button" class="btn ghost" data-act="copy">Copiar mi plan</button><button type="button" class="btn ghost" data-go="inicio">Volver al índice</button><button type="button" class="btn ghost" data-act="unmove">Deshacer</button></div></div>`:''}
 function renderLoop(){
@@ -957,6 +1004,8 @@ else if(d.act==='copy')copyPlan();
 else if(d.act==='ex'){S={...mk(),...SAMPLE,last:S.last,email:S.email,emailOk:S.emailOk,mkt:S.mkt};T('perfil_ejemplo',{});setInputs();renderAfter()}
 else if(d.act==='reset'){const keep={email:S.email,emailOk:S.emailOk,mkt:S.mkt};T('reiniciada',{});S={...mk(),...keep};setInputs();renderAll();via='reiniciar';go('inicio')}
 });
+$('#perfil').addEventListener('scroll',moreP,{passive:true});
+addEventListener('resize',moreP);
 $('#scrim').addEventListener('click',()=>syncSheet(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')syncSheet(false)});
 matchMedia('(max-width:1039px)').addEventListener('change',()=>syncSheet(false));
