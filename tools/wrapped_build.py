@@ -13,14 +13,18 @@ cifrados que nadie puede leer sin ese email.
 
 Columnas del CSV (una fila por persona):
     email, nombre, fecha_alta (AAAA-MM-DD),
-    dias_uso_ano, horas_ano, horas_recuperadas (si falta: 1 h por día de uso),
+    dias_uso_ano, horas_ano, horas_recuperadas,
     semana_L, semana_M, semana_X, semana_J, semana_V, semana_S, semana_D
         (% de semanas del año en que usó Monk ese día),
     horario_hora (HH:MM), horario_dias (letras LMXJVSD que cubre su horario),
     pct_manual (% de sesiones que arranca a mano),
     racha_semanas (semanas seguidas con 3+ días de uso),
     dias_30, rutina_30, pct_horario_30, semanas3_30 (últimos 30 días),
-    codigo (su código de Regala, opcional)
+    codigo o regala_codigo (su código de Regala, opcional)
+
+Detalle de cada columna: tools/export_app.md. Plantilla: tools/plantilla_export.csv.
+No se inventa nada: si a una fila le falta un dato obligatorio, esa persona se
+salta y sale en la lista de pendientes.
 
 Necesita: pip install cryptography
 """
@@ -38,18 +42,23 @@ INT = ['dias_uso_ano', 'horas_ano', 'horas_recuperadas', 'pct_manual', 'racha_se
 DAYS = 'LMXJVSD'
 
 
+REQ = ['email', 'nombre', 'fecha_alta'] + INT + ['semana_' + c for c in DAYS]
+
+
+def missing(row):
+    return [k for k in REQ if not (row.get(k) or '').strip()]
+
+
 def record(row):
-    num = lambda k: int(round(float(row.get(k) or 0)))
+    num = lambda k: int(round(float(row[k])))
     d = {k: num(k) for k in INT}
-    if not d['horas_recuperadas']:
-        d['horas_recuperadas'] = d['dias_uso_ano']
     d['email'] = (row['email'] or '').strip().lower()
     d['nombre'] = (row['nombre'] or '').strip().split(' ')[0].capitalize()
     d['fecha_alta'] = row['fecha_alta'].strip()[:10]
     d['semana'] = {k: num('semana_' + k) for k in DAYS}
     d['horario_hora'] = (row.get('horario_hora') or '').strip()[:5]
     d['horario_dias'] = ''.join(c for c in (row.get('horario_dias') or '').upper() if c in DAYS)
-    d['codigo'] = (row.get('codigo') or '').strip()
+    d['codigo'] = (row.get('codigo') or row.get('regala_codigo') or '').strip()
     return d
 
 
@@ -70,10 +79,20 @@ def main(path):
     with open(os.path.join(OUT, 'klaviyo_wrapped.csv'), 'w', newline='') as f:
         w = csv.writer(f)
         w.writerow(['email', 'wrapped_id', 'wrapped_key', 'wrapped_url', 'wrapped_arquetipo'])
+        hechos, pendientes = 0, []
         for row in rows:
+            falta = missing(row)
+            if falta:
+                pendientes.append(((row.get('email') or '?').strip(), falta))
+                continue
             wid, key = seal(record(row))
             w.writerow([row['email'].strip().lower(), wid, key, f'{BASE}?id={wid}#k={key}', 'Enfoque manual'])
-    print(f'{len(rows)} wrapped en wrapped/data/ · claves en fuera/klaviyo_wrapped.csv (no subir al repo)')
+            hechos += 1
+    print(f'{hechos} wrapped en wrapped/data/ · claves en fuera/klaviyo_wrapped.csv (no subir al repo)')
+    if pendientes:
+        print(f'{len(pendientes)} sin generar por datos que faltan:')
+        for email, falta in pendientes:
+            print(f'  {email}: {", ".join(falta)}')
 
 
 if __name__ == '__main__':
