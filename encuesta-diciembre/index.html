@@ -24,7 +24,7 @@
       <h1 class="enc__h1">Cuéntanos tu camino con Monk</h1>
       <div class="enc__lead"><p>Soy Xavier, me encargo de las nuevas funciones de Monk. Queremos entender tu camino: desde que nos descubriste hasta hoy. Responde con tus palabras: no hay respuestas buenas ni malas.</p><p>Al terminar te enviamos tu Wrapped: tu año con Monk en números.</p></div>
       <button type="button" class="enc__go" data-act="start">Empezar <span aria-hidden="true">→</span></button>
-      <p class="enc__hint">Unos 3 minutos</p>
+      <p class="enc__hint">Unos 2 minutos</p>
     </section>
 
     <div class="enc__form"></div>
@@ -205,34 +205,21 @@ window.EA={
       o: ['Anuncio en Instagram', 'Un creador en Instagram', 'TikTok', 'YouTube', 'Me lo recomendó alguien', 'Me lo regalaron', 'Google', 'Prensa, radio o TV', 'Otro'] },
     { p: 'monk_enc_decision', t: 'one', n: 2, q: '¿Cómo te decidiste?',
       o: ['Lo compré en el momento', 'Miré la web y las reseñas unos días', 'Lo hablé antes con alguien de casa', 'Esperé a una oferta', 'Me lo regalaron'] },
-    { p: 'monk_enc_patron', t: 'one', n: 3, q: '¿Cuándo te diste cuenta de que el móvil te quitaba tiempo?',
-      o: ['Por la noche, no podía soltarlo', 'Al ver el tiempo de pantalla', 'Me costaba concentrarme al estudiar o trabajar', 'Me lo dijo alguien de casa', 'Por cómo lo usaban mis hijos', 'Otro'] },
-    { p: 'monk_enc_antes', t: 'many', n: 4, q: 'Antes de Monk, ¿probaste algo para frenar?', s: 'Puedes marcar varias.', x: ['Nada'],
+    { p: 'monk_enc_antes', t: 'many', n: 3, q: 'Antes de Monk, ¿probaste algo para frenar?', s: 'Puedes marcar varias.', x: ['Nada'],
       o: ['Nada', 'Los límites del propio móvil', 'Otra app de bloqueo', 'Dejar el móvil en otra habitación', 'Un móvil básico', 'Otro'] },
-    { p: 'monk_enc_antes_fallo', t: 'one', q: '¿Por qué no te funcionó?', when: function (a) { return !!(a.monk_enc_antes || '').split('; ').filter(function (v) { return v && v !== 'Nada'; }).length; },
-      o: ['Me lo saltaba con un toque', 'Se me olvidaba ponerlo', 'Unos días frenaba y otros no', 'Otro'] },
-    { p: 'monk_enc_llegada', t: 'one', n: 5, q: 'Cuando llegó el Monk, ¿cuándo lo pusiste en marcha?',
-      o: ['El mismo día', 'Durante la primera semana', 'Tardé más de una semana', 'Aún no lo he puesto en marcha'] },
-    { p: 'monk_enc_familia', t: 'one', q: '¿Quién lo usa?', o: ['Solo yo', 'Mi pareja y yo', 'Toda la familia'] },
-    { p: 'monk_enc_momento_aha', t: 'one', n: 6, q: '¿Cuándo notaste por primera vez que te servía?',
-      o: ['El primer día', 'La primera semana', 'El primer mes', 'Aún no lo he notado'] },
-    { p: 'monk_enc_aha_momento', t: 'one', q: '¿En qué momento?', when: function (a) { return !!a.monk_enc_momento_aha && a.monk_enc_momento_aha !== 'Aún no lo he notado'; },
-      o: ['Por la noche', 'Estudiando', 'Trabajando', 'En familia', 'Al despertar', 'Otro'] },
-    { p: 'monk_enc_modo', t: 'one', n: 7, q: '¿Cómo monkeas normalmente?',
+    { p: 'monk_enc_modo', t: 'one', n: 4, q: '¿Cómo monkeas normalmente?',
       o: ['Con un horario', 'Acerco el móvil al Monk cuando quiero', 'Las dos cosas', 'Ahora mismo no lo uso'] },
-    { p: 'monk_enc_ultimo_monkeo', t: 'one', q: '¿Cuándo fue la última vez?', o: ['Hoy', 'Esta semana', 'Este mes', 'Hace más de un mes'] },
-    { p: 'monk_enc_recomendado', t: 'one', n: 8, q: '¿Le has hablado de Monk a alguien?',
+    { p: 'monk_enc_recomendado', t: 'one', n: 5, q: '¿Le has hablado de Monk a alguien?',
       o: ['No', 'A 1 persona', 'A entre 2 y 5', 'A más de 5', 'Alguien ya lo ha comprado por mí'] },
-    { p: 'monk_enc_como_explicas', t: 'long', n: 9, q: '¿Cómo se lo explicas?', s: 'Con tus palabras, como se lo contarías a un amigo.', when: function (a) { return a.monk_enc_recomendado !== 'No'; } },
-    { p: 'monk_enc_satisfaccion', t: 'scale', n: 10, q: 'Del 0 al 10, ¿cuánto recomendarías Monk?', req: true },
-    { p: 'monk_enc_falta', t: 'many', n: 11, q: '¿Qué le falta a Monk para ser un 10?', s: 'Puedes marcar varias.', x: ['Nada'],
+    { p: 'monk_enc_como_explicas', t: 'long', n: 6, q: '¿Cómo se lo explicas?', s: 'Con tus palabras, como se lo contarías a un amigo.', when: function (a) { return a.monk_enc_recomendado !== 'No'; } },
+    { p: 'monk_enc_satisfaccion', t: 'scale', n: 7, q: 'Del 0 al 10, ¿cuánto recomendarías Monk?', req: true },
+    { p: 'monk_enc_falta', t: 'many', n: 8, q: '¿Qué le falta a Monk para ser un 10?', s: 'Puedes marcar varias.', x: ['Nada'],
       o: ['Monk para el ordenador', 'Usar más de un Monk con mi móvil', 'Ver mis datos y mi progreso', 'Cuenta para toda la familia', 'Nada', 'Otro'] },
-    { p: 'monk_enc_suscripcion_ia', t: 'one', n: 12, q: '¿Quieres ser de los primeros en probar nuestras nuevas funcionalidades?',
+    { p: 'monk_enc_suscripcion_ia', t: 'one', n: 9, q: '¿Quieres ser de los primeros en probar nuestras nuevas funcionalidades?',
       s: 'Estamos preparando cosas nuevas, como un seguimiento con nuestra IA que te ayuda a mejorar mes a mes. Nos encantaría que las probaras antes que nadie y nos dijeras qué te parecen.',
-      o: ['Sí, cuenta conmigo', 'Quizá, cuéntame más', 'No, gracias'] },
-    { p: 'monk_enc_contacto', t: 'one', n: 13, q: '¿Podemos volver a escribirte?', o: ['Sí, por email', 'Sí, por WhatsApp', 'Sí, y quiero probar novedades antes que nadie', 'No'], last: true }
+      o: ['Sí, cuenta conmigo', 'Quizá, cuéntame más', 'No, gracias'], last: true }
   ];
-  var TOTAL = 13;
+  var TOTAL = 9;
   var KEYS = 'ABCDEFGHIJ';
 
   var form = root.querySelector('.enc__form');
@@ -388,7 +375,7 @@ window.EA={
         { data: { type: 'subscription', attributes: { profile: { data: { type: 'profile', attributes: { email: email, properties: props } } } },
           relationships: { list: { data: { type: 'list', id: LIST } } } } }) }); })
       .then(function (r) { if (!r.ok) throw new Error('lista ' + r.status); try { localStorage.removeItem(STORE); } catch (e) {} sent = true;
-        EA.track('enviada', { respondidas: answered(), satisfaccion: Number(A.monk_enc_satisfaccion) || null, recomendado: A.monk_enc_recomendado || '', contacto: A.monk_enc_contacto || '' }, { transport: 'sendBeacon' }); show('done', 1); })
+        EA.track('enviada', { respondidas: answered(), satisfaccion: Number(A.monk_enc_satisfaccion) || null, recomendado: A.monk_enc_recomendado || '', nuevas_funcionalidades: A.monk_enc_suscripcion_ia || '' }, { transport: 'sendBeacon' }); show('done', 1); })
       .catch(function (x) { EA.track('error', { motivo: 'envio', detalle: String(x && x.message || 'red') }); go.disabled = false; go.firstChild.nodeValue = 'Enviar respuestas '; err(cur, 'No se han podido enviar. Revisa tu conexión y vuelve a intentarlo.'); });
   }
 
