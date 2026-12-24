@@ -15,8 +15,71 @@ if(m){sessionStorage.setItem('monk_wr_'+id,m[1]);history.replaceState(null,'',lo
 <title>Tu 2026 con Monk</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#A9C4D5">
-<link rel="stylesheet" href="juguete.css">
-<style>
+<link rel="preload" href="assets/img/monk-1024.webp" as="image">
+<style>@font-face{font-family:Creato;font-weight:400;font-display:block;src:url(assets/fonts/creato-display-regular.woff2) format("woff2")}
+@font-face{font-family:Creato;font-weight:700;font-display:block;src:url(assets/fonts/creato-display-bold.woff2) format("woff2")}
+@font-face{font-family:Melodrame;font-weight:400;font-display:block;src:url(assets/fonts/melodrame.woff2) format("woff2")}
+:root{--ink:#1c2734;--ink2:#3b566f;--ease:cubic-bezier(.2,.7,.1,1);--pad:24px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:#A9C4D5}
+body{font-family:Creato;font-size:17px;line-height:1.4;color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.capa{position:fixed;inset:0;height:100vh;height:100lvh;pointer-events:none}
+.sky i{position:absolute;inset:0;opacity:0}
+.sky .dia{background:linear-gradient(180deg,#A9C4D5 0%,#CBD9E4 45%,#F0F0F0 100%)}
+.sky .tarde{background:linear-gradient(180deg,#3d5470 0%,#7FA0B8 46%,#CBD9E4 100%)}
+.sky .noche{background:radial-gradient(95% 62% at 50% 42%,#2d3c52 0%,#1d2938 58%,#161f2a 100%)}
+.grano{background-size:180px;opacity:.16;mix-blend-mode:overlay;z-index:1}
+#marco{position:fixed;z-index:1;left:0;top:0;border-radius:28px;opacity:0;overflow:hidden;background:linear-gradient(180deg,#A9C4D5 0%,#CBD9E4 45%,#F0F0F0 100%);box-shadow:0 40px 80px -34px rgba(20,32,46,.6),0 6px 18px -8px rgba(20,32,46,.25),inset 0 0 0 1px rgba(255,255,255,.55);will-change:transform}
+#marco::after{content:"";position:absolute;inset:0;background:radial-gradient(95% 62% at 50% 42%,#2d3c52,#1d2938 58%,#161f2a);opacity:0;transition:opacity .6s}
+#marco.n::after{opacity:1}
+#gl{z-index:2;width:100%}
+.fotos{z-index:3}.fotos figure{position:absolute;inset:0;visibility:hidden;will-change:clip-path}
+.fotos img{width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
+.fotos figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,22,31,.1) 24%,rgba(15,22,31,.56) 62%,rgba(15,22,31,.82))}
+#logo{position:fixed;z-index:6;top:calc(20px + env(safe-area-inset-top));left:50%;width:66px;margin-left:-33px;height:24px;pointer-events:none}
+#logo img{position:absolute;inset:0;width:100%;transition:opacity .5s}#logo .w{opacity:0}.osc #logo .w{opacity:1}.osc #logo .c{opacity:0}.sinlogo #logo{opacity:0}
+/* textos: cada uno vive en su tramo del recorrido */
+.t{position:fixed;z-index:5;left:0;right:0;top:0;height:100vh;height:100svh;pointer-events:none;visibility:hidden;opacity:0;transition:opacity .28s,visibility 0s .28s;color:var(--ink)}
+.t.on{visibility:visible;opacity:1;transition:opacity .35s}
+.t.o{color:#fff}
+.t>div{position:absolute;left:0;right:0;margin:0 auto;padding:0 var(--pad);max-width:520px;text-align:center}
+.t .ar{top:calc(66px + env(safe-area-inset-top))}.t .ab{bottom:calc(26px + env(safe-area-inset-bottom))}
+.t .l{opacity:0;transform:translateY(22px);filter:blur(8px);transition:opacity .45s,transform .8s var(--ease),filter .5s;transition-delay:calc(var(--k,0)*80ms)}
+.t.on .l{opacity:1;transform:none;filter:none}
+h1,h2{font-weight:700;letter-spacing:-.035em;line-height:1;text-wrap:balance}
+h1{font-size:clamp(44px,12.6vw,58px)}h2{font-size:clamp(31px,8.6vw,40px);line-height:1.04}
+.n{font-size:clamp(104px,31vw,142px);font-weight:700;letter-spacing:-.045em;line-height:.84;font-variant-numeric:tabular-nums}
+.n small{font-size:.32em;letter-spacing:-.02em;margin-left:.12em}
+.k{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-top:12px}
+.x{margin-top:12px;color:var(--ink2);text-wrap:balance}.o .x{color:#cbd9e4}
+.mel{font-family:Melodrame,Creato;font-weight:400;letter-spacing:-.01em}
+.cue{display:inline-flex;flex-direction:column;align-items:center;gap:10px;font-size:14px;color:var(--ink2)}
+.cue i{width:1px;height:34px;background:currentColor;transform-origin:top;animation:cue 2.2s var(--ease) infinite}@keyframes cue{0%{transform:scaleY(0)}55%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+/* preguntas: un toque y fuera */
+.q{pointer-events:auto}.q p{font-size:19px;font-weight:700;letter-spacing:-.02em;margin-bottom:12px;transition:opacity .3s}
+.ops{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.ops button{min-height:46px;padding:0 18px;border-radius:15px;font-weight:700;font-size:16px;letter-spacing:-.01em;background:rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.4),0 10px 24px -14px rgba(28,39,52,.6);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);transition:transform .35s var(--ease),background .3s,color .3s,opacity .4s}
+.ops button:active{transform:scale(.95)}
+.ops button.si{background:#1c2734;color:#fff}.ops.hecho button:not(.si){opacity:.42}
+.boton{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:17px;background:#1c2734;color:#fff;font-weight:700;letter-spacing:-.01em;box-shadow:0 18px 34px -18px rgba(20,32,46,.9);transition:transform .3s var(--ease)}.boton:active{transform:scale(.97)}
+.sec{pointer-events:auto;min-height:44px;padding:0 14px;font-size:15px;color:var(--ink2);text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid #41627c;outline-offset:3px}
+/* zonas que se tocan encima de los Monk */
+.hit{position:absolute;pointer-events:auto;border-radius:12px}
+.eti{position:absolute;font-size:14px;font-weight:700;text-align:center;color:var(--ink2);transform:translate(-50%,0);transition:color .3s}
+.eti.si{color:var(--ink)}
+.t>div.libre{inset:0;max-width:none;padding:0;margin:0}
+.foto .ab{text-align:left;max-width:560px;bottom:calc(52px + env(safe-area-inset-bottom))}.foto .x{color:#fff;margin-top:8px}.preg .ops{justify-content:flex-start;margin-top:18px}.preg .ops button{color:#1c2734;background:rgba(255,255,255,.94)}.preg .ops button.si{background:#1c2734;color:#fff}
+.entra{animation:entra .8s var(--ease) both}@keyframes entra{from{opacity:0;transform:translateY(20px)}}
+#ctx{text-align:left;color:inherit}#tarj{position:absolute;text-align:left;padding:0;margin:0}
+#tarj img{position:absolute;transition:opacity .5s}#tarj .cn{font-weight:700;letter-spacing:-.045em;line-height:.84;font-variant-numeric:tabular-nums}#tarj .ck{font-weight:700;letter-spacing:-.02em;line-height:1.1}
+#tarj .cr{position:absolute;font-weight:700}
+#desliza{position:absolute;pointer-events:auto;touch-action:pan-y;cursor:grab}
+@media(min-width:900px){@media(max-height:690px){.t .ar{top:52px}.n{font-size:96px}h1{font-size:42px}h2{font-size:29px}.k{font-size:19px;margin-top:8px}.x{font-size:16px;margin-top:8px}}
+@media(max-width:340px){.ops button{padding:0 11px;font-size:14px}.q p{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.t .l{transform:none;filter:none;transition:opacity .3s;transition-delay:0s}.cue i{animation:none}}
+
 #ck{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:520px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:18px;background:#fff;color:#1b2533;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);font:14px/1.4 Creato,system-ui,sans-serif}
 #ck[hidden],#aviso[hidden]{display:none!important}
 #ck p{margin:0;flex:1 1 240px}#ck div{display:flex;gap:8px}
@@ -29,20 +92,18 @@ if(m){sessionStorage.setItem('monk_wr_'+id,m[1]);history.replaceState(null,'',lo
 </style>
 </head>
 <body>
-<div id="mundo" aria-hidden="true"><div id="dia"></div><div id="noche"></div><div id="fotos"></div><div id="grano"></div></div>
-<canvas id="lienzo" aria-hidden="true"></canvas>
-<div id="monkw">
-  <i id="sombra"></i>
-  <svg id="ondas" viewBox="0 0 200 200" aria-hidden="true"><rect x="8" y="8" width="184" height="184" rx="52" pathLength="1"/><rect class="q" x="8" y="8" width="184" height="184" rx="52" pathLength="1"/></svg>
-  <button id="monk" type="button" aria-label="Tu Monk. Mantén pulsado."></button>
-</div>
-<main id="escenas"></main>
-<nav id="riel" aria-hidden="true"></nav>
-<div id="pasos"></div>
-<div id="apagon" aria-hidden="true"></div>
+<div class="capa sky" aria-hidden="true"><i class="dia" style="opacity:1"></i><i class="tarde"></i><i class="noche"></i></div>
+<div class="capa grano" aria-hidden="true"></div>
+<div id="marco" aria-hidden="true"></div>
+<canvas id="gl" class="capa" aria-hidden="true"></canvas>
+<div class="capa fotos" id="fotos" aria-hidden="true"></div>
+<div id="logo"><img class="c" src="assets/img/logo.webp" alt="Monk"><img class="w" src="assets/img/logo-blanco.webp" alt=""></div>
+<main id="txt"></main>
+<div id="alto" aria-hidden="true"></div>
 <noscript>Activa JavaScript para ver tu 2026 con Monk.</noscript>
 <aside id="ck" hidden role="region" aria-label="Cookies"><p>Usamos cookies de analítica (Mixpanel) para saber qué pantallas gustan y cuáles sobran. Nada de publicidad.</p><div><button type="button" class="cy" data-ck="si">Aceptar</button><button type="button" class="cn2" data-ck="no">Rechazar</button></div></aside>
 <div id="aviso" hidden role="status"><div><img src="assets/img/logo-w.webp" alt="Monk" width="72" height="26"><h1 id="avt"></h1><p id="avx"></p><a id="ava" class="boton" href="inicio.html">Pedir mi wrapped</a></div></div>
+<script>window.IMG={monk:"assets/img/monk-1024.webp",libro:"assets/img/libro.webp",cena:"assets/img/cena.webp",logo:"assets/img/logo.webp",logow:"assets/img/logo-blanco.webp",grano:"assets/img/grano.png"};</script>
 <script>
 /* =====================================================================
    ANALÍTICA · mismo proyecto de Mixpanel (UE) y mismo aviso de cookies que la guía.
@@ -52,7 +113,7 @@ const CFG={
   klaviyoCompany:'WTZech',
   mpToken:'922c7dd762b5a9303ad6b2ff960e2067',
   mpHost:'https://api-eu.mixpanel.com',
-  version:'w26-3-sueltalo',
+  version:'w26-4-video-mauro',
   shop:'https://monktag.com',
   product:'/products/the-monk-tag',
   guide:'',
@@ -83,10 +144,11 @@ window.WA={
 };
 }
 </script>
+
 <script>
 /* =====================================================================
-   DATOS · descifra el wrapped de esta persona y arranca «Suéltalo».
-   Cada escena sale solo si la persona tiene ese dato (lo decide juguete.js).
+   DATOS · descifra el wrapped de esta persona y arranca el año en Monks (concepto A de Mauro, el del vídeo).
+   Cada escena sale solo si la persona tiene ese dato (lo decide ano.js). Sin preguntas: la encuesta va antes, en /encuesta-diciembre/.
    ===================================================================== */
 (()=>{
 const q=new URLSearchParams(location.search),id=(q.get('id')||'').toLowerCase();
@@ -144,7 +206,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
     D.compartir={url:u.href,texto:D.horas_recuperadas?`He recuperado ${D.horas_recuperadas} horas sin pantalla este año con Monk. Con mi enlace tienes un 10 % de descuento en el tuyo:`:'Mi 2026 con Monk. Con mi enlace tienes un 10 % de descuento en el tuyo:'}}
   WA.ctx({tiene_codigo:!!code});
   window.WR_DATOS=D;
-  const s=document.createElement('script');s.src='juguete.js';
+  const s=document.createElement('script');s.src='ano.js';
   s.onload=()=>{$('#aviso').hidden=true};
   s.onerror=()=>{WA.track('error',{motivo:'carga'});aviso('No se ha podido cargar.','Prueba otra vez en un momento.')};
   document.body.appendChild(s);
