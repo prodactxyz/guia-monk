@@ -55,7 +55,9 @@ function espiral(c,cx,cy,r0,r1,q,o={}){
 /* ---------- escenas ---------- */
 const E=[];let act=-1,ahora=0;
 const nueva=o=>Object.assign({q:0,hecho:false,vista:0,tono:()=>0,pose:()=>({x:W/2,y:H*.4,w:150,r:0,o:1}),entra(){},sale(){},tick(){},pinta(){}},o);
-const add=o=>E.push(nueva(o));
+/* la encuesta va en /encuesta-diciembre/: el Wrapped solo explica los datos, sin preguntas */
+const SIN_PREGUNTAS=['origen','casa','mazo'];
+const add=o=>{if(!SIN_PREGUNTAS.includes(o.id))E.push(nueva(o))};
 
 /* 1 · portada: las apps no paran quietas; mantienes el Monk y se caen */
 const APPS=['instagram','tiktok','youtube','whatsapp','x','facebook','snapchat','reddit'];
