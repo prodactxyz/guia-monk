@@ -7,7 +7,8 @@ Uso:
 Por cada fila crea wrapped/data/<id>.json, cifrado con AES-256-GCM y una clave
 propia de esa persona. La clave NO se guarda en el repo: va solo en
 fuera/klaviyo_wrapped.csv, que se importa en Klaviyo como propiedades del perfil
-(wrapped_id, wrapped_key, wrapped_url y monk_fecha_alta). El email que manda Klaviyo lleva el
+(wrapped_id, wrapped_key, wrapped_url, monk_fecha_alta, dias_uso_ano y
+horas_recuperadas; las dos últimas son las que enseña el correo). El email que manda Klaviyo lleva el
 enlace con la clave en el #fragmento, así que el repo público solo tiene datos
 cifrados que nadie puede leer sin ese email.
 
@@ -16,7 +17,9 @@ monk_fecha_alta sirve para que el email 1 de la campaña cuente los mismos
 
 Columnas del CSV (una fila por persona):
     email, nombre, fecha_alta (AAAA-MM-DD),
-    dias_uso_ano, horas_ano, horas_recuperadas (si falta: 1 h por día de uso),
+    dias_uso_ano, horas_ano, horas_recuperadas (si falta, se queda vacío y esa
+        pantalla no sale: nunca se inventa),
+    fecha_datos (AAAA-MM-DD, el día en que se sacaron los datos; si falta, hoy),
     semana_L, semana_M, semana_X, semana_J, semana_V, semana_S, semana_D
         (% de semanas del año en que usó Monk ese día),
     horario_hora (HH:MM), horario_dias (letras LMXJVSD que cubre su horario),
@@ -27,7 +30,7 @@ Columnas del CSV (una fila por persona):
 
 Necesita: pip install cryptography
 """
-import base64, csv, json, os, secrets, sys
+import base64, csv, datetime, json, os, secrets, sys
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 BASE = 'https://prodactxyz.github.io/guia-monk/wrapped/'
@@ -44,11 +47,10 @@ DAYS = 'LMXJVSD'
 def record(row):
     num = lambda k: int(round(float(row.get(k) or 0)))
     d = {k: num(k) for k in INT}
-    if not d['horas_recuperadas']:
-        d['horas_recuperadas'] = d['dias_uso_ano']
     d['email'] = (row['email'] or '').strip().lower()
     d['nombre'] = (row['nombre'] or '').strip().split(' ')[0].capitalize()
     d['fecha_alta'] = row['fecha_alta'].strip()[:10]
+    d['fecha_datos'] = (row.get('fecha_datos') or '').strip()[:10] or datetime.date.today().isoformat()
     d['semana'] = {k: num('semana_' + k) for k in DAYS}
     d['horario_hora'] = (row.get('horario_hora') or '').strip()[:5]
     d['horario_dias'] = ''.join(c for c in (row.get('horario_dias') or '').upper() if c in DAYS)
@@ -72,11 +74,13 @@ def main(path):
     rows = list(csv.DictReader(open(path, encoding='utf-8-sig')))
     with open(os.path.join(OUT, 'klaviyo_wrapped.csv'), 'w', newline='') as f:
         w = csv.writer(f)
-        w.writerow(['email', 'wrapped_id', 'wrapped_key', 'wrapped_url', 'wrapped_arquetipo', 'monk_fecha_alta'])
+        w.writerow(['email', 'wrapped_id', 'wrapped_key', 'wrapped_url', 'wrapped_arquetipo', 'monk_fecha_alta',
+                    'dias_uso_ano', 'horas_recuperadas'])
         for row in rows:
-            wid, key = seal(record(row))
+            d = record(row)
+            wid, key = seal(d)
             w.writerow([row['email'].strip().lower(), wid, key, f'{BASE}?id={wid}#k={key}', 'Enfoque manual',
-                        row['fecha_alta'].strip()[:10]])
+                        row['fecha_alta'].strip()[:10], d['dias_uso_ano'] or '', d['horas_recuperadas'] or ''])
     print(f'{len(rows)} wrapped en wrapped/data/ · claves en fuera/klaviyo_wrapped.csv (no subir al repo)')
 
 

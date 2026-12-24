@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Tu 2026 con Monk</title>
+<title>Monk Wrapped</title>
 <meta name="description" content="Tu resumen del año con Monk: las horas que tu móvil ha pasado lejos de ti y lo que te queda para la última etapa.">
 <meta name="robots" content="noindex">
-<meta property="og:title" content="Mi 2026 con Monk">
+<meta property="og:title" content="Mi Monk Wrapped">
 <meta property="og:description" content="Las horas que he recuperado sin pantalla este año.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -229,7 +229,7 @@ function landing(){
   WA.ctx({modo:'portada'});
   app.innerHTML=`<section class="land"><div class="art">${S.night(0).replace('class="sc"','')}</div><div class="box">
   <div class="logo">monk</div>
-  <h1>Tu 2026 con Monk<em>las horas que has recuperado este año</em></h1>
+  <h1>Tu Monk Wrapped<em>las horas que has recuperado este año</em></h1>
   <p>Hemos preparado un resumen de tu año: cuánto ha dormido tu móvil lejos de ti, en qué se ha convertido ese tiempo y lo que te queda para la última etapa.</p>
   <form id="f" novalidate>
     <label for="em">Tu email</label>
@@ -315,9 +315,9 @@ function story(d,id){
   const code=d.codigo||'',share=shareUrl(code,d.nombre,d.horas_recuperadas);
   const msg=`He recuperado mi vida: ${d.horas_recuperadas} horas sin pantalla este año con Monk.${code?' Con mi enlace tienes un 10 % de descuento en el tuyo:':' Míralo aquí:'}`,text=`${msg} ${share}`;
   const body=s=>s.h?`<div style="flex:1"></div>${s.h}<div style="flex:1.3"></div>`:s.card?`${s.card}<div class="tx" style="padding-top:18px">${s.b}</div>`:`${s.sc()}<div class="tx">${s.b}</div>`;
-  app.innerHTML=`<section class="story"><div class="ph"><div class="dots" id="d">${SL.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div><button class="close" id="x" type="button" aria-label="Cerrar">×</button><div class="scr" id="s" tabindex="0" aria-label="Tu 2026 con Monk. Toca a la derecha para avanzar.">${SL.map(s=>`<div class="sl" style="background:${s.bg}" role="group" aria-roledescription="historia">${body(s)}</div>`).join('')}</div></div></section>`;
+  app.innerHTML=`<section class="story"><div class="ph"><div class="dots" id="d">${SL.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div><button class="close" id="x" type="button" aria-label="Cerrar">×</button><div class="scr" id="s" tabindex="0" aria-label="Tu Monk Wrapped. Toca a la derecha para avanzar.">${SL.map(s=>`<div class="sl" style="background:${s.bg}" role="group" aria-roledescription="historia">${body(s)}</div>`).join('')}</div></div></section>`;
   document.body.classList.add('st');
-  let fileV=null,fileP=null;const prep=()=>fileP||(fileP=cardPng(d).then(b=>fileV=new File([b],'mi-2026-con-monk.png',{type:'image/png'})).catch(()=>null));
+  let fileV=null,fileP=null;const prep=()=>fileP||(fileP=cardPng(d).then(b=>fileV=new File([b],'mi-monk-wrapped.png',{type:'image/png'})).catch(()=>null));
   const pev=i=>'pantalla_'+String(i+1).padStart(2,'0')+'_'+SL[i].id;const sEl=$('#s'),dEl=$('#d');let at=0,t0=Date.now(),seen=new Set([0]),done=false;
   WA.ctx({modo:'wrapped',wrapped_id:id,arquetipo:'Enfoque manual'});
   const em=(d.email||'').trim().toLowerCase();WA.identify(em||'wrapped:'+id,{...(em?{$email:em}:{}),$name:d.nombre||'',wrapped_id:id,arquetipo_2026:'Enfoque manual'});
@@ -337,7 +337,7 @@ function story(d,id){
   $('#sh').onclick=async()=>{
     WA.track('compartir_pulsado');
     /* Se comparte texto + enlace (sin imagen): WhatsApp descarta el texto cuando va con una imagen, y el enlace es lo que importa */
-    const sd={title:'Mi 2026 con Monk',text:msg,url:share};
+    const sd={title:'Mi Monk Wrapped',text:msg,url:share};
     if(navigator.share&&(!navigator.canShare||navigator.canShare(sd))){
       /* Si salta a WhatsApp la página se congela: lo apuntamos al salir, con sendBeacon para que no se pierda */
       let open=true;const away=()=>{if(open&&document.visibilityState==='hidden')WA.track('compartir_salio_a_app',{metodo:'menu_del_movil'},{transport:'sendBeacon'})};
@@ -351,7 +351,7 @@ function story(d,id){
     const file=fileV||await prep();
     const fb=$('#fbk');fb.hidden=false;
     const img=file?URL.createObjectURL(file):'';
-    fb.innerHTML=`${img?`<a class="btn ghost" id="dl" href="${img}" download="mi-2026-con-monk.png">1 · Descargar mi imagen</a>`:''}<a class="btn ghost" id="wa" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">${img?'2 · ':''}Abrir WhatsApp con mi enlace</a>`;
+    fb.innerHTML=`${img?`<a class="btn ghost" id="dl" href="${img}" download="mi-monk-wrapped.png">1 · Descargar mi imagen</a>`:''}<a class="btn ghost" id="wa" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">${img?'2 · ':''}Abrir WhatsApp con mi enlace</a>`;
     WA.track('compartir_alternativa_vista');
     fb.querySelector('#dl')?.addEventListener('click',()=>WA.track('imagen_descargada'));
     fb.querySelector('#wa').addEventListener('click',()=>WA.track('compartido',{metodo:'whatsapp_web'}));
