@@ -105,7 +105,7 @@ Mixpanel se envía sin lotes (`batch_requests:false`), y los eventos que salen a
 |---|---|---|---|
 | 1 | `encuesta_vista` | Abre la página | `email_en_enlace`, `retomada`, `referrer` |
 | 2 | `encuesta_empezada` | Pulsa «Empezar» | `email_en_enlace` |
-| 3 | `encuesta_pregunta_NN_<pregunta>` | Un evento distinto por pantalla: `_01_email`, `_02_origen`, `_03_origen_detalle` … `_23_contacto` | `indice`, `pregunta`, `numero`, `obligatoria`, `primera_vez`, `segundos_anterior` |
+| 3 | `encuesta_pregunta_NN_<pregunta>` | Un evento distinto por pantalla: `_01_email`, `_02_origen`, `_03_decision` … `_18_contacto` | `indice`, `pregunta`, `numero`, `obligatoria`, `primera_vez`, `segundos_anterior` |
 | 4 | `encuesta_enviada` | Klaviyo confirma el envío (entra en la lista de respuestas y salta el email del Wrapped) | `respondidas`, `satisfaccion`, `recomendado`, `contacto` |
 
 Otros:
