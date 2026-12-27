@@ -89,6 +89,10 @@ La compra del amigo se mide en Shopify/Klaviyo con su código de Regala (`Regala
 | `wrapped_cookies_aceptadas` | Acepta el aviso de cookies | |
 | `wrapped_gesto_completado` | Completa el gesto de mantener el dedo en el Monk (portada, espiral, horas) | `pantalla` |
 | `wrapped_respuesta` | Contesta una pregunta dentro del wrapped. También se guarda en su perfil de Klaviyo como evento `Wrapped · respuesta` | `pregunta`, `respuesta` |
+| `wrapped_tarjeta_diseno` | Cambia de diseño de tarjeta (desde `w26-9-final`) | `diseno` (`marco`, `paisaje`, `recuerdos`) |
+| `wrapped_tarjeta_frase` | Pulsa «Cambiar frase» | `frase` |
+| `wrapped_tarjeta_foto` | Pulsa «Cambiar foto» | `foto` |
+| `wrapped_dejar_resena` | Pulsa «Dejar mi reseña» en la última pantalla (abre Okendo) | |
 | `wrapped_oculto` | La página pasa a segundo plano (va con `sendBeacon`) | `pantalla` |
 
 > Preguntas (`pregunta`): `como_nos_conocio`, `quien_lo_usa`, `seguimiento_ia`, `que_le_falta`, `nps` (0 a 10), y las que salen de tocar el wrapped: `hora_2027`, `dias_2027`, `lo_cambia_por`, `dato_tarjeta` (esta última solo va a Mixpanel).
