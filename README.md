@@ -2,9 +2,18 @@
 
 Repositorio publicado con GitHub Pages en https://prodactxyz.github.io/guia-monk/ (la raíz redirige a `/wrapped/`).
 
-Aquí está el **wrapped de clientes Monk**: la página que abre el enlace del email de Klaviyo ("tus datos de este año con Monk").
+Contiene cuatro páginas:
 
-La guía interactiva no se publica. Su código, con la analítica de Mixpanel, sigue en el historial de git (commit inicial) y en `TRACKING_PLAN.md`.
+- **Guía «Mejora tu hábito»**: [`/mejoratuhabito/`](https://prodactxyz.github.io/guia-monk/mejoratuhabito/)
+- **Wrapped 2026**: [`/wrapped/`](https://prodactxyz.github.io/guia-monk/wrapped/), la página que abre el enlace del email de Klaviyo
+- **Wrapped beta**: `/wrapped-beta/`, el diseño nuevo, de prueba
+- **Encuesta de diciembre de 2026**: [`/encuesta-diciembre/`](https://prodactxyz.github.io/guia-monk/encuesta-diciembre/)
+
+Para trabajar en el repositorio, solo o con Claude, lee antes [`AGENTS.md`](AGENTS.md).
+
+## Guía «Mejora tu hábito» (`/mejoratuhabito/`)
+
+Guía interactiva para mejorar el hábito con Monk, en un solo archivo: `mejoratuhabito/index.html`. Al dejar el email, la persona queda identificada en Mixpanel y Klaviyo; si marca la casilla de marketing, se apunta además a la lista de la guía en Klaviyo. Los eventos están en `TRACKING_PLAN.md`.
 
 ## Wrapped 2026 (`/wrapped/`)
 
@@ -28,12 +37,16 @@ Resumen del año de cada cliente. Desde diciembre de 2026 es el concepto B de Ma
 
 Demo con datos inventados: `/wrapped/?id=demo2026#k=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8`
 
+## Wrapped beta (`/wrapped-beta/`)
+
+El Wrapped con el diseño nuevo: una web animada que se baja con el dedo, hecha con la plantilla de escenas de Mauro. Usa los mismos enlaces y los mismos datos cifrados que `/wrapped/`. Demo: `/wrapped-beta/?id=demo2026#k=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8`
+
 ## Encuesta diciembre 2026 (`/encuesta-diciembre/`)
 
-Encuesta de 16 preguntas, una por pantalla, para la campaña «Entrevista a referral». El email 1 de Klaviyo enlaza a `/encuesta-diciembre/?email={{ email }}`, que deja el email ya rellenado.
+Encuesta de 13 preguntas, una por pantalla, para la campaña «Entrevista a referral». El email 1 de Klaviyo enlaza a `/encuesta-diciembre/?email={{ email }}`, que deja el email ya rellenado.
 
 - Al enviarla guarda las respuestas en el perfil de Klaviyo (propiedades `monk_enc_*`) y añade a la persona a la lista «Encuesta clientes dic 2026 (respuestas)». Entrar en esa lista dispara el email con su Wrapped.
 - Usa la API pública de Klaviyo (`a.klaviyo.com/client/…` con el ID público de la cuenta): no lleva claves privadas.
 - Las respuestas a medias se guardan solo en el navegador de la persona (`localStorage`) y se borran al enviar.
-- Opciones cerradas (las de la semana del 14 dic). Las de varias respuestas se guardan juntas separadas por `; `. La 14 es de 0 a 10 y se guarda en `monk_enc_satisfaccion`.
+- Opciones cerradas (las de la semana del 14 dic). Las de varias respuestas se guardan juntas separadas por `; `. La 10 es de 0 a 10 y se guarda en `monk_enc_satisfaccion`.
 - Si el enlace trae `#w=<enlace del Wrapped>` (el email 1 lo añade con `{{ person.wrapped_url }}`), la pantalla final muestra «Ver mi Wrapped ahora». Va en el fragmento para que no llegue a ningún servidor; solo se acepta un enlace de `/guia-monk/wrapped/` con su clave.
